@@ -1,0 +1,11 @@
+{
+"type": "FeatureCollection",
+"name": "settlements",
+"xy_coordinate_resolution": 1e-06,
+"features": [
+{ "type": "Feature", "properties": { "NAME": "Тольятти", "NAME_EN": "Tolyatti", "INT_NAME": "Tolyatti", "NAME_RU": "Тольятти", "OFFICIAL_S": "ru:город", "PLACE": "city", "A_CNTR": "RU", "A_RGN": "Самарская область", "A_DSTRCT": null, "A_PSTCD": null, "POPULATION": "662683", "OSM_TYPE": "node", "OSM_ID": 27505046, "oktmo": "36740000001", "okato": "36440000000" }, "geometry": { "type": "Point", "coordinates": [ 49.418919, 53.509885 ] } },
+{ "type": "Feature", "properties": { "NAME": "Переправа", "NAME_EN": null, "INT_NAME": null, "NAME_RU": null, "OFFICIAL_S": null, "PLACE": "locality", "A_CNTR": null, "A_RGN": null, "A_DSTRCT": null, "A_PSTCD": null, "POPULATION": null, "OSM_TYPE": "node", "OSM_ID": 3024813564, "oktmo": "", "okato": null }, "geometry": { "type": "Point", "coordinates": [ 49.536356, 53.457943 ] } },
+{ "type": "Feature", "properties": { "NAME": "станция Канал", "NAME_EN": null, "INT_NAME": null, "NAME_RU": null, "OFFICIAL_S": null, "PLACE": "locality", "A_CNTR": null, "A_RGN": null, "A_DSTRCT": null, "A_PSTCD": null, "POPULATION": null, "OSM_TYPE": "node", "OSM_ID": 5576091841, "oktmo": "", "okato": null }, "geometry": { "type": "Point", "coordinates": [ 49.627117, 53.473608 ] } },
+{ "type": "Feature", "properties": { "NAME": "СТ Приозёрье", "NAME_EN": null, "INT_NAME": null, "NAME_RU": null, "OFFICIAL_S": null, "PLACE": "locality", "A_CNTR": null, "A_RGN": null, "A_DSTRCT": null, "A_PSTCD": null, "POPULATION": null, "OSM_TYPE": "node", "OSM_ID": 5576091842, "oktmo": "", "okato": null }, "geometry": { "type": "Point", "coordinates": [ 49.651323, 53.468858 ] } }
+]
+}
