@@ -1,0 +1,832 @@
+{
+  "version": 8,
+  "name": "Tolyatti Atlas / warm urban fabric",
+  "light": {
+    "anchor": "viewport",
+    "color": "#FFF1D6",
+    "intensity": 0.46,
+    "position": [
+      1.15,
+      220,
+      38
+    ]
+  },
+  "sources": {
+    "land": {
+      "type": "geojson",
+      "data": "./data/land.geojson"
+    },
+    "water": {
+      "type": "geojson",
+      "data": "./data/water.geojson"
+    },
+    "landuse": {
+      "type": "geojson",
+      "data": "./data/landuse.geojson"
+    },
+    "vegetation": {
+      "type": "geojson",
+      "data": "./data/vegetation.geojson"
+    },
+    "roads": {
+      "type": "geojson",
+      "data": "./data/roads.geojson"
+    },
+    "railways": {
+      "type": "geojson",
+      "data": "./data/railways.geojson"
+    },
+    "boundaries": {
+      "type": "geojson",
+      "data": "./data/boundaries.geojson"
+    },
+    "buildings": {
+      "type": "geojson",
+      "data": "./data/buildings.geojson",
+      "generateId": true
+    }
+  },
+  "layers": [
+    {
+      "id": "background",
+      "type": "background",
+      "paint": {
+        "background-color": "#E3DED2"
+      }
+    },
+    {
+      "id": "city-water-base",
+      "type": "fill",
+      "source": "boundaries",
+      "filter": [
+        "==",
+        [
+          "coalesce",
+          [
+            "get",
+            "ADMIN_LVL"
+          ],
+          ""
+        ],
+        "6"
+      ],
+      "paint": {
+        "fill-color": "#5E89B1",
+        "fill-antialias": false
+      }
+    },
+    {
+      "id": "land",
+      "type": "fill",
+      "source": "land",
+      "paint": {
+        "fill-color": "#F5F1E1",
+        "fill-antialias": true
+      }
+    },
+    {
+      "id": "landuse",
+      "type": "fill",
+      "source": "landuse",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "coalesce",
+            [
+              "get",
+              "LANDUSE"
+            ],
+            ""
+          ],
+          [
+            "grass",
+            "meadow"
+          ],
+          "#D1D8B9",
+          [
+            "allotments",
+            "farmland",
+            "orchard"
+          ],
+          "#CBD2A5",
+          [
+            "forest",
+            "recreation_ground",
+            "village_green"
+          ],
+          "#AAB89A",
+          "residential",
+          "#E8DDC6",
+          [
+            "industrial",
+            "railway"
+          ],
+          "#C9BAB3",
+          [
+            "commercial",
+            "retail"
+          ],
+          "#E7CDA6",
+          [
+            "garages",
+            "brownfield"
+          ],
+          "#D6C9B9",
+          [
+            "construction",
+            "quarry"
+          ],
+          "#E8D0A7",
+          "cemetery",
+          "#B9C1A5",
+          [
+            "reservoir",
+            "basin"
+          ],
+          "#8DADC6",
+          "#E3D9C6"
+        ],
+        "fill-opacity": 0.82
+      }
+    },
+    {
+      "id": "vegetation",
+      "type": "fill",
+      "source": "vegetation",
+      "paint": {
+        "fill-color": "#9BA88E",
+        "fill-opacity": 0.94
+      }
+    },
+    {
+      "id": "water",
+      "type": "fill",
+      "source": "water",
+      "paint": {
+        "fill-color": "#5E89B1",
+        "fill-antialias": true
+      }
+    },
+    {
+      "id": "roads-minor-casing",
+      "type": "line",
+      "source": "roads",
+      "minzoom": 12,
+      "filter": [
+        "in",
+        [
+          "coalesce",
+          [
+            "get",
+            "HIGHWAY"
+          ],
+          ""
+        ],
+        [
+          "literal",
+          [
+            "residential",
+            "unclassified",
+            "living_street",
+            "service",
+            "road",
+            "track"
+          ]
+        ]
+      ],
+      "layout": {
+        "line-join": "round",
+        "line-cap": "round"
+      },
+      "paint": {
+        "line-color": "#C9BEAC",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          12,
+          0.65,
+          15,
+          2.4,
+          18,
+          8
+        ]
+      }
+    },
+    {
+      "id": "roads-minor",
+      "type": "line",
+      "source": "roads",
+      "minzoom": 12,
+      "filter": [
+        "in",
+        [
+          "coalesce",
+          [
+            "get",
+            "HIGHWAY"
+          ],
+          ""
+        ],
+        [
+          "literal",
+          [
+            "residential",
+            "unclassified",
+            "living_street",
+            "service",
+            "road",
+            "track"
+          ]
+        ]
+      ],
+      "layout": {
+        "line-join": "round",
+        "line-cap": "round"
+      },
+      "paint": {
+        "line-color": "#FFFCF1",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          12,
+          0.35,
+          15,
+          1.5,
+          18,
+          6.4
+        ]
+      }
+    },
+    {
+      "id": "roads-major-casing",
+      "type": "line",
+      "source": "roads",
+      "filter": [
+        "in",
+        [
+          "coalesce",
+          [
+            "get",
+            "HIGHWAY"
+          ],
+          ""
+        ],
+        [
+          "literal",
+          [
+            "motorway",
+            "trunk",
+            "primary",
+            "secondary",
+            "tertiary",
+            "motorway_link",
+            "trunk_link",
+            "primary_link",
+            "secondary_link",
+            "tertiary_link"
+          ]
+        ]
+      ],
+      "layout": {
+        "line-join": "round",
+        "line-cap": "round"
+      },
+      "paint": {
+        "line-color": "#BBAA90",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          0.65,
+          12,
+          2.1,
+          15,
+          5,
+          18,
+          14
+        ]
+      }
+    },
+    {
+      "id": "roads-major",
+      "type": "line",
+      "source": "roads",
+      "filter": [
+        "in",
+        [
+          "coalesce",
+          [
+            "get",
+            "HIGHWAY"
+          ],
+          ""
+        ],
+        [
+          "literal",
+          [
+            "motorway",
+            "trunk",
+            "primary",
+            "secondary",
+            "tertiary",
+            "motorway_link",
+            "trunk_link",
+            "primary_link",
+            "secondary_link",
+            "tertiary_link"
+          ]
+        ]
+      ],
+      "layout": {
+        "line-join": "round",
+        "line-cap": "round"
+      },
+      "paint": {
+        "line-color": "#FFF9E8",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          0.35,
+          12,
+          1.35,
+          15,
+          3.8,
+          18,
+          11
+        ]
+      }
+    },
+    {
+      "id": "roads-paths",
+      "type": "line",
+      "source": "roads",
+      "minzoom": 14,
+      "filter": [
+        "in",
+        [
+          "coalesce",
+          [
+            "get",
+            "HIGHWAY"
+          ],
+          ""
+        ],
+        [
+          "literal",
+          [
+            "footway",
+            "path",
+            "cycleway",
+            "pedestrian",
+            "steps",
+            "bridleway"
+          ]
+        ]
+      ],
+      "paint": {
+        "line-color": "#B6A998",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          14,
+          0.45,
+          17,
+          1.3,
+          20,
+          2.1
+        ],
+        "line-opacity": 0.7,
+        "line-dasharray": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "id": "railways",
+      "type": "line",
+      "source": "railways",
+      "minzoom": 9,
+      "paint": {
+        "line-color": "#85786A",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          9,
+          0.55,
+          14,
+          1.2,
+          18,
+          2.5
+        ],
+        "line-dasharray": [
+          3,
+          2
+        ],
+        "line-opacity": 0.75
+      }
+    },
+    {
+      "id": "city-outline",
+      "type": "line",
+      "source": "boundaries",
+      "filter": [
+        "==",
+        [
+          "coalesce",
+          [
+            "get",
+            "ADMIN_LVL"
+          ],
+          ""
+        ],
+        "6"
+      ],
+      "paint": {
+        "line-color": "#7A6B58",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          0.7,
+          14,
+          1.4
+        ],
+        "line-opacity": 0.75
+      }
+    },
+    {
+      "id": "district-outline",
+      "type": "line",
+      "source": "boundaries",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "coalesce",
+            [
+              "get",
+              "ADMIN_LVL"
+            ],
+            ""
+          ],
+          "9"
+        ],
+        [
+          "!=",
+          [
+            "coalesce",
+            [
+              "get",
+              "NAME"
+            ],
+            ""
+          ],
+          "Микрорайон Портовый"
+        ]
+      ],
+      "paint": {
+        "line-color": "#BC4B36",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          0.7,
+          14,
+          1.6
+        ],
+        "line-dasharray": [
+          4,
+          3
+        ],
+        "line-opacity": 0.8
+      }
+    },
+    {
+      "id": "buildings-2d",
+      "type": "fill",
+      "source": "buildings",
+      "minzoom": 9,
+      "paint": {
+        "fill-color": [
+          "case",
+          [
+            "boolean",
+            [
+              "feature-state",
+              "selected"
+            ],
+            false
+          ],
+          "#BC4B36",
+          [
+            "boolean",
+            [
+              "feature-state",
+              "hover"
+            ],
+            false
+          ],
+          "#E27D40",
+          [
+            "match",
+            [
+              "coalesce",
+              [
+                "get",
+                "BUILDING"
+              ],
+              ""
+            ],
+            [
+              "industrial",
+              "warehouse",
+              "hangar",
+              "manufacture"
+            ],
+            "#B9A6A0",
+            [
+              "school",
+              "kindergarten",
+              "university",
+              "college",
+              "hospital",
+              "public",
+              "civic",
+              "sports_centre"
+            ],
+            "#C6B38D",
+            [
+              "house",
+              "detached",
+              "semidetached_house",
+              "terrace"
+            ],
+            "#BCAF9D",
+            "#A69987"
+          ]
+        ],
+        "fill-opacity": 1,
+        "fill-antialias": true
+      }
+    },
+    {
+      "id": "buildings-outline",
+      "type": "line",
+      "source": "buildings",
+      "minzoom": 14,
+      "paint": {
+        "line-color": "#827566",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          14,
+          0.35,
+          17,
+          0.7,
+          20,
+          1.1
+        ],
+        "line-opacity": 0.65
+      }
+    },
+    {
+      "id": "buildings-3d",
+      "type": "fill-extrusion",
+      "source": "buildings",
+      "minzoom": 9,
+      "layout": {
+        "visibility": "none"
+      },
+      "paint": {
+        "fill-extrusion-color": [
+          "case",
+          [
+            "boolean",
+            [
+              "feature-state",
+              "selected"
+            ],
+            false
+          ],
+          "#BC4B36",
+          [
+            "boolean",
+            [
+              "feature-state",
+              "hover"
+            ],
+            false
+          ],
+          "#E27D40",
+          [
+            "match",
+            [
+              "coalesce",
+              [
+                "get",
+                "BUILDING"
+              ],
+              ""
+            ],
+            [
+              "industrial",
+              "warehouse",
+              "hangar",
+              "manufacture"
+            ],
+            "#B9A6A0",
+            [
+              "school",
+              "kindergarten",
+              "university",
+              "college",
+              "hospital",
+              "public",
+              "civic",
+              "sports_centre"
+            ],
+            "#C6B38D",
+            [
+              "house",
+              "detached",
+              "semidetached_house",
+              "terrace"
+            ],
+            "#BCAF9D",
+            "#A69987"
+          ]
+        ],
+        "fill-extrusion-base": 0,
+        "fill-extrusion-height": [
+          "case",
+          [
+            ">",
+            [
+              "to-number",
+              [
+                "get",
+                "height_m"
+              ],
+              0
+            ],
+            0
+          ],
+          [
+            "to-number",
+            [
+              "get",
+              "height_m"
+            ],
+            0
+          ],
+          [
+            ">",
+            [
+              "to-number",
+              [
+                "get",
+                "levels_manual"
+              ],
+              0
+            ],
+            0
+          ],
+          [
+            "*",
+            [
+              "to-number",
+              [
+                "get",
+                "levels_manual"
+              ],
+              0
+            ],
+            3
+          ],
+          [
+            ">",
+            [
+              "to-number",
+              [
+                "get",
+                "B_LEVELS"
+              ],
+              0
+            ],
+            0
+          ],
+          [
+            "*",
+            [
+              "to-number",
+              [
+                "get",
+                "B_LEVELS"
+              ],
+              0
+            ],
+            3
+          ],
+          [
+            "match",
+            [
+              "coalesce",
+              [
+                "get",
+                "BUILDING"
+              ],
+              ""
+            ],
+            [
+              "apartments",
+              "residential",
+              "dormitory"
+            ],
+            15,
+            [
+              "house",
+              "detached",
+              "semidetached_house",
+              "terrace"
+            ],
+            6,
+            [
+              "industrial",
+              "warehouse",
+              "hangar",
+              "manufacture"
+            ],
+            8,
+            [
+              "school",
+              "hospital",
+              "university",
+              "college"
+            ],
+            9,
+            [
+              "garage",
+              "garages",
+              "shed",
+              "kiosk",
+              "guardhouse"
+            ],
+            3,
+            4
+          ]
+        ],
+        "fill-extrusion-opacity": 1,
+        "fill-extrusion-vertical-gradient": true
+      }
+    }
+  ]
+}
