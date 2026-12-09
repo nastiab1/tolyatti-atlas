@@ -124,8 +124,8 @@ nav {
 }
 
 .hero-title {
-    font-size: clamp(2rem, 15vw, 18rem);
-    font-size: clamp(2rem, 17cqw, 18rem);
+    font-size: clamp(2rem, 14vw, 18rem);
+    font-size: clamp(2rem, 16cqw, 18rem);
     font-weight: 800;
     letter-spacing: normal;
     text-transform: uppercase;
@@ -136,6 +136,14 @@ nav {
 
 .hero-title .letter-blue {
     color: var(--blue);
+}
+
+.hero-title .letter-heart {
+    display: inline-block;
+    color: var(--red);
+    font-family: Arial, sans-serif;
+    font-size: .93em;
+    margin-left: .13em;
 }
 
 .hero-subtitle {

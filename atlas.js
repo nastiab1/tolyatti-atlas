@@ -388,7 +388,6 @@ function buildingContent(properties, extended = false) {
   const exactHeight = positive(p.height_m);
   const year = positive(p.year_built);
   const container = makeNode('div');
-  container.append(makeNode('div', tr(extended ? 'FEATURED BUILDING' : 'BUILDING'), 'building-kicker'));
   container.append(makeNode('h2', title, 'building-title'));
   if (extended) {
     const url = safeImageURL(p.photo);

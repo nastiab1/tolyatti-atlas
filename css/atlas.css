@@ -89,7 +89,6 @@ a { color: inherit; }
 .maplibregl-popup-anchor-left .maplibregl-popup-tip { border-right-color: var(--paper); }
 .maplibregl-popup-anchor-right .maplibregl-popup-tip { border-left-color: var(--paper); }
 .building-title { font-size: 15px; font-weight: 700; margin: 3px 0 9px; line-height: 1.35; }
-.building-kicker { font: 10px var(--font-mono); color: var(--terracotta); text-transform: uppercase; }
 .building-data { display: grid; grid-template-columns: auto 1fr; gap: 5px 12px; margin: 0; font-size: 11px; line-height: 1.45; }
 .building-data dt { color: #6a6156; }
 .building-data dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
@@ -157,7 +156,7 @@ a { color: inherit; }
 }
 
 /* v0.2.2: typographic heart and language controls */
-.brand-heart { display: inline-block; color: var(--terracotta); font-family: Arial, sans-serif; font-size: .73em; margin-left: .13em; vertical-align: .035em; font-weight: 400; }
+.brand-heart { display: inline-block; color: var(--terracotta); font-family: Arial, sans-serif; font-size: .89em; margin-left: .13em; vertical-align: .035em; }
 .language button { font-family: var(--font-mono); padding: 9px 10px; }
 @media (max-width: 700px) { .language button { padding: 7px 6px; font-size: 11px; } .top-actions { gap: 5px; } .brand { font-size: clamp(14px, 4vw, 18px); } }
 @media (max-width: 365px) { .topbar { flex-wrap: wrap; } }
