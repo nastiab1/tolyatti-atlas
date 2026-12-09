@@ -1,4 +1,4 @@
-/* Tolyatti Atlas / v0.2. Static GitHub Pages application. */
+/* Tolyatti Atlas / v0.2.2. Static GitHub Pages application. */
 'use strict';
 
 // Bounds and district centres are taken from the supplied boundaries.geojson.
@@ -24,6 +24,7 @@ const BUILDING_TYPES = {
   church: 'Church', hotel: 'Hotel', dormitory: 'Dormitory', construction: 'Under construction',
   roof: 'Roofed structure', ruins: 'Ruins', kiosk: 'Kiosk', parking: 'Parking structure'
 };
+Object.assign(BUILDING_TYPES, {"supermarket": "Supermarket", "guardhouse": "Guardhouse", "administrative": "Administrative building", "greenhouse": "Greenhouse", "storage_tank": "Storage tank", "manufacture": "Manufacturing building", "fire_station": "Fire station", "retail;apartments": "Mixed-use residential building", "train_station": "Train station", "grandstand": "Grandstand", "mosque": "Mosque", "government": "Government building", "factory": "Factory", "chapel": "Chapel", "stable": "Stable", "production_hall": "Production hall", "hut": "Hut", "bridge": "Bridge", "stadium": "Stadium", "cathedral": "Cathedral", "transportation": "Transport building", "shelter": "Shelter", "bandstand": "Bandstand", "app": "Building", "fuel": "Filling station", "shop": "Shop", "barn": "Barn", "water_tower": "Water tower", "shed": "Shed", "presbytery": "Presbytery"});
 const $ = id => document.getElementById(id);
 let map, popup, hoverId = null, selectedId = null, mode = '2d', ready = false;
 const markers = [];
@@ -33,10 +34,160 @@ const first = (...values) => values.map(clean).find(Boolean) || '';
 const isTrue = value => value === true || value === 1 || /^(true|yes|1)$/i.test(clean(value));
 const positive = value => clean(value) !== '' && Number.isFinite(Number(value)) && Number(value) > 0 ? Number(value) : null;
 
-// Historical view uses accepted construction years only, never raw or commissioning dates.
+const TRANSLATIONS = {
+  "Interactive map": "Интерактивная карта",
+  "← Home": "← Главная",
+  "01 / EXPLORE": "01 / ОБЗОР",
+  "All Tolyatti": "Весь Тольятти",
+  "Avtozavodsky District": "Автозаводский район",
+  "Central District": "Центральный район",
+  "Komsomolsky District": "Комсомольский район",
+  "02 / MAP LAYERS": "02 / СЛОИ КАРТЫ",
+  "Buildings": "Здания",
+  "Roads": "Дороги",
+  "Green areas": "Зелёные зоны",
+  "Water": "Вода",
+  "Land use": "Функциональные зоны",
+  "Railways": "Железные дороги",
+  "District boundaries": "Границы районов",
+  "03 / ARCHITECTURE": "03 / АРХИТЕКТУРА",
+  "Loading atlas…": "Загрузка атласа…",
+  "Zoom in and click a building to explore.": "Приблизь карту и нажми на здание.",
+  "JavaScript is required to display the atlas.": "Для отображения атласа необходим JavaScript.",
+  "04 / TIMELINE": "04 / ХРОНОЛОГИЯ",
+  "Present-day map": "Современная карта",
+  "▶ Play": "▶ Пуск",
+  "Ⅱ Pause": "Ⅱ Пауза",
+  "Show unknown dates": "Показать неизвестные даты",
+  "Present at this site by selected year": "На этом месте к выбранному году",
+  "Date unknown": "Дата неизвестна",
+  "Surviving buildings only · Modern basemap · Registry dates are not independently verified.": "Только сохранившиеся здания · Современная карта · Даты реестра не проверены независимо.",
+  "INITIALISING / 2D": "ЗАГРУЗКА / 2D",
+  "Reset view": "↺  Исходный вид",
+  "Housing registry attribution": "Минстрой / ГИС ЖКХ; обработка «Если быть точным»",
+  "Housing:": "Жилищные данные:",
+  "Adapted by Tolyatti Atlas": "Обработка: Tolyatti Atlas",
+  "Museum heritage source": "История переноса: администрация Тольятти",
+  "Building": "Здание",
+  "Apartment building": "Многоквартирный дом",
+  "House": "Дом",
+  "Detached house": "Отдельно стоящий дом",
+  "Residential building": "Жилой дом",
+  "Semi-detached house": "Двухквартирный дом",
+  "Terraced house": "Блокированный дом",
+  "Industrial building": "Промышленное здание",
+  "Warehouse": "Склад",
+  "Hangar": "Ангар",
+  "Retail building": "Торговое здание",
+  "Commercial building": "Коммерческое здание",
+  "Office": "Офис",
+  "School": "Школа",
+  "Kindergarten": "Детский сад",
+  "University": "Университет",
+  "College": "Колледж",
+  "Hospital": "Больница",
+  "Public building": "Общественное здание",
+  "Civic building": "Общественное здание",
+  "Sports centre": "Спортивный центр",
+  "Garage": "Гараж",
+  "Garages": "Гаражи",
+  "Service building": "Техническое здание",
+  "Church": "Церковь",
+  "Hotel": "Гостиница",
+  "Dormitory": "Общежитие",
+  "Under construction": "Строящееся здание",
+  "Roofed structure": "Навес",
+  "Ruins": "Руины",
+  "Kiosk": "Киоск",
+  "Parking structure": "Паркинг",
+  "FEATURED BUILDING": "ПРИМЕЧАТЕЛЬНОЕ ЗДАНИЕ",
+  "BUILDING": "ЗДАНИЕ",
+  "Address": "Адрес",
+  "Type": "Тип",
+  "Floors": "Этажей",
+  "Built": "Построено",
+  "Series": "Серия",
+  "Height": "Высота",
+  "Relocated": "Перенесено",
+  "Relocated from": "Откуда перенесено",
+  "Old Stavropol": "Старый Ставрополь",
+  "Source:": "Источник:",
+  "Relocation source": "Источник о переносе",
+  "Construction year from housing registry; not independently verified.": "Год постройки из жилищного реестра; независимо не проверен.",
+  "3D height estimated from floor count (3 m per floor).": "Высота в 3D рассчитана по этажности (3 м на этаж).",
+  "3D height is illustrative; floor count is not recorded.": "Высота в 3D условная; этажность не указана.",
+  "unverified": "не проверено",
+  "m": "м",
+  "Zoom level": "Уровень приближения",
+  "Present through": "На этом месте к",
+  "Play construction timeline": "Воспроизвести хронологию",
+  "Pause construction timeline": "Приостановить хронологию",
+  "Avtozavodsky": "Автозаводский",
+  "Central": "Центральный",
+  "Komsomolsky": "Комсомольский",
+  "ERROR / SEE BROWSER CONSOLE": "ОШИБКА / СМ. КОНСОЛЬ",
+  "MAP ERROR / SEE BROWSER CONSOLE": "ОШИБКА КАРТЫ / СМ. КОНСОЛЬ",
+  "Language": "Язык",
+  "Map view": "Вид карты",
+  "Return to the landing page": "Вернуться на главную",
+  "Tolyatti Atlas home": "Главная Tolyatti Atlas",
+  "Interactive map of Tolyatti": "Интерактивная карта Тольятти",
+  "Map. Zoom in to explore buildings.": "Карта. Приблизь для просмотра зданий.",
+  "Building details": "Информация о здании",
+  "Close building details": "Закрыть информацию о здании",
+  "Construction timeline": "Хронология застройки",
+  "Construction year, up to and including": "Год включительно",
+  "Zoom in": "Приблизить",
+  "Zoom out": "Отдалить",
+  "Reset bearing to north": "Ориентировать на север",
+  "Close popup": "Закрыть карточку",
+  "Relocation history: Tolyatti City Administration": "История переноса: администрация Тольятти"
+};
+Object.assign(TRANSLATIONS, {"Supermarket": "Супермаркет", "Guardhouse": "Пост охраны", "Administrative building": "Административное здание", "Greenhouse": "Теплица", "Storage tank": "Резервуар", "Manufacturing building": "Производственное здание", "Fire station": "Пожарная часть", "Mixed-use residential building": "Жилое здание с торговыми помещениями", "Train station": "Железнодорожный вокзал", "Grandstand": "Трибуна", "Mosque": "Мечеть", "Government building": "Здание органов власти", "Factory": "Заводское здание", "Chapel": "Часовня", "Stable": "Конюшня", "Production hall": "Производственный цех", "Hut": "Хижина", "Bridge": "Мост", "Stadium": "Стадион", "Cathedral": "Собор", "Transport building": "Транспортное здание", "Shelter": "Укрытие", "Bandstand": "Эстрада", "Building": "Здание", "Filling station": "АЗС", "Shop": "Магазин", "Barn": "Амбар", "Water tower": "Водонапорная башня", "Shed": "Сарай", "Presbytery": "Дом священника"});
+let language = 'en';
+try { if (localStorage.getItem('atlas-language') === 'ru') language = 'ru'; } catch {}
+const tr = text => language === 'ru' ? (TRANSLATIONS[text] || text) : text;
+const missing = value => !clean(value) || /^(unknown|not recorded|неизвестно|нет данных)$/i.test(clean(value));
+const cardValue = (...values) => values.find(v => !missing(v)) ?? '';
+let selectedProps = null;
+function updatePlaybackLabel() {
+  const playing = historyTimer !== null;
+  $('timeline-play').textContent = tr(playing ? 'Ⅱ Pause' : '▶ Play');
+  $('timeline-play').setAttribute('aria-label', tr(playing ? 'Pause construction timeline' : 'Play construction timeline'));
+}
+function setLanguage(next) {
+  language = next;
+  try { localStorage.setItem('atlas-language', next); } catch {}
+  document.documentElement.lang = next;
+  document.title = next === 'ru' ? 'Интерактивная карта — Tolyatti Atlas' : 'Interactive map — Tolyatti Atlas';
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = el.dataset.i18n === 'Housing registry attribution' && next === 'en' ? 'Ministry of Construction / GIS ЖКХ; processed by «Если быть точным»' : el.dataset.i18n === 'Reset view' && next === 'en' ? '↺  Reset view' : el.dataset.i18n === 'Adapted by Tolyatti Atlas' && next === 'en' ? 'adapted by Tolyatti Atlas' : el.dataset.i18n === 'Museum heritage source' && next === 'en' ? 'Relocation history: Tolyatti City Administration' : tr(el.dataset.i18n); });
+  document.querySelectorAll('[aria-label]').forEach(el => {
+    if (!el.dataset.originalAria) el.dataset.originalAria = el.getAttribute('aria-label');
+    el.setAttribute('aria-label', tr(el.dataset.originalAria));
+  });
+  $('lang-en').setAttribute('aria-pressed', String(next === 'en'));
+  $('lang-ru').setAttribute('aria-pressed', String(next === 'ru'));
+  if (!ready) { $('loading').textContent = tr('Loading atlas…'); $('map-status').textContent = tr('INITIALISING / 2D'); }
+  $('timeline-mode-label').textContent = historyActive ? `${tr('Present through')} ${$('timeline-range').value}` : tr('Present-day map');
+  updatePlaybackLabel();
+  if (ready) {
+    markers.forEach((marker, index) => { marker.getElement().textContent = tr(Object.values(DISTRICTS)[index].name); });
+    for (const [selector, label] of [['.maplibregl-ctrl-zoom-in','Zoom in'],['.maplibregl-ctrl-zoom-out','Zoom out'],['.maplibregl-ctrl-compass','Reset bearing to north']]) {
+      const button = document.querySelector(selector); if (button) { button.title = tr(label); button.setAttribute('aria-label', tr(label)); }
+    }
+    if (selectedProps) {
+      if (isTrue(selectedProps.featured)) $('building-detail').replaceChildren(buildingContent(selectedProps, true));
+      else if (popup.isOpen()) { popup.setDOMContent(buildingContent(selectedProps)); const close = document.querySelector('.maplibregl-popup-close-button'); if (close) close.setAttribute('aria-label', tr('Close popup')); }
+    }
+    updateStatus();
+  }
+}
+
+// Historical view uses relocation year for moved buildings; otherwise accepted construction year.
 const TIMELINE_MIN = 1950;
 const TIMELINE_MAX = Math.max(2026, new Date().getFullYear());
-const HISTORY_YEAR = ['to-number', ['coalesce', ['get', 'year_built'], 0], 0];
+const RELOCATED_YEAR = ['to-number', ['coalesce', ['get', 'year_relocated'], 0], 0];
+const HISTORY_YEAR = ['case', ['>', RELOCATED_YEAR, 0], RELOCATED_YEAR, ['to-number', ['coalesce', ['get', 'year_built'], 0], 0]];
 const HISTORY_KNOWN = ['>', HISTORY_YEAR, 0];
 const HISTORY_COLOR = ['case',
   ['boolean', ['feature-state', 'selected'], false], '#2C2621',
@@ -56,7 +207,7 @@ function applyHistoryYear() {
   if (!historyActive || !ready) return;
   const year = Number($('timeline-range').value);
   $('timeline-year').textContent = String(year);
-  $('timeline-mode-label').textContent = `Construction through ${year}`;
+  $('timeline-mode-label').textContent = `${tr('Present through')} ${year}`;
   const filter = historyFilter(year, $('timeline-unknown').checked);
   closeSelection();
   clearHover();
@@ -72,8 +223,7 @@ function scheduleHistoryYear() {
 function stopHistoryPlayback() {
   if (historyTimer !== null) clearInterval(historyTimer);
   historyTimer = null;
-  $('timeline-play').textContent = '▶ Play';
-  $('timeline-play').setAttribute('aria-label', 'Play construction timeline');
+  updatePlaybackLabel();
 }
 function toggleHistory() {
   if (!ready) return;
@@ -89,7 +239,7 @@ function toggleHistory() {
     if (!historyActive) map.setFilter(id, original.filter);
   }
   if (historyActive) applyHistoryYear();
-  else $('timeline-mode-label').textContent = 'Present-day map';
+  else $('timeline-mode-label').textContent = tr('Present-day map');
   requestAnimationFrame(() => map.resize());
 }
 function playHistory() {
@@ -97,13 +247,13 @@ function playHistory() {
   if (historyTimer !== null) { stopHistoryPlayback(); return; }
   const range = $('timeline-range');
   if (Number(range.value) >= TIMELINE_MAX) { range.value = String(TIMELINE_MIN); applyHistoryYear(); }
-  $('timeline-play').textContent = 'Ⅱ Pause';
-  $('timeline-play').setAttribute('aria-label', 'Pause construction timeline');
+  
   historyTimer = setInterval(() => {
     range.value = String(Math.min(TIMELINE_MAX, Number(range.value) + 1));
     applyHistoryYear();
     if (Number(range.value) >= TIMELINE_MAX) stopHistoryPlayback();
   }, 550);
+  updatePlaybackLabel();
 }
 function installTimeline() {
   const range = $('timeline-range');
@@ -127,7 +277,7 @@ function showError(message) {
   $('loading').textContent = message;
   $('loading').classList.add('error');
   $('loading').hidden = false;
-  $('map-status').textContent = 'ERROR / SEE BROWSER CONSOLE';
+  $('map-status').textContent = tr('ERROR / SEE BROWSER CONSOLE');
   console.error(message);
 }
 function setVisibility(id, visible) {
@@ -149,7 +299,7 @@ function updateLayers() {
 }
 function updateStatus() {
   const center = map.getCenter();
-  $('map-status').textContent = `${mode.toUpperCase()} / Z ${map.getZoom().toFixed(2)} / ${center.lat.toFixed(4)}°N ${center.lng.toFixed(4)}°E`;
+  $('map-status').textContent = `${mode.toUpperCase()} / ${tr('Zoom level')} ${map.getZoom().toFixed(2)} / ${center.lat.toFixed(4)}°N ${center.lng.toFixed(4)}°E`;
   $('map-hint').hidden = map.getZoom() >= 13 || selectedId !== null;
 }
 function rotationAllowed(allowed) {
@@ -197,6 +347,7 @@ function clearHover() {
 function clearSelectionState() {
   if (selectedId !== null) setState(selectedId, { selected: false });
   selectedId = null;
+  selectedProps = null;
   $('building-panel').hidden = true;
   $('building-detail').replaceChildren();
   if (ready) updateStatus();
@@ -218,10 +369,10 @@ function makeNode(tag, text, className) {
 }
 function typeLabel(value) {
   const type = clean(value);
-  return BUILDING_TYPES[type] || (type ? type.replaceAll('_', ' ') : 'Building');
+  return tr(BUILDING_TYPES[type] || (type && !missing(type) ? type.replaceAll('_', ' ') : 'Building'));
 }
 function safeImageURL(value) {
-  if (!clean(value)) return null;
+  if (missing(value)) return null;
   try {
     const url = new URL(value, document.baseURI);
     return ['https:', 'http:'].includes(url.protocol) ? url.href : null;
@@ -229,15 +380,15 @@ function safeImageURL(value) {
 }
 function buildingContent(properties, extended = false) {
   const p = properties || {};
-  const title = first(p.NAME, p.NAME_RU, p.NAME_EN, typeLabel(p.BUILDING));
-  const address = [clean(p.A_STRT), clean(p.A_HSNMBR)].filter(Boolean).join(', ');
+  const title = cardValue(language === 'ru' ? p.NAME_RU : p.NAME_EN, p.NAME, p.NAME_RU, p.NAME_EN, typeLabel(p.BUILDING));
+  const address = [p.A_STRT, p.A_HSNMBR].filter(v => !missing(v)).map(clean).join(', ');
   const manual = positive(p.levels_manual);
   const levels = manual ?? positive(p.B_LEVELS);
   const rawLevels = clean(p.B_LEVELS);
   const exactHeight = positive(p.height_m);
   const year = positive(p.year_built);
   const container = makeNode('div');
-  container.append(makeNode('div', extended ? 'FEATURED BUILDING' : 'BUILDING / OSM', 'building-kicker'));
+  container.append(makeNode('div', tr(extended ? 'FEATURED BUILDING' : 'BUILDING'), 'building-kicker'));
   container.append(makeNode('h2', title, 'building-title'));
   if (extended) {
     const url = safeImageURL(p.photo);
@@ -251,19 +402,29 @@ function buildingContent(properties, extended = false) {
     }
   }
   const dl = makeNode('dl', '', 'building-data');
-  function row(label, value) { if (clean(value)) dl.append(makeNode('dt', label), makeNode('dd', String(value))); }
+  function row(label, value) { if (!missing(value)) dl.append(makeNode('dt', tr(label)), makeNode('dd', String(value))); }
   row('Address', address || 'Not recorded');
-  row('Type', typeLabel(p.BUILDING));
-  row('Floors', levels ?? (rawLevels && rawLevels !== '0' ? `${rawLevels} (unverified)` : 'Unknown'));
+  if (!missing(p.BUILDING)) row('Type', typeLabel(p.BUILDING));
+  row('Floors', levels ?? (!missing(rawLevels) && rawLevels !== '0' ? `${rawLevels} (${tr('unverified')})` : 'Unknown'));
   if (year) row('Built', year);
   if (clean(p.series)) row('Series', p.series);
-  if (exactHeight) row('Height', `${exactHeight} m`);
-  row('OSM ID', first(p.OSM_TYPE) && clean(p.OSM_ID) ? `${p.OSM_TYPE} / ${p.OSM_ID}` : '');
+  if (exactHeight) row('Height', `${exactHeight} ${tr('m')}`);
+  if (positive(p.year_relocated)) {
+    const date = clean(p.date_relocated);
+    const display = /^\d{4}-\d{2}-\d{2}$/.test(date) && Number.isFinite(Date.parse(date)) ? new Intl.DateTimeFormat(language === 'ru' ? 'ru-RU' : 'en-GB', {dateStyle:'long', timeZone:'UTC'}).format(new Date(date+'T00:00:00Z')) : p.year_relocated;
+    row('Relocated', display);
+    row('Relocated from', language === 'en' && p.relocated_from === 'Старый Ставрополь' ? 'Old Stavropol' : p.relocated_from);
+  }
   container.append(dl);
-  if (year && clean(p.year_source) && !isTrue(p.year_verified)) container.append(makeNode('p', 'Construction year from housing registry; not independently verified.', 'building-note'));
-  if (extended && clean(p.description)) container.append(makeNode('p', p.description, 'building-description'));
-  if (extended && clean(p.source)) container.append(makeNode('p', `Source: ${p.source}`, 'building-note'));
-  if (!exactHeight) container.append(makeNode('p', levels ? '3D height estimated from floor count (3 m per floor).' : '3D height is illustrative; floor count is not recorded.', 'building-note'));
+  if (!missing(p.relocation_source)) {
+    const url = safeImageURL(p.relocation_source);
+    if (url) { const note = makeNode('p', '', 'building-note'); const link = makeNode('a', tr('Relocation source')); link.href = url; link.target = '_blank'; link.rel = 'noopener noreferrer'; note.append(link); container.append(note); }
+  }
+  if (year && !missing(p.year_source) && !isTrue(p.year_verified)) container.append(makeNode('p', tr('Construction year from housing registry; not independently verified.'), 'building-note'));
+  const description = cardValue(language === 'en' ? p.description_en : p.description, p.description, p.description_en);
+  if (extended && !missing(description)) container.append(makeNode('p', description, 'building-description'));
+  if (extended && !missing(p.source)) container.append(makeNode('p', `${tr('Source:')} ${p.source}`, 'building-note'));
+  if (!exactHeight) container.append(makeNode('p', tr(levels ? '3D height estimated from floor count (3 m per floor).' : '3D height is illustrative; floor count is not recorded.'), 'building-note'));
   return container;
 }
 function selectBuilding(feature, lngLat) {
@@ -271,12 +432,14 @@ function selectBuilding(feature, lngLat) {
   selectedId = feature.id ?? null;
   setState(selectedId, { selected: true });
   const props = feature.properties;
+  selectedProps = props;
   if (isTrue(props.featured)) {
     $('building-detail').replaceChildren(buildingContent(props, true));
     $('building-panel').hidden = false;
   } else {
     popup.setLngLat(lngLat).setDOMContent(buildingContent(props)).addTo(map);
   }
+  const close = document.querySelector('.maplibregl-popup-close-button'); if (close) close.setAttribute('aria-label', tr('Close popup'));
   updateStatus();
 }
 function installUI() {
@@ -285,7 +448,7 @@ function installUI() {
   map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right');
   map.addControl(new maplibregl.ScaleControl({ maxWidth: 100, unit: 'metric' }), 'bottom-right');
   for (const district of Object.values(DISTRICTS)) {
-    const el = makeNode('div', district.name, 'district-label');
+    const el = makeNode('div', tr(district.name), 'district-label');
     markers.push(new maplibregl.Marker({ element: el, anchor: 'center' }).setLngLat(district.center).addTo(map));
   }
   $('mode-2d').addEventListener('click', () => setMode('2d'));
@@ -333,7 +496,7 @@ async function init() {
     const style = await response.json();
     // Resolve paths relative to the style file, including the GitHub project subdirectory.
     for (const source of Object.values(style.sources)) {
-      if (source.type === 'geojson' && typeof source.data === 'string') source.data = new URL(source.data, styleURL).href;
+      if (source.type === 'geojson' && typeof source.data === 'string') { const dataURL = new URL(source.data, styleURL); if (dataURL.pathname.endsWith('/buildings.geojson')) dataURL.searchParams.set('v', '0.2.2'); source.data = dataURL.href; }
     }
     map = new maplibregl.Map({
       container: 'map', style, center: [49.43, 53.52], zoom: 10.1,
@@ -343,7 +506,7 @@ async function init() {
     map.on('error', event => {
       console.error('Atlas / MapLibre:', event.error || event);
       if (!ready) showError(`Map loading error: ${event.error?.message || 'Check GeoJSON paths and console (F12).'}`);
-      else $('map-status').textContent = 'MAP ERROR / SEE BROWSER CONSOLE';
+      else $('map-status').textContent = tr('MAP ERROR / SEE BROWSER CONSOLE');
     });
     map.once('load', () => {
       ready = true;
@@ -352,6 +515,7 @@ async function init() {
       rotationAllowed(false);
       fitArea('all', false);
       updateLayers();
+      setLanguage(language);
       updateStatus();
       $('loading').hidden = true;
     });
@@ -359,4 +523,7 @@ async function init() {
     showError(error.message);
   }
 }
+$('lang-en').addEventListener('click', () => setLanguage('en'));
+$('lang-ru').addEventListener('click', () => setLanguage('ru'));
+setLanguage(language);
 init();

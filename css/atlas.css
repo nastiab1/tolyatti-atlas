@@ -155,3 +155,9 @@ a { color: inherit; }
   .timeline-disclaimer { margin-left: 0; flex-basis: 100%; }
   .timeline-ticks span:nth-child(2), .timeline-ticks span:nth-child(4) { display: none; }
 }
+
+/* v0.2.2: typographic heart and language controls */
+.brand-heart { display: inline-block; color: var(--terracotta); font-family: Arial, sans-serif; font-size: .73em; margin-left: .13em; vertical-align: .035em; font-weight: 400; }
+.language button { font-family: var(--font-mono); padding: 9px 10px; }
+@media (max-width: 700px) { .language button { padding: 7px 6px; font-size: 11px; } .top-actions { gap: 5px; } .brand { font-size: clamp(14px, 4vw, 18px); } }
+@media (max-width: 365px) { .topbar { flex-wrap: wrap; } }

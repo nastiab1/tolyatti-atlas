@@ -3,88 +3,60 @@
     <head>
         <meta charset="utf-8"/>
         <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-        <title>
-            Tolyatti Atlas
-        </title>
+        <title>Tolyatti Atlas</title>
         <link href="css/style.css" rel="stylesheet"/>
+        <style>
+            /* Keep the original blue T and terracotta heart optically balanced. */
+            .hero-title { font-size: clamp(2rem, 14vw, 18rem); font-size: clamp(2rem, 16cqw, 18rem); }
+            .hero-title .letter-heart { display: inline-block; color: var(--red); font-family: Arial, sans-serif; font-size: .73em; margin-left: .13em; vertical-align: .035em; font-weight: 400; }
+        </style>
     </head>
     <body>
-
       <!--
         <nav>
-            <a class="swatch-nav blue" href="#avtograd">
-
-            </a>
-            <a class="swatch-nav red" href="#vaz">
-
-            </a>
-            <a class="swatch-nav ochre" href="#blocks">
-
-            </a>
-            <a class="swatch-nav sage" href="#meta">
-
-            </a>
+            <a class="swatch-nav blue" href="#avtograd"></a>
+            <a class="swatch-nav red" href="#vaz"></a>
+            <a class="swatch-nav ochre" href="#blocks"></a>
+            <a class="swatch-nav sage" href="#meta"></a>
         </nav> -->
-        
         <main class="grid-container">
             <section class="hero">
-                <h1 class="hero-title"><span class="letter-blue">T</span>OLYATTI</h1>
+                <h1 class="hero-title"><span class="letter-blue">T</span>OLYATTI<span class="letter-heart" aria-hidden="true">&#10084;&#65038;</span></h1>
                 <p class="hero-subtitle">
                     Exploring the layered identity of a city through architecture, history and cartography.
                 </p>
                 <div class="hero-metadata">
-                    <div>
-                        COORD // 53°31′N 49°25′E
-                    </div>
-                    <div>
-                        EST // 1737 / 1964
-                    </div>
-                    <a href="atlas.html" class="atlas-button">
-                      EXPLORE THE ATLAS &gt;&gt;
-                  </a>
+                    <div>COORD // 53°31′N 49°25′E</div>
+                    <div>EST // 1737 / 1964</div>
+                    <a href="atlas.html" class="atlas-button">EXPLORE THE ATLAS &gt;&gt;</a>
                 </div>
             </section>
-            <div class="section-tag" id="avtograd">
-                01 / ABOUT THIS PROJECT
-            </div>
+            <div class="section-tag" id="avtograd">01 / ABOUT THIS PROJECT</div>
             <div class="manifesto" id="vaz">
                 Tolyatti is a city I fell in love with without ever having visited it. Fascinated by its complex history, architectural heritage and striking contrasts, I began exploring it from afar. What started as a personal fascination gradually evolved into an independent research and design project — an interactive 3D atlas revealing the city's architectural, historical and cultural layers.
             </div>
-
-            <!-- <div class="section-tag">
-                02 / CHROMATIC DATA
-            </div>
+            <!-- <div class="section-tag">02 / CHROMATIC DATA</div>
             <div class="swatch-strip">
-                <div class="swatch swatch-1">
-                </div>
-                <div class="swatch swatch-2">
-                </div>
-                <div class="swatch swatch-3">
-                </div>
-                <div class="swatch swatch-5">
-                </div>
+                <div class="swatch swatch-1"></div>
+                <div class="swatch swatch-2"></div>
+                <div class="swatch swatch-3"></div>
+                <div class="swatch swatch-5"></div>
             </div>
             <div class="chromatic-notes">
                 <p>
-                    // COLORS EXTRACTED FROM 1966 URBAN PLANNING MAPS
-                    <br/>
-                    // SKY BLUE: OPTIMISM AND INDUSTRY
-                    <br/>
-                    // TERRACOTTA: TRADITIONAL CLAY ELEMENTS
-                    <br/>
+                    // COLORS EXTRACTED FROM 1966 URBAN PLANNING MAPS<br/>
+                    // SKY BLUE: OPTIMISM AND INDUSTRY<br/>
+                    // TERRACOTTA: TRADITIONAL CLAY ELEMENTS<br/>
                     // OCHRE: THE STEPPE LANDSCAPE
                 </p>
             </div> -->
-
             <footer id="meta">
                 <div class="footer-note">
-                    AN INDEPENDENT RESEARCH AND DESIGN PROJECT
-                    <br/>
+                    AN INDEPENDENT RESEARCH AND DESIGN PROJECT<br/>
                     BY ANASTASIA HARTWIG / EST. 2026
                 </div>
                 <div class="footer-note footer-note-right">
-                    TOLYATTI ATLAS / V.0.1
-                    <br/>
+                    TOLYATTI ATLAS / V.0.2.2<br/>
                     <a href="https://github.com/nastiab1/tolyatti-atlas">PROJECT REPOSITORY ↗</a>
                 </div>
             </footer>

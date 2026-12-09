@@ -23,6 +23,9 @@ Combining geographic data, historical research and visual design, the atlas expl
 - [x] Interactive building information pop-ups
 - [x] District navigation and basic map layer controls
 - [x] Initial integration of housing registry data
+- [x] English / Russian atlas interface
+- [x] Relocation-aware timeline and first featured historical building
+- [ ] Key historical events on the timeline
 - [ ] Building typologies and construction periods
 - [ ] Architectural landmarks and detailed building profiles
 - [ ] Advanced thematic layers and filters
@@ -34,7 +37,7 @@ Combining geographic data, historical research and visual design, the atlas expl
 
 ## Development status
 
-The working prototype contains 23,455 building features, including imported construction years for 2,170 buildings. Version 0.2 introduces an interactive construction timeline with playback and an option to hide buildings of unknown age. It depicts surviving buildings on a modern basemap, not a reconstruction of past city layouts. Data coverage is incomplete; registry dates and architectural details are being researched and verified.
+The working prototype contains 23,455 building features, including imported construction years for 2,170 buildings. Version 0.2.2 includes a bilingual interface, relocation-aware dating and the first featured historical building. Version 0.2 introduced an interactive construction timeline with playback and an option to hide buildings of unknown age. It depicts surviving buildings on a modern basemap, not a reconstruction of past city layouts. Data coverage is incomplete; registry dates and architectural details are being researched and verified.
 
 ## Technologies
 
@@ -53,6 +56,8 @@ The working prototype contains 23,455 building features, including imported cons
 | [Ministry of Construction / GIS Housing and Utilities (ГИС ЖКХ); processed by «Если быть точным»](https://tochno.st/datasets/gisgkh) | Housing registry, construction years and building characteristics; dataset updated 17 September 2026 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
 Geographic data have been converted to GeoJSON and enriched with selected housing registry attributes through address and spatial matching. The resulting adapted geographic database is available under ODbL 1.0; the original housing dataset retains its CC BY 4.0 licence. Registry values are not necessarily independently verified historical facts.
+
+Historical relocation source: [Tolyatti City Administration — Starikov family house](https://docs.tgl.ru/news/item/12276-priglashaem-na-maevku/) and [Nasledie museum](https://musnasl.ru/museum.php?open_page=1334). Relocation on 1 May 1953 is recorded separately from the unknown original construction year.
 
 ## Third-party assets & licences
 

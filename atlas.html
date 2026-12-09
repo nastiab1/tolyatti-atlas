@@ -6,59 +6,60 @@
   <meta name="description" content="An independent architectural, historical and urban atlas of Tolyatti.">
   <title>Interactive Atlas — Tolyatti Atlas</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.0/dist/maplibre-gl.css">
-  <link rel="stylesheet" href="css/atlas.css?v=0.2">
+  <link rel="stylesheet" href="css/atlas.css?v=0.2.2">
   <script defer src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.0/dist/maplibre-gl.js"></script>
-  <script defer src="atlas.js?v=0.2"></script>
+  <script defer src="atlas.js?v=0.2.2"></script>
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="index.html" aria-label="Tolyatti Atlas home"><span class="brand-letter">T</span>OLYATTI<span class="brand-suffix"> / ATLAS</span></a>
-    <span class="edition">01 / URBAN FABRIC <span>· V.0.2</span></span>
+    <a class="brand" href="index.html" aria-label="Tolyatti Atlas home"><span class="brand-letter">T</span>OLYATTI<span class="brand-heart" aria-hidden="true">&#10084;&#65038;</span><span class="brand-suffix"> / ATLAS</span></a>
+    <span class="edition"><span data-i18n="Interactive map">Interactive map</span></span>
     <div class="top-actions">
+      <div class="mode language" role="group" aria-label="Language"><button id="lang-en" type="button" aria-pressed="true" lang="en">EN</button><button id="lang-ru" type="button" aria-pressed="false" lang="ru">RU</button></div>
       <div class="mode" role="group" aria-label="Map view">
         <button id="mode-2d" type="button" aria-pressed="true" disabled>2D</button>
         <button id="mode-3d" type="button" aria-pressed="false" disabled>3D</button>
       </div>
-      <a class="home-link" href="index.html" aria-label="Return to the landing page">← Home</a>
+      <a class="home-link" href="index.html" aria-label="Return to the landing page"><span data-i18n="← Home">← Home</span></a>
     </div>
   </header>
   <main class="atlas" aria-label="Interactive map of Tolyatti">
     <div id="map" aria-label="Map. Zoom in to explore buildings."></div>
     <div class="map-tools">
       <div class="panel district-panel">
-        <label for="district">01 / EXPLORE</label>
+        <label for="district"><span data-i18n="01 / EXPLORE">01 / EXPLORE</span></label>
         <select id="district" disabled>
-          <option value="all">All Tolyatti</option>
-          <option value="2448019">Avtozavodsky District</option>
-          <option value="2448021">Central District</option>
-          <option value="2448020">Komsomolsky District</option>
+          <option value="all" data-i18n="All Tolyatti">All Tolyatti</option>
+          <option value="2448019" data-i18n="Avtozavodsky District">Avtozavodsky District</option>
+          <option value="2448021" data-i18n="Central District">Central District</option>
+          <option value="2448020" data-i18n="Komsomolsky District">Komsomolsky District</option>
         </select>
       </div>
       <details class="panel layers" open>
-        <summary>02 / MAP LAYERS</summary>
+        <summary><span data-i18n="02 / MAP LAYERS">02 / MAP LAYERS</span></summary>
         <div class="layer-list">
-          <label><input type="checkbox" data-group="buildings" checked disabled><span class="swatch buildings"></span>Buildings</label>
-          <label><input type="checkbox" data-group="roads" checked disabled><span class="swatch roads"></span>Roads</label>
-          <label><input type="checkbox" data-group="green" checked disabled><span class="swatch green"></span>Green areas</label>
-          <label><input type="checkbox" data-group="water" checked disabled><span class="swatch water"></span>Water</label>
-          <label><input type="checkbox" data-group="landuse" checked disabled><span class="swatch landuse"></span>Land use</label>
-          <label><input type="checkbox" data-group="railways" checked disabled><span class="swatch railways"></span>Railways</label>
-          <label><input type="checkbox" data-group="boundaries" checked disabled><span class="swatch boundaries"></span>District boundaries</label>
+          <label><input type="checkbox" data-group="buildings" checked disabled><span class="swatch buildings"></span><span data-i18n="Buildings">Buildings</span></label>
+          <label><input type="checkbox" data-group="roads" checked disabled><span class="swatch roads"></span><span data-i18n="Roads">Roads</span></label>
+          <label><input type="checkbox" data-group="green" checked disabled><span class="swatch green"></span><span data-i18n="Green areas">Green areas</span></label>
+          <label><input type="checkbox" data-group="water" checked disabled><span class="swatch water"></span><span data-i18n="Water">Water</span></label>
+          <label><input type="checkbox" data-group="landuse" checked disabled><span class="swatch landuse"></span><span data-i18n="Land use">Land use</span></label>
+          <label><input type="checkbox" data-group="railways" checked disabled><span class="swatch railways"></span><span data-i18n="Railways">Railways</span></label>
+          <label><input type="checkbox" data-group="boundaries" checked disabled><span class="swatch boundaries"></span><span data-i18n="District boundaries">District boundaries</span></label>
         </div>
       </details>
-      <button id="reset-view" class="panel reset" type="button" disabled>↺ &nbsp; Reset view</button>
+      <button id="reset-view" class="panel reset" type="button" disabled><span data-i18n="Reset view">↺ &nbsp; Reset view</span></button>
     </div>
     <aside id="building-panel" class="building-panel panel" aria-label="Building details" hidden>
-      <div class="detail-heading"><span>03 / ARCHITECTURE</span><button id="close-detail" type="button" aria-label="Close building details">×</button></div>
+      <div class="detail-heading"><span><span data-i18n="03 / ARCHITECTURE">03 / ARCHITECTURE</span></span><button id="close-detail" type="button" aria-label="Close building details">×</button></div>
       <div id="building-detail"></div>
     </aside>
     <div id="loading" class="loading panel" role="status" aria-live="polite">Loading atlas…</div>
-    <div id="map-hint" class="map-hint panel">Zoom in and click a building to explore.</div>
-    <noscript><div class="loading panel">JavaScript is required to display the atlas.</div></noscript>
+    <div id="map-hint" class="map-hint panel"><span data-i18n="Zoom in and click a building to explore.">Zoom in and click a building to explore.</span></div>
+    <noscript><div class="loading panel"><span data-i18n="JavaScript is required to display the atlas.">JavaScript is required to display the atlas.</span></div></noscript>
   </main>
   <section class="timeline" aria-label="Construction timeline">
     <div class="timeline-header">
-      <button id="timeline-toggle" type="button" aria-expanded="false" aria-controls="timeline-content" disabled>04 / TIMELINE</button>
+      <button id="timeline-toggle" type="button" aria-expanded="false" aria-controls="timeline-content" disabled><span data-i18n="04 / TIMELINE">04 / TIMELINE</span></button>
       <span id="timeline-mode-label" class="timeline-mode-label">Present-day map</span>
     </div>
     <div id="timeline-content" hidden>
@@ -69,18 +70,18 @@
           <input id="timeline-range" type="range" min="1950" max="2026" step="1" value="1950" aria-label="Construction year, up to and including">
           <div class="timeline-ticks" aria-hidden="true"><span>1950</span><span>1960</span><span>1980</span><span>2000</span><span>2026</span></div>
         </div>
-        <label class="timeline-unknown"><input type="checkbox" id="timeline-unknown" checked> Show unknown dates</label>
+        <label class="timeline-unknown"><input type="checkbox" id="timeline-unknown" checked> <span data-i18n="Show unknown dates">Show unknown dates</span></label>
       </div>
       <div class="timeline-caption">
-        <span><i class="timeline-key known"></i>Built by selected year</span>
-        <span><i class="timeline-key unknown"></i>Date unknown</span>
-        <span class="timeline-disclaimer">Surviving buildings only · Modern basemap · Registry dates are not independently verified.</span>
+        <span><i class="timeline-key known"></i><span data-i18n="Present at this site by selected year">Present at this site by selected year</span></span>
+        <span><i class="timeline-key unknown"></i><span data-i18n="Date unknown">Date unknown</span></span>
+        <span class="timeline-disclaimer"><span data-i18n="Surviving buildings only · Modern basemap · Registry dates are not independently verified.">Surviving buildings only · Modern basemap · Registry dates are not independently verified.</span></span>
       </div>
     </div>
   </section>
   <footer class="statusbar">
     <div id="map-status" aria-live="polite">INITIALISING / 2D</div>
-    <div class="credits">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> · © <a href="https://data.nextgis.com/" target="_blank" rel="noopener">NextGIS</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a> · Housing: <a href="https://tochno.st/datasets/gisgkh" target="_blank" rel="noopener">Ministry of Construction / GIS ЖКХ; processed by «Если быть точным»</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>) · adapted by Tolyatti Atlas</div>
+    <div class="credits">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> · © <a href="https://data.nextgis.com/" target="_blank" rel="noopener">NextGIS</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a> · <span data-i18n="Housing:">Housing:</span> <a href="https://tochno.st/datasets/gisgkh" target="_blank" rel="noopener" data-i18n="Housing registry attribution">Ministry of Construction / GIS ЖКХ; processed by «Если быть точным»</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>) · <span data-i18n="Adapted by Tolyatti Atlas">adapted by Tolyatti Atlas</span> · <a href="https://docs.tgl.ru/news/item/12276-priglashaem-na-maevku/" target="_blank" rel="noopener" data-i18n="Museum heritage source">Relocation history: Tolyatti City Administration</a></div>
   </footer>
 </body>
 </html>
