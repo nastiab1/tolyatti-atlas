@@ -1,10 +1,12 @@
 # tolyatti-atlas
 
+[English](README.md) | [Русский](README.ru.md)
+
 **Architecture / History / Urban Development**
 
 An independent digital atlas exploring the architectural heritage, urban development and spatial identity of Tolyatti, Russia.
 
-[Explore the atlas ↗](https://nastiab1.github.io/tolyatti-atlas/)
+[Explore the atlas ↗](https://nastiab1.github.io/tolyatti-atlas/atlas.html)
 
 ## About the project
 
@@ -16,26 +18,49 @@ Combining geographic data, historical research and visual design, the atlas expl
 
 ## Planned features
 
-- [ ] Interactive architectural map
+- [x] Interactive architectural map
+- [x] Citywide 2D and simplified 3D visualisation
+- [x] Interactive building information pop-ups
+- [x] District navigation and basic map layer controls
+- [x] Initial integration of housing registry data (prepared for publication)
 - [ ] Building typologies and construction periods
-- [ ] Architectural landmarks
-- [ ] Thematic layers and filters
-- [ ] Historical maps and urban transformation
-- [ ] Monumental art and mosaics
-- [ ] 3D visualisation of selected buildings
+- [ ] Architectural landmarks and detailed building profiles
+- [ ] Advanced thematic layers and filters
+- [ ] Historical timeline of urban development
+- [ ] Historical maps and reconstruction of old Stavropol
+- [ ] Monumental art, mosaics and murals
+- [ ] Custom 3D models of selected buildings
 
 ## Development status
 
-The project is currently in its early development stage.
+A working prototype (v0.1) is available online. The map contains 23,455 building features. An initial housing registry import has been prepared, including construction years for 2,170 buildings. Data coverage is incomplete, and historical and architectural details are being researched and verified.
 
 ## Technologies
 
-- HTML
-- CSS
-- JavaScript
-- QGIS
+- HTML / CSS / JavaScript
+- [MapLibre GL JS](https://maplibre.org/maplibre-gl-js/docs/)
+- [QGIS](https://qgis.org/)
+- GeoPackage / GeoJSON
 - GitHub Pages
 
 ## Data & Sources
 
-Documentation in progress.
+| Source | Content | Licence |
+| --- | --- | --- |
+| © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) | Geographic data | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) |
+| © [NextGIS](https://data.nextgis.com/) | Processed OSM data | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) |
+| [Ministry of Construction / GIS Housing and Utilities (ГИС ЖКХ); processed by «Если быть точным»](https://tochno.st/datasets/gisgkh) | Housing registry, construction years and building characteristics; dataset updated 17 September 2026 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+
+Geographic data have been converted to GeoJSON and enriched with selected housing registry attributes through address and spatial matching. The resulting adapted geographic database is available under ODbL 1.0; the original housing dataset retains its CC BY 4.0 licence. Registry values are not necessarily independently verified historical facts.
+
+## Third-party assets & licences
+
+| Asset | Copyright / credits | Licence |
+| --- | --- | --- |
+| [Montserrat](https://fonts.google.com/specimen/Montserrat) | © 2024 The Montserrat.Git Project Authors | [SIL OFL 1.1](https://openfontlicense.org/open-font-license-official-text/) |
+| [IBM Plex Mono](https://fonts.google.com/specimen/IBM+Plex+Mono) | © 2017 IBM Corp. | [SIL OFL 1.1](https://openfontlicense.org/open-font-license-official-text/) |
+| [MapLibre GL JS](https://maplibre.org/maplibre-gl-js/docs/) | © MapLibre contributors | [BSD-3-Clause and bundled notices](https://github.com/maplibre/maplibre-gl-js/blob/v5.6.0/LICENSE.txt) |
+
+The original NextGIS QGIS project and styles are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); its QGIS symbols are credited to Yury Ryabov and Pavel Sergeev under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). These licences apply if those assets are reused.
+
+Third-party licences apply to their respective components only, not automatically to the atlas's original code, design or editorial content.
