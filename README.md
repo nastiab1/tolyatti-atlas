@@ -27,17 +27,24 @@ Combining geographic data, historical research and visual design, the atlas expl
 - [x] Relocation-aware timeline and first featured historical building
 - [ ] Key historical events on the timeline
 - [ ] Building typologies and construction periods
-- [ ] Architectural landmarks and detailed building profiles
+- [x] External bilingual HTML building profiles (first profile: Nasledie)
+- [x] Building profile cover images, galleries and source links supported
+- [x] Street names with zoom-dependent visibility
+- [x] Independent district label positioning
+- [x] Initial neighbourhood and block labels
+- [x] Compact map attribution
+- [ ] Expand landmark profiles and verify remaining neighbourhood / block labels
+- [ ] Building number labels
 - [ ] Advanced thematic layers and filters
 - [x] Construction timeline for surviving buildings (1950–present; 2D and 3D)
 - [ ] Historical reconstruction of the changing urban fabric
-- [ ] Historical maps and reconstruction of old Stavropol
+- [ ] Historical maps and reconstruction of Stavropol-on-the-Volga
 - [ ] Monumental art, mosaics and murals
 - [ ] Custom 3D models of selected buildings
 
 ## Development status
 
-The working prototype contains 23,455 building features, including imported construction years for 2,170 buildings. Version 0.2.2 includes a bilingual interface, relocation-aware dating and the first featured historical building. Version 0.2 introduced an interactive construction timeline with playback and an option to hide buildings of unknown age. It depicts surviving buildings on a modern basemap, not a reconstruction of past city layouts. Data coverage is incomplete; registry dates and architectural details are being researched and verified.
+The working prototype contains 23,455 building features, including imported construction years for 2,170 buildings. Version 0.3 (prepared for deployment) adds external HTML profiles, street and place labels, and compact attribution. Version 0.2.2 includes a bilingual interface, relocation-aware dating and the first featured historical building. Version 0.2 introduced an interactive construction timeline with playback and an option to hide buildings of unknown age. It depicts surviving buildings on a modern basemap, not a reconstruction of past city layouts. Data coverage is incomplete; registry dates and architectural details are being researched and verified.
 
 ## Technologies
 
@@ -57,7 +64,9 @@ The working prototype contains 23,455 building features, including imported cons
 
 Geographic data have been converted to GeoJSON and enriched with selected housing registry attributes through address and spatial matching. The resulting adapted geographic database is available under ODbL 1.0; the original housing dataset retains its CC BY 4.0 licence. Registry values are not necessarily independently verified historical facts.
 
-Historical relocation source: [Tolyatti City Administration — Starikov family house](https://docs.tgl.ru/news/item/12276-priglashaem-na-maevku/) and [Nasledie museum](https://musnasl.ru/museum.php?open_page=1334). Relocation on 1 May 1953 is recorded separately from the unknown original construction year.
+Historical relocation source: [Tolyatti City Administration — Starikov family house](https://docs.tgl.ru/news/item/21083-70-let-nazad-stavropol-tolyatti-obrel-novuyu-zhizn-na-novom-meste/) and [Nasledie museum](https://musnasl.ru/museum.php?open_page=1334). Relocation on 1 May 1953 is recorded separately from the unknown original construction year.
+
+Label anchors are editorial positions, not administrative centroids. District and block labels use OSM/NextGIS geometry plus selected public location references (listed in [labels.geojson](data/labels.geojson)). See [editing guide](docs/ATLAS-EDITING.ru.md).
 
 ## Third-party assets & licences
 
@@ -66,6 +75,8 @@ Historical relocation source: [Tolyatti City Administration — Starikov family 
 | [Montserrat](https://fonts.google.com/specimen/Montserrat) | © 2024 The Montserrat.Git Project Authors | [SIL OFL 1.1](https://openfontlicense.org/open-font-license-official-text/) |
 | [IBM Plex Mono](https://fonts.google.com/specimen/IBM+Plex+Mono) | © 2017 IBM Corp. | [SIL OFL 1.1](https://openfontlicense.org/open-font-license-official-text/) |
 | [MapLibre GL JS](https://maplibre.org/maplibre-gl-js/docs/) | © MapLibre contributors | [BSD-3-Clause and bundled notices](https://github.com/maplibre/maplibre-gl-js/blob/v5.6.0/LICENSE.txt) |
+
+Map labels use [Noto Sans](https://fonts.google.com/noto/specimen/Noto+Sans) ([SIL OFL 1.1](https://github.com/protomaps/basemaps-assets/blob/main/fonts/OFL.txt); © 2022 The Noto Project Authors), with precompiled glyphs served by [Protomaps](https://docs.protomaps.com/basemaps/maplibre). The landing page uses the external [Paper Fibers texture](https://www.toptal.com/designers/subtlepatterns/paper-fibers/) by Heliodor jalba, served via [Transparent Textures](https://www.transparenttextures.com/) (licence to be verified).
 
 The original NextGIS QGIS project and styles are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); its QGIS symbols are credited to Yury Ryabov and Pavel Sergeev under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). These licences apply if those assets are reused.
 

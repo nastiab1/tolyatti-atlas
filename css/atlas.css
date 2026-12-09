@@ -76,7 +76,7 @@ a { color: inherit; }
 .map-hint { position: absolute; bottom: 42px; left: 50%; transform: translateX(-50%); font-size: 11px; padding: 8px 12px; text-align: center; pointer-events: none; max-width: 90%; }
 .statusbar { display: flex; justify-content: space-between; gap: 8px 20px; flex-wrap: wrap; padding: 8px 16px; background: var(--bg); border-top: 1px solid var(--ink); font-size: 10px; }
 .credits a { text-decoration: underline; text-underline-offset: 2px; }
-.district-label { pointer-events: none; color: #55473C; font: 700 11px var(--font-main); letter-spacing: .045em; text-transform: uppercase; text-align: center; white-space: nowrap; text-shadow: -1px -1px 0 var(--bg), 1px -1px 0 var(--bg), -1px 1px 0 var(--bg), 1px 1px 0 var(--bg), 0 0 5px var(--bg); }
+
 .maplibregl-ctrl-top-right { top: 6px; right: 6px; }
 .maplibregl-ctrl-group { border-radius: 0; border: 1px solid var(--ink); background: var(--paper); box-shadow: 2px 3px 0 #2C262118 !important; }
 .maplibregl-ctrl-group button + button { border-top-color: var(--line); }
@@ -110,7 +110,7 @@ a { color: inherit; }
   .layer-list { gap: 6px; }
   .layer-list label { font-size: 11px; }
   .statusbar { font-size: 9px; padding: 6px 9px; }
-  .district-label { font-size: 9px; letter-spacing: 0; }
+
   .map-hint { bottom: 34px; font-size: 10px; }
   .building-panel { top: auto; bottom: 12px; right: 12px; width: calc(100% - 24px); max-height: 55%; }
 }

@@ -1,0 +1,637 @@
+{
+  "glyphs": "https://protomaps.github.io/basemaps-assets/fonts/{fontstack}/{range}.pbf",
+  "sources": {
+    "atlas-labels": {
+      "type": "geojson",
+      "data": "./data/labels.geojson"
+    }
+  },
+  "layers": [
+    {
+      "id": "street-labels-minor",
+      "type": "symbol",
+      "source": "roads",
+      "minzoom": 16,
+      "filter": [
+        "all",
+        [
+          "any",
+          [
+            "!=",
+            [
+              "to-string",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "NAME"
+                ],
+                ""
+              ]
+            ],
+            ""
+          ],
+          [
+            "!=",
+            [
+              "to-string",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "NAME_EN"
+                ],
+                ""
+              ]
+            ],
+            ""
+          ],
+          [
+            "!=",
+            [
+              "to-string",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "NAME_RU"
+                ],
+                ""
+              ]
+            ],
+            ""
+          ]
+        ],
+        [
+          "!",
+          [
+            "in",
+            [
+              "to-string",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "HIGHWAY"
+                ],
+                ""
+              ]
+            ],
+            [
+              "literal",
+              [
+                "motorway",
+                "trunk",
+                "primary",
+                "secondary",
+                "tertiary",
+                "residential",
+                "unclassified",
+                "living_street",
+                "road",
+                "service"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "layout": {
+        "symbol-placement": "line",
+        "symbol-spacing": 240,
+        "text-field": [
+          "case",
+          [
+            "!=",
+            [
+              "to-string",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "NAME_EN"
+                ],
+                ""
+              ]
+            ],
+            ""
+          ],
+          [
+            "to-string",
+            [
+              "coalesce",
+              [
+                "get",
+                "NAME_EN"
+              ],
+              ""
+            ]
+          ],
+          [
+            "!=",
+            [
+              "to-string",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "NAME"
+                ],
+                ""
+              ]
+            ],
+            ""
+          ],
+          [
+            "to-string",
+            [
+              "coalesce",
+              [
+                "get",
+                "NAME"
+              ],
+              ""
+            ]
+          ],
+          [
+            "to-string",
+            [
+              "coalesce",
+              [
+                "get",
+                "NAME_RU"
+              ],
+              ""
+            ]
+          ]
+        ],
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-size": 10,
+        "text-max-angle": 35,
+        "text-padding": 4,
+        "text-keep-upright": true,
+        "text-rotation-alignment": "map",
+        "text-pitch-alignment": "map",
+        "text-allow-overlap": false,
+        "text-ignore-placement": false
+      },
+      "paint": {
+        "text-color": "#66594C",
+        "text-halo-color": "#F5F1E1",
+        "text-halo-width": 1.1,
+        "text-halo-blur": 0.25
+      }
+    },
+    {
+      "id": "street-labels-local",
+      "type": "symbol",
+      "source": "roads",
+      "minzoom": 14.5,
+      "filter": [
+        "all",
+        [
+          "any",
+          [
+            "!=",
+            [
+              "to-string",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "NAME"
+                ],
+                ""
+              ]
+            ],
+            ""
+          ],
+          [
+            "!=",
+            [
+              "to-string",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "NAME_EN"
+                ],
+                ""
+              ]
+            ],
+            ""
+          ],
+          [
+            "!=",
+            [
+              "to-string",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "NAME_RU"
+                ],
+                ""
+              ]
+            ],
+            ""
+          ]
+        ],
+        [
+          "in",
+          [
+            "to-string",
+            [
+              "coalesce",
+              [
+                "get",
+                "HIGHWAY"
+              ],
+              ""
+            ]
+          ],
+          [
+            "literal",
+            [
+              "residential",
+              "unclassified",
+              "living_street",
+              "road",
+              "service"
+            ]
+          ]
+        ]
+      ],
+      "layout": {
+        "symbol-placement": "line",
+        "symbol-spacing": 240,
+        "text-field": [
+          "case",
+          [
+            "!=",
+            [
+              "to-string",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "NAME_EN"
+                ],
+                ""
+              ]
+            ],
+            ""
+          ],
+          [
+            "to-string",
+            [
+              "coalesce",
+              [
+                "get",
+                "NAME_EN"
+              ],
+              ""
+            ]
+          ],
+          [
+            "!=",
+            [
+              "to-string",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "NAME"
+                ],
+                ""
+              ]
+            ],
+            ""
+          ],
+          [
+            "to-string",
+            [
+              "coalesce",
+              [
+                "get",
+                "NAME"
+              ],
+              ""
+            ]
+          ],
+          [
+            "to-string",
+            [
+              "coalesce",
+              [
+                "get",
+                "NAME_RU"
+              ],
+              ""
+            ]
+          ]
+        ],
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-size": 11,
+        "text-max-angle": 35,
+        "text-padding": 4,
+        "text-keep-upright": true,
+        "text-rotation-alignment": "map",
+        "text-pitch-alignment": "map",
+        "text-allow-overlap": false,
+        "text-ignore-placement": false
+      },
+      "paint": {
+        "text-color": "#66594C",
+        "text-halo-color": "#F5F1E1",
+        "text-halo-width": 1.1,
+        "text-halo-blur": 0.25
+      }
+    },
+    {
+      "id": "street-labels-major",
+      "type": "symbol",
+      "source": "roads",
+      "minzoom": 12.5,
+      "filter": [
+        "all",
+        [
+          "any",
+          [
+            "!=",
+            [
+              "to-string",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "NAME"
+                ],
+                ""
+              ]
+            ],
+            ""
+          ],
+          [
+            "!=",
+            [
+              "to-string",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "NAME_EN"
+                ],
+                ""
+              ]
+            ],
+            ""
+          ],
+          [
+            "!=",
+            [
+              "to-string",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "NAME_RU"
+                ],
+                ""
+              ]
+            ],
+            ""
+          ]
+        ],
+        [
+          "in",
+          [
+            "to-string",
+            [
+              "coalesce",
+              [
+                "get",
+                "HIGHWAY"
+              ],
+              ""
+            ]
+          ],
+          [
+            "literal",
+            [
+              "motorway",
+              "trunk",
+              "primary",
+              "secondary",
+              "tertiary"
+            ]
+          ]
+        ]
+      ],
+      "layout": {
+        "symbol-placement": "line",
+        "symbol-spacing": 300,
+        "text-field": [
+          "case",
+          [
+            "!=",
+            [
+              "to-string",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "NAME_EN"
+                ],
+                ""
+              ]
+            ],
+            ""
+          ],
+          [
+            "to-string",
+            [
+              "coalesce",
+              [
+                "get",
+                "NAME_EN"
+              ],
+              ""
+            ]
+          ],
+          [
+            "!=",
+            [
+              "to-string",
+              [
+                "coalesce",
+                [
+                  "get",
+                  "NAME"
+                ],
+                ""
+              ]
+            ],
+            ""
+          ],
+          [
+            "to-string",
+            [
+              "coalesce",
+              [
+                "get",
+                "NAME"
+              ],
+              ""
+            ]
+          ],
+          [
+            "to-string",
+            [
+              "coalesce",
+              [
+                "get",
+                "NAME_RU"
+              ],
+              ""
+            ]
+          ]
+        ],
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-size": 12,
+        "text-max-angle": 35,
+        "text-padding": 4,
+        "text-keep-upright": true,
+        "text-rotation-alignment": "map",
+        "text-pitch-alignment": "map",
+        "text-allow-overlap": false,
+        "text-ignore-placement": false
+      },
+      "paint": {
+        "text-color": "#66594C",
+        "text-halo-color": "#F5F1E1",
+        "text-halo-width": 1.1,
+        "text-halo-blur": 0.25
+      }
+    },
+    {
+      "id": "labels-block",
+      "type": "symbol",
+      "source": "atlas-labels",
+      "minzoom": 13.5,
+      "maxzoom": 17,
+      "filter": [
+        "==",
+        [
+          "get",
+          "kind"
+        ],
+        "block"
+      ],
+      "layout": {
+        "text-field": [
+          "get",
+          "name_en"
+        ],
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-size": 11,
+        "text-transform": "none",
+        "text-padding": 5,
+        "text-allow-overlap": false,
+        "text-ignore-placement": false,
+        "text-pitch-alignment": "viewport",
+        "text-rotation-alignment": "viewport",
+        "text-max-width": 14
+      },
+      "paint": {
+        "text-color": "#817363",
+        "text-halo-color": "#F5F1E1",
+        "text-halo-width": 1.4,
+        "text-halo-blur": 0.25
+      }
+    },
+    {
+      "id": "labels-neighbourhood",
+      "type": "symbol",
+      "source": "atlas-labels",
+      "minzoom": 11.8,
+      "maxzoom": 16,
+      "filter": [
+        "==",
+        [
+          "get",
+          "kind"
+        ],
+        "neighbourhood"
+      ],
+      "layout": {
+        "text-field": [
+          "get",
+          "name_en"
+        ],
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-size": 12,
+        "text-transform": "none",
+        "text-padding": 5,
+        "text-allow-overlap": false,
+        "text-ignore-placement": false,
+        "text-pitch-alignment": "viewport",
+        "text-rotation-alignment": "viewport",
+        "text-max-width": 14
+      },
+      "paint": {
+        "text-color": "#66594C",
+        "text-halo-color": "#F5F1E1",
+        "text-halo-width": 1.4,
+        "text-halo-blur": 0.25
+      }
+    },
+    {
+      "id": "labels-district",
+      "type": "symbol",
+      "source": "atlas-labels",
+      "minzoom": 8,
+      "maxzoom": 13.2,
+      "filter": [
+        "==",
+        [
+          "get",
+          "kind"
+        ],
+        "district"
+      ],
+      "layout": {
+        "text-field": [
+          "get",
+          "name_en"
+        ],
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-size": 13,
+        "text-transform": "uppercase",
+        "text-padding": 5,
+        "text-allow-overlap": false,
+        "text-ignore-placement": false,
+        "text-pitch-alignment": "viewport",
+        "text-rotation-alignment": "viewport",
+        "text-max-width": 14
+      },
+      "paint": {
+        "text-color": "#55473C",
+        "text-halo-color": "#F5F1E1",
+        "text-halo-width": 1.4,
+        "text-halo-blur": 0.25
+      }
+    }
+  ]
+}

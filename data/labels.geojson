@@ -1,0 +1,974 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "district-avto",
+      "properties": {
+        "name_ru": "Автозаводский район",
+        "name_en": "Avtozavodsky District",
+        "kind": "district",
+        "source": "Original district label anchor / OSM NextGIS boundaries"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.284068,
+          53.536751
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "district-central",
+      "properties": {
+        "name_ru": "Центральный район",
+        "name_en": "Central District",
+        "kind": "district",
+        "source": "Editorial anchor near Central Park; https://samara.bebeshka.info/tolyatti/park-kultury-i-otdyha-600893/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.4189,
+          53.5098
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "district-komsa",
+      "properties": {
+        "name_ru": "Комсомольский район",
+        "name_en": "Komsomolsky District",
+        "kind": "district",
+        "source": "Editorial anchor near embankment; https://tlt-history.ru/naberezhnaya-komsomolskogo-rajona/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.456164,
+          53.474
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-18056275",
+      "properties": {
+        "name_ru": "17А квартал",
+        "name_en": "Block 17A",
+        "kind": "block",
+        "source": "OSM / NextGIS landuse relation/18056275"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.358762,
+          53.536616
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-47121302",
+      "properties": {
+        "name_ru": "5 квартал",
+        "name_en": "Block 5",
+        "kind": "block",
+        "source": "OSM / NextGIS landuse way/47121302"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.288021,
+          53.523003
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-47121303",
+      "properties": {
+        "name_ru": "9 квартал",
+        "name_en": "Block 9",
+        "kind": "block",
+        "source": "OSM / NextGIS landuse way/47121303"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.303637,
+          53.52364
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-47121304",
+      "properties": {
+        "name_ru": "13 квартал",
+        "name_en": "Block 13",
+        "kind": "block",
+        "source": "OSM / NextGIS landuse way/47121304"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.315048,
+          53.521625
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-47121305",
+      "properties": {
+        "name_ru": "1 квартал",
+        "name_en": "Block 1",
+        "kind": "block",
+        "source": "OSM / NextGIS landuse way/47121305"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.268247,
+          53.527015
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-47121306",
+      "properties": {
+        "name_ru": "3Б квартал",
+        "name_en": "Block 3B",
+        "kind": "block",
+        "source": "OSM / NextGIS landuse way/47121306"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.301306,
+          53.516012
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-47121307",
+      "properties": {
+        "name_ru": "8 квартал",
+        "name_en": "Block 8",
+        "kind": "block",
+        "source": "OSM / NextGIS landuse way/47121307"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.283088,
+          53.502554
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-47121308",
+      "properties": {
+        "name_ru": "3 квартал",
+        "name_en": "Block 3",
+        "kind": "block",
+        "source": "OSM / NextGIS landuse way/47121308"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.266062,
+          53.518452
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-47121309",
+      "properties": {
+        "name_ru": "6 квартал",
+        "name_en": "Block 6",
+        "kind": "block",
+        "source": "OSM / NextGIS landuse way/47121309"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.264581,
+          53.51203
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-47121310",
+      "properties": {
+        "name_ru": "7 квартал",
+        "name_en": "Block 7",
+        "kind": "block",
+        "source": "OSM / NextGIS landuse way/47121310"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.284875,
+          53.509917
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-47121311",
+      "properties": {
+        "name_ru": "3А квартал",
+        "name_en": "Block 3A",
+        "kind": "block",
+        "source": "OSM / NextGIS landuse way/47121311"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.286388,
+          53.517353
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-47121313",
+      "properties": {
+        "name_ru": "11 квартал",
+        "name_en": "Block 11",
+        "kind": "block",
+        "source": "OSM / NextGIS landuse way/47121313"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.297915,
+          53.509249
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-47121315",
+      "properties": {
+        "name_ru": "10 квартал",
+        "name_en": "Block 10",
+        "kind": "block",
+        "source": "OSM / NextGIS landuse way/47121315"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.305812,
+          53.532126
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-47121318",
+      "properties": {
+        "name_ru": "2 квартал",
+        "name_en": "Block 2",
+        "kind": "block",
+        "source": "OSM / NextGIS landuse way/47121318"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.269991,
+          53.533946
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-47121321",
+      "properties": {
+        "name_ru": "4 квартал",
+        "name_en": "Block 4",
+        "kind": "block",
+        "source": "OSM / NextGIS landuse way/47121321"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.29046,
+          53.532691
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-47121324",
+      "properties": {
+        "name_ru": "19 квартал",
+        "name_en": "Block 19",
+        "kind": "block",
+        "source": "OSM / NextGIS landuse way/47121324"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.339025,
+          53.54535
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-47121325",
+      "properties": {
+        "name_ru": "20 квартал",
+        "name_en": "Block 20",
+        "kind": "block",
+        "source": "OSM / NextGIS landuse way/47121325"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.353551,
+          53.543765
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-47121326",
+      "properties": {
+        "name_ru": "17 квартал",
+        "name_en": "Block 17",
+        "kind": "block",
+        "source": "OSM / NextGIS landuse way/47121326"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.347799,
+          53.535843
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-47121327",
+      "properties": {
+        "name_ru": "18 квартал",
+        "name_en": "Block 18",
+        "kind": "block",
+        "source": "OSM / NextGIS landuse way/47121327"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.328111,
+          53.546058
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-47121328",
+      "properties": {
+        "name_ru": "18А квартал",
+        "name_en": "Block 18A",
+        "kind": "block",
+        "source": "OSM / NextGIS landuse way/47121328"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.320863,
+          53.546596
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-47121329",
+      "properties": {
+        "name_ru": "14 квартал",
+        "name_en": "Block 14",
+        "kind": "block",
+        "source": "OSM / NextGIS landuse way/47121329"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.331481,
+          53.528751
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-47121330",
+      "properties": {
+        "name_ru": "16 квартал",
+        "name_en": "Block 16",
+        "kind": "block",
+        "source": "OSM / NextGIS landuse way/47121330"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.337012,
+          53.53728
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-47121331",
+      "properties": {
+        "name_ru": "15 квартал",
+        "name_en": "Block 15",
+        "kind": "block",
+        "source": "OSM / NextGIS landuse way/47121331"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.322306,
+          53.538409
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-47121332",
+      "properties": {
+        "name_ru": "12 квартал",
+        "name_en": "Block 12",
+        "kind": "block",
+        "source": "OSM / NextGIS landuse way/47121332"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.320611,
+          53.531529
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-47121333",
+      "properties": {
+        "name_ru": "21 квартал",
+        "name_en": "Block 21",
+        "kind": "block",
+        "source": "OSM / NextGIS landuse way/47121333"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.363356,
+          53.542247
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-126109772",
+      "properties": {
+        "name_ru": "31 квартал",
+        "name_en": "Block 31",
+        "kind": "block",
+        "source": "OSM / NextGIS landuse way/126109772"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.279692,
+          53.532387
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-126177597",
+      "properties": {
+        "name_ru": "32 квартал",
+        "name_en": "Block 32",
+        "kind": "block",
+        "source": "OSM / NextGIS landuse way/126177597"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.277435,
+          53.523447
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-126475464",
+      "properties": {
+        "name_ru": "72 квартал",
+        "name_en": "Block 72",
+        "kind": "block",
+        "source": "OSM / NextGIS landuse way/126475464"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.43759,
+          53.507965
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-127184766",
+      "properties": {
+        "name_ru": "73 квартал",
+        "name_en": "Block 73",
+        "kind": "block",
+        "source": "OSM / NextGIS landuse way/127184766"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.448032,
+          53.508721
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-128038007",
+      "properties": {
+        "name_ru": "11А квартал",
+        "name_en": "Block 11A",
+        "kind": "block",
+        "source": "OSM / NextGIS landuse way/128038007"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.297544,
+          53.502673
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-129653312",
+      "properties": {
+        "name_ru": "38 квартал",
+        "name_en": "Block 38",
+        "kind": "block",
+        "source": "OSM / NextGIS landuse way/129653312"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.411225,
+          53.51218
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-129653313",
+      "properties": {
+        "name_ru": "26 квартал",
+        "name_en": "Block 26",
+        "kind": "block",
+        "source": "OSM / NextGIS landuse way/129653313"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.42633,
+          53.514283
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-129653314",
+      "properties": {
+        "name_ru": "19 А квартал",
+        "name_en": "Block 19A",
+        "kind": "block",
+        "source": "OSM / NextGIS landuse way/129653314"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.430316,
+          53.518724
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-129653315",
+      "properties": {
+        "name_ru": "69 квартал",
+        "name_en": "Block 69",
+        "kind": "block",
+        "source": "OSM / NextGIS landuse way/129653315"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.417305,
+          53.507176
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-129653317",
+      "properties": {
+        "name_ru": "16 квартал",
+        "name_en": "Block 16",
+        "kind": "block",
+        "source": "OSM / NextGIS landuse way/129653317"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.422875,
+          53.520105
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-129653318",
+      "properties": {
+        "name_ru": "60 квартал",
+        "name_en": "Block 60",
+        "kind": "block",
+        "source": "OSM / NextGIS landuse way/129653318"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.414389,
+          53.506861
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-129653319",
+      "properties": {
+        "name_ru": "30 квартал",
+        "name_en": "Block 30",
+        "kind": "block",
+        "source": "OSM / NextGIS landuse way/129653319"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.420241,
+          53.5134
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-129653320",
+      "properties": {
+        "name_ru": "19 квартал",
+        "name_en": "Block 19",
+        "kind": "block",
+        "source": "OSM / NextGIS landuse way/129653320"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.427591,
+          53.519236
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-129653321",
+      "properties": {
+        "name_ru": "36 квартал",
+        "name_en": "Block 36",
+        "kind": "block",
+        "source": "OSM / NextGIS landuse way/129653321"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.413607,
+          53.509428
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-129653322",
+      "properties": {
+        "name_ru": "71 квартал",
+        "name_en": "Block 71",
+        "kind": "block",
+        "source": "OSM / NextGIS landuse way/129653322"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.424755,
+          53.508091
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-129693602",
+      "properties": {
+        "name_ru": "14А квартал",
+        "name_en": "Block 14A",
+        "kind": "block",
+        "source": "OSM / NextGIS landuse way/129693602"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.338727,
+          53.527529
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-130050006",
+      "properties": {
+        "name_ru": "71 квартал",
+        "name_en": "Block 71",
+        "kind": "block",
+        "source": "OSM / NextGIS landuse way/130050006"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.425825,
+          53.504444
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-130050012",
+      "properties": {
+        "name_ru": "75 Квартал",
+        "name_en": "Block 75",
+        "kind": "block",
+        "source": "OSM / NextGIS landuse way/130050012"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.417359,
+          53.502416
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "area-131859578",
+      "properties": {
+        "name_ru": "Калина",
+        "name_en": "Kalina",
+        "kind": "neighbourhood",
+        "source": "OSM / NextGIS landuse way/131859578"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.315678,
+          53.547018
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-134390615",
+      "properties": {
+        "name_ru": "46 квартал",
+        "name_en": "Block 46",
+        "kind": "block",
+        "source": "OSM / NextGIS landuse way/134390615"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.407681,
+          53.510628
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "area-192268689",
+      "properties": {
+        "name_ru": "Лесное",
+        "name_en": "Lesnoye",
+        "kind": "neighbourhood",
+        "source": "OSM / NextGIS landuse way/192268689"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.357368,
+          53.499941
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-240734472",
+      "properties": {
+        "name_ru": "14Б квартал",
+        "name_en": "Block 14B",
+        "kind": "block",
+        "source": "OSM / NextGIS landuse way/240734472"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.335611,
+          53.524279
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-554338474",
+      "properties": {
+        "name_ru": "32 квартал",
+        "name_en": "Block 32",
+        "kind": "block",
+        "source": "OSM / NextGIS landuse way/554338474"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.415232,
+          53.512552
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "area-1007583189",
+      "properties": {
+        "name_ru": "Портпосёлок",
+        "name_en": "Portposyolok",
+        "kind": "neighbourhood",
+        "source": "OSM / NextGIS landuse way/1007583189"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.362333,
+          53.474874
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "area-shlyuzovoy",
+      "properties": {
+        "name_ru": "Шлюзовой",
+        "name_en": "Shlyuzovoy",
+        "kind": "neighbourhood",
+        "source": "https://ru.wikipedia.org/wiki/Шлюзовой_(микрорайон)"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.532222,
+          53.468056
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "area-povolzhsky",
+      "properties": {
+        "name_ru": "Поволжский",
+        "name_en": "Povolzhsky",
+        "kind": "neighbourhood",
+        "source": "https://ru.wikipedia.org/wiki/Поволжский"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.764167,
+          53.588056
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "area-fedorovka",
+      "properties": {
+        "name_ru": "Фёдоровка",
+        "name_en": "Fyodorovka",
+        "kind": "neighbourhood",
+        "source": "https://www.komandirovka.ru/cities/fedorovka-tlt/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.632198,
+          53.466701
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "area-zhigmore",
+      "properties": {
+        "name_ru": "Жигулёвское море",
+        "name_en": "Zhigulyovskoye More",
+        "kind": "neighbourhood",
+        "source": "Approximate label near named settlement bus stop: https://opentgl.github.io/route/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.514116,
+          53.483414
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "area-nagorny",
+      "properties": {
+        "name_ru": "Нагорный",
+        "name_en": "Nagorny",
+        "kind": "neighbourhood",
+        "source": "Approximate label near named neighbourhood bus stop: https://opentgl.github.io/route/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.518539,
+          53.481204
+        ]
+      }
+    }
+  ]
+}

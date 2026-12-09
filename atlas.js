@@ -1,4 +1,4 @@
-/* Tolyatti Atlas / v0.2.2. Static GitHub Pages application. */
+/* Tolyatti Atlas / v0.3.0. Static GitHub Pages application. */
 'use strict';
 
 // Bounds and district centres are taken from the supplied boundaries.geojson.
@@ -10,9 +10,9 @@ const DISTRICTS = {
 };
 const GROUPS = {
   buildings: ['buildings-2d', 'buildings-outline', 'buildings-3d'],
-  roads: ['roads-minor-casing', 'roads-minor', 'roads-major-casing', 'roads-major', 'roads-paths'],
+  roads: ['roads-minor-casing', 'roads-minor', 'roads-major-casing', 'roads-major', 'roads-paths', 'street-labels-major', 'street-labels-local', 'street-labels-minor'],
   green: ['vegetation'], water: ['water', 'city-water-base'], landuse: ['landuse'],
-  railways: ['railways'], boundaries: ['city-outline', 'district-outline']
+  railways: ['railways'], boundaries: ['city-outline', 'district-outline', 'labels-district']
 };
 const BUILDING_TYPES = {
   yes: 'Building', apartments: 'Apartment building', house: 'House', detached: 'Detached house',
@@ -27,7 +27,10 @@ const BUILDING_TYPES = {
 Object.assign(BUILDING_TYPES, {"supermarket": "Supermarket", "guardhouse": "Guardhouse", "administrative": "Administrative building", "greenhouse": "Greenhouse", "storage_tank": "Storage tank", "manufacture": "Manufacturing building", "fire_station": "Fire station", "retail;apartments": "Mixed-use residential building", "train_station": "Train station", "grandstand": "Grandstand", "mosque": "Mosque", "government": "Government building", "factory": "Factory", "chapel": "Chapel", "stable": "Stable", "production_hall": "Production hall", "hut": "Hut", "bridge": "Bridge", "stadium": "Stadium", "cathedral": "Cathedral", "transportation": "Transport building", "shelter": "Shelter", "bandstand": "Bandstand", "app": "Building", "fuel": "Filling station", "shop": "Shop", "barn": "Barn", "water_tower": "Water tower", "shed": "Shed", "presbytery": "Presbytery"});
 const $ = id => document.getElementById(id);
 let map, popup, hoverId = null, selectedId = null, mode = '2d', ready = false;
-const markers = [];
+let profiles = Object.create(null);
+let profileRender = 0;
+const STREET_LABELS = ['street-labels-major', 'street-labels-local', 'street-labels-minor'];
+const PLACE_LABELS = ['labels-district', 'labels-neighbourhood', 'labels-block'];
 const enabled = Object.fromEntries(Object.keys(GROUPS).map(key => [key, true]));
 const clean = value => value == null ? '' : String(value).trim();
 const first = (...values) => values.map(clean).find(Boolean) || '';
@@ -110,7 +113,10 @@ const TRANSLATIONS = {
   "Height": "Высота",
   "Relocated": "Перенесено",
   "Relocated from": "Откуда перенесено",
-  "Old Stavropol": "Старый Ставрополь",
+  "Stavropol-on-the-Volga": "Ставрополь-на-Волге",
+  "Data & Licences": "Данные и лицензии",
+  "Loading profile…": "Загрузка карточки…",
+  "Profile unavailable; showing available building data.": "Карточка недоступна; показаны имеющиеся сведения о здании.",
   "Source:": "Источник:",
   "Relocation source": "Источник о переносе",
   "Construction year from housing registry; not independently verified.": "Год постройки из жилищного реестра; независимо не проверен.",
@@ -165,18 +171,19 @@ function setLanguage(next) {
     if (!el.dataset.originalAria) el.dataset.originalAria = el.getAttribute('aria-label');
     el.setAttribute('aria-label', tr(el.dataset.originalAria));
   });
+  $('data-credits-link').href = next === 'ru' ? 'https://github.com/nastiab1/tolyatti-atlas/blob/main/README.ru.md#данные-и-источники' : 'https://github.com/nastiab1/tolyatti-atlas#data--sources';
   $('lang-en').setAttribute('aria-pressed', String(next === 'en'));
   $('lang-ru').setAttribute('aria-pressed', String(next === 'ru'));
   if (!ready) { $('loading').textContent = tr('Loading atlas…'); $('map-status').textContent = tr('INITIALISING / 2D'); }
   $('timeline-mode-label').textContent = historyActive ? `${tr('Present through')} ${$('timeline-range').value}` : tr('Present-day map');
   updatePlaybackLabel();
   if (ready) {
-    markers.forEach((marker, index) => { marker.getElement().textContent = tr(Object.values(DISTRICTS)[index].name); });
+    updateLabelLanguage();
     for (const [selector, label] of [['.maplibregl-ctrl-zoom-in','Zoom in'],['.maplibregl-ctrl-zoom-out','Zoom out'],['.maplibregl-ctrl-compass','Reset bearing to north']]) {
       const button = document.querySelector(selector); if (button) { button.title = tr(label); button.setAttribute('aria-label', tr(label)); }
     }
     if (selectedProps) {
-      if (isTrue(selectedProps.featured)) $('building-detail').replaceChildren(buildingContent(selectedProps, true));
+      if (hasProfile(selectedProps) || isTrue(selectedProps.featured)) renderProfile(selectedProps);
       else if (popup.isOpen()) { popup.setDOMContent(buildingContent(selectedProps)); const close = document.querySelector('.maplibregl-popup-close-button'); if (close) close.setAttribute('aria-label', tr('Close popup')); }
     }
     updateStatus();
@@ -283,9 +290,12 @@ function showError(message) {
 function setVisibility(id, visible) {
   if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', visible ? 'visible' : 'none');
 }
-function updateMarkers() {
-  const visible = enabled.boundaries && map.getZoom() < 13.2;
-  for (const marker of markers) marker.getElement().style.display = visible ? '' : 'none';
+function updateLabelLanguage() {
+  const keys = language === 'ru' ? ['NAME_RU','NAME','NAME_EN'] : ['NAME_EN','NAME','NAME_RU'];
+  const value = k => ['to-string', ['coalesce', ['get', k], '']];
+  const roadText = ['case', ['!=', value(keys[0]), ''], value(keys[0]), ['!=', value(keys[1]), ''], value(keys[1]), value(keys[2])];
+  for (const id of STREET_LABELS) if (map.getLayer(id)) map.setLayoutProperty(id, 'text-field', roadText);
+  for (const id of PLACE_LABELS) if (map.getLayer(id)) map.setLayoutProperty(id, 'text-field', ['get', language === 'ru' ? 'name_ru' : 'name_en']);
 }
 function updateLayers() {
   for (const [group, ids] of Object.entries(GROUPS)) {
@@ -295,7 +305,6 @@ function updateLayers() {
       setVisibility(id, visible);
     }
   }
-  updateMarkers();
 }
 function updateStatus() {
   const center = map.getCenter();
@@ -345,6 +354,7 @@ function clearHover() {
   if (map) map.getCanvas().style.cursor = '';
 }
 function clearSelectionState() {
+  profileRender++;
   if (selectedId !== null) setState(selectedId, { selected: false });
   selectedId = null;
   selectedProps = null;
@@ -378,7 +388,7 @@ function safeImageURL(value) {
     return ['https:', 'http:'].includes(url.protocol) ? url.href : null;
   } catch { return null; }
 }
-function buildingContent(properties, extended = false) {
+function buildingContent(properties, extended = false, external = false) {
   const p = properties || {};
   const title = cardValue(language === 'ru' ? p.NAME_RU : p.NAME_EN, p.NAME, p.NAME_RU, p.NAME_EN, typeLabel(p.BUILDING));
   const address = [p.A_STRT, p.A_HSNMBR].filter(v => !missing(v)).map(clean).join(', ');
@@ -412,7 +422,7 @@ function buildingContent(properties, extended = false) {
     const date = clean(p.date_relocated);
     const display = /^\d{4}-\d{2}-\d{2}$/.test(date) && Number.isFinite(Date.parse(date)) ? new Intl.DateTimeFormat(language === 'ru' ? 'ru-RU' : 'en-GB', {dateStyle:'long', timeZone:'UTC'}).format(new Date(date+'T00:00:00Z')) : p.year_relocated;
     row('Relocated', display);
-    row('Relocated from', language === 'en' && p.relocated_from === 'Старый Ставрополь' ? 'Old Stavropol' : p.relocated_from);
+    row('Relocated from', ['Старый Ставрополь', 'Ставрополь-на-Волге'].includes(p.relocated_from) ? tr('Stavropol-on-the-Volga') : p.relocated_from);
   }
   container.append(dl);
   if (!missing(p.relocation_source)) {
@@ -421,19 +431,95 @@ function buildingContent(properties, extended = false) {
   }
   if (year && !missing(p.year_source) && !isTrue(p.year_verified)) container.append(makeNode('p', tr('Construction year from housing registry; not independently verified.'), 'building-note'));
   const description = cardValue(language === 'en' ? p.description_en : p.description, p.description, p.description_en);
-  if (extended && !missing(description)) container.append(makeNode('p', description, 'building-description'));
-  if (extended && !missing(p.source)) container.append(makeNode('p', `${tr('Source:')} ${p.source}`, 'building-note'));
+  if (extended && !external && !missing(description)) container.append(makeNode('p', description, 'building-description'));
+  if (extended && !external && !missing(p.source)) container.append(makeNode('p', `${tr('Source:')} ${p.source}`, 'building-note'));
   if (!exactHeight) container.append(makeNode('p', tr(levels ? '3D height estimated from floor count (3 m per floor).' : '3D height is illustrative; floor count is not recorded.'), 'building-note'));
   return container;
 }
+// Editorial profiles are indexed by stable OSM type + ID, not transient MapLibre feature IDs.
+function profileSlug(p) {
+  const key = `${clean(p.OSM_TYPE)}_${clean(p.OSM_ID)}`;
+  const slug = Object.hasOwn(profiles, key) ? profiles[key] : '';
+  return typeof slug === 'string' && /^[a-z0-9][a-z0-9-]*$/.test(slug) ? slug : '';
+}
+function hasProfile(p) { return !!profileSlug(p); }
+async function loadProfileIndex() {
+  try {
+    const response = await fetch(new URL('buildings/index.json', document.baseURI), {cache:'no-cache'});
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const data = await response.json();
+    if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('Invalid profile index');
+    profiles = data;
+  } catch (error) { console.warn('Atlas profile index unavailable; using existing GIS cards.', error); }
+}
+function parseProfile(html, baseURL) {
+  const parsed = new DOMParser().parseFromString(html, 'text/html');
+  const allowed = new Set(['ARTICLE','SECTION','DIV','P','H2','H3','H4','H5','H6','FIGURE','FIGCAPTION','IMG','A','UL','OL','LI','STRONG','B','EM','I','BR','HR','BLOCKQUOTE','DL','DT','DD','TABLE','THEAD','TBODY','TR','TH','TD','SPAN','SMALL','SUP','SUB']);
+  for (const el of [...parsed.body.querySelectorAll('*')]) {
+    if (!allowed.has(el.tagName)) { el.remove(); continue; }
+    for (const attr of [...el.attributes]) {
+      if (!['class','data-profile-cover','src','href','alt','title','width','height','colspan','rowspan','lang'].includes(attr.name)) el.removeAttribute(attr.name);
+    }
+    for (const attr of ['src','href']) {
+      if (!el.hasAttribute(attr)) continue;
+      try {
+        const url = new URL(el.getAttribute(attr), baseURL);
+        if (!['https:','http:'].includes(url.protocol)) throw new Error('Unsafe URL');
+        el.setAttribute(attr, url.href);
+      } catch { el.removeAttribute(attr); }
+    }
+    if (el.tagName === 'A') { el.target = '_blank'; el.rel = 'noopener noreferrer'; }
+    if (el.tagName === 'IMG') { el.loading = 'lazy'; el.addEventListener('error', () => el.remove()); }
+  }
+  const cover = parsed.body.querySelector('[data-profile-cover]');
+  if (cover) { cover.remove(); cover.classList.add('profile-cover'); }
+  const body = makeNode('div', '', 'profile-content');
+  body.append(...parsed.body.childNodes);
+  return {cover, body};
+}
+async function renderProfile(p) {
+  const generation = ++profileRender;
+  const lang = language;
+  const slug = profileSlug(p);
+  const target = $('building-detail');
+  const initial = buildingContent(p, true, !!slug);
+  target.replaceChildren(initial);
+  if (!slug) return;
+  const loading = makeNode('p', tr('Loading profile…'), 'building-note');
+  initial.append(loading);
+  try {
+    let profile = null;
+    for (const candidate of [lang, lang === 'ru' ? 'en' : 'ru']) {
+      const url = new URL(`buildings/${slug}/${candidate}.html`, document.baseURI);
+      const response = await fetch(url, {cache:'no-cache'});
+      if (response.ok) { profile = parseProfile(await response.text(), url); break; }
+      if (response.status !== 404) throw new Error(`Profile HTTP ${response.status}`);
+    }
+    if (!profile) throw new Error('Profile files not found');
+    if (generation !== profileRender || p !== selectedProps || lang !== language) return;
+    loading.remove();
+    if (profile.cover) {
+      initial.querySelector('.building-photo')?.remove();
+      initial.querySelector('.building-title').after(profile.cover);
+    }
+    initial.append(profile.body);
+  } catch (error) {
+    if (generation !== profileRender || p !== selectedProps || lang !== language) return;
+    console.warn('Atlas profile:', error);
+    const fallback = buildingContent(p, true);
+    fallback.append(makeNode('p', tr('Profile unavailable; showing available building data.'), 'building-note'));
+    target.replaceChildren(fallback);
+  }
+}
+
 function selectBuilding(feature, lngLat) {
   closeSelection();
   selectedId = feature.id ?? null;
   setState(selectedId, { selected: true });
   const props = feature.properties;
   selectedProps = props;
-  if (isTrue(props.featured)) {
-    $('building-detail').replaceChildren(buildingContent(props, true));
+  if (hasProfile(props) || isTrue(props.featured)) {
+    renderProfile(props);
     $('building-panel').hidden = false;
   } else {
     popup.setLngLat(lngLat).setDOMContent(buildingContent(props)).addTo(map);
@@ -446,10 +532,6 @@ function installUI() {
   popup.on('close', clearSelectionState);
   map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right');
   map.addControl(new maplibregl.ScaleControl({ maxWidth: 100, unit: 'metric' }), 'bottom-right');
-  for (const district of Object.values(DISTRICTS)) {
-    const el = makeNode('div', tr(district.name), 'district-label');
-    markers.push(new maplibregl.Marker({ element: el, anchor: 'center' }).setLngLat(district.center).addTo(map));
-  }
   $('mode-2d').addEventListener('click', () => setMode('2d'));
   $('mode-3d').addEventListener('click', () => setMode('3d'));
   $('district').addEventListener('change', event => fitArea(event.target.value));
@@ -479,7 +561,6 @@ function installUI() {
     else closeSelection();
   });
   map.on('move', updateStatus);
-  map.on('zoom', updateMarkers);
   map.on('resize', updateStatus);
   document.addEventListener('keydown', event => { if (event.key === 'Escape') closeSelection(); });
   document.querySelectorAll('button:disabled, select:disabled, [data-group]:disabled').forEach(el => { el.disabled = false; });
@@ -493,9 +574,21 @@ async function init() {
     const response = await fetch(styleURL);
     if (!response.ok) throw new Error(`atlas-style.json: HTTP ${response.status}`);
     const style = await response.json();
+    await loadProfileIndex();
+    // Keep the existing atlas-style.json intact: label rules are maintained separately.
+    try {
+      const labelURL = new URL('atlas-labels-style.json', document.baseURI);
+      const labelResponse = await fetch(labelURL, {cache:'no-cache'});
+      if (!labelResponse.ok) throw new Error(`HTTP ${labelResponse.status}`);
+      const labels = await labelResponse.json();
+      style.glyphs = new URL(labels.glyphs, labelURL).href.replace(/%7B/gi, '{').replace(/%7D/gi, '}');
+      Object.assign(style.sources, labels.sources);
+      style.layers.push(...labels.layers);
+    } catch (error) { console.warn('Atlas label style unavailable; continuing without new labels.', error); }
+
     // Resolve paths relative to the style file, including the GitHub project subdirectory.
     for (const source of Object.values(style.sources)) {
-      if (source.type === 'geojson' && typeof source.data === 'string') { const dataURL = new URL(source.data, styleURL); if (dataURL.pathname.endsWith('/buildings.geojson')) dataURL.searchParams.set('v', '0.2.2'); source.data = dataURL.href; }
+      if (source.type === 'geojson' && typeof source.data === 'string') { const dataURL = new URL(source.data, styleURL); if (dataURL.pathname.endsWith('/buildings.geojson')) dataURL.searchParams.set('v', '0.3.0'); source.data = dataURL.href; }
     }
     map = new maplibregl.Map({
       container: 'map', style, center: [49.43, 53.52], zoom: 10.1,
