@@ -30,6 +30,7 @@ Combining geographic data, historical research and visual design, the atlas expl
 - [x] External bilingual HTML building profiles (first profile: Nasledie)
 - [x] Building profile cover images, galleries and source links supported
 - [x] Street names with zoom-dependent visibility
+- [ ] Self-host Cyrillic and Latin map glyphs (Montserrat)
 - [x] Independent district label positioning
 - [x] Initial neighbourhood and block labels
 - [x] Compact map attribution
@@ -66,7 +67,7 @@ Geographic data have been converted to GeoJSON and enriched with selected housin
 
 Historical relocation source: [Tolyatti City Administration — Starikov family house](https://docs.tgl.ru/news/item/21083-70-let-nazad-stavropol-tolyatti-obrel-novuyu-zhizn-na-novom-meste/) and [Nasledie museum](https://musnasl.ru/museum.php?open_page=1334). Relocation on 1 May 1953 is recorded separately from the unknown original construction year.
 
-Label anchors are editorial positions, not administrative centroids. District and block labels use OSM/NextGIS geometry plus selected public location references (listed in [labels.geojson](data/labels.geojson)). See [editing guide](docs/ATLAS-EDITING.ru.md).
+Label anchors are editorial positions, not administrative centroids. District and block labels use OSM/NextGIS geometry plus selected public location references (listed in [labels.geojson](data/labels.geojson)).
 
 ## Third-party assets & licences
 
