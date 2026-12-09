@@ -22,18 +22,19 @@ Combining geographic data, historical research and visual design, the atlas expl
 - [x] Citywide 2D and simplified 3D visualisation
 - [x] Interactive building information pop-ups
 - [x] District navigation and basic map layer controls
-- [x] Initial integration of housing registry data (prepared for publication)
+- [x] Initial integration of housing registry data
 - [ ] Building typologies and construction periods
 - [ ] Architectural landmarks and detailed building profiles
 - [ ] Advanced thematic layers and filters
-- [ ] Historical timeline of urban development
+- [x] Construction timeline for surviving buildings (1950–present; 2D and 3D)
+- [ ] Historical reconstruction of the changing urban fabric
 - [ ] Historical maps and reconstruction of old Stavropol
 - [ ] Monumental art, mosaics and murals
 - [ ] Custom 3D models of selected buildings
 
 ## Development status
 
-A working prototype (v0.1) is available online. The map contains 23,455 building features. An initial housing registry import has been prepared, including construction years for 2,170 buildings. Data coverage is incomplete, and historical and architectural details are being researched and verified.
+The working prototype contains 23,455 building features, including imported construction years for 2,170 buildings. Version 0.2 introduces an interactive construction timeline with playback and an option to hide buildings of unknown age. It depicts surviving buildings on a modern basemap, not a reconstruction of past city layouts. Data coverage is incomplete; registry dates and architectural details are being researched and verified.
 
 ## Technologies
 

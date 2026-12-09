@@ -1,4 +1,4 @@
-/* Tolyatti Atlas / v0.1. Static GitHub Pages application. */
+/* Tolyatti Atlas / v0.2. Static GitHub Pages application. */
 'use strict';
 
 // Bounds and district centres are taken from the supplied boundaries.geojson.
@@ -32,6 +32,96 @@ const clean = value => value == null ? '' : String(value).trim();
 const first = (...values) => values.map(clean).find(Boolean) || '';
 const isTrue = value => value === true || value === 1 || /^(true|yes|1)$/i.test(clean(value));
 const positive = value => clean(value) !== '' && Number.isFinite(Number(value)) && Number(value) > 0 ? Number(value) : null;
+
+// Historical view uses accepted construction years only, never raw or commissioning dates.
+const TIMELINE_MIN = 1950;
+const TIMELINE_MAX = Math.max(2026, new Date().getFullYear());
+const HISTORY_YEAR = ['to-number', ['coalesce', ['get', 'year_built'], 0], 0];
+const HISTORY_KNOWN = ['>', HISTORY_YEAR, 0];
+const HISTORY_COLOR = ['case',
+  ['boolean', ['feature-state', 'selected'], false], '#2C2621',
+  ['boolean', ['feature-state', 'hover'], false], '#E27D40',
+  HISTORY_KNOWN, '#BC4B36', '#CFC8BA'
+];
+let historyActive = false, historyTimer = null, historyFrame = null;
+const historyOriginal = new Map();
+function historyFilter(year, showUnknown) {
+  const built = ['all', HISTORY_KNOWN, ['<=', HISTORY_YEAR, year]];
+  return showUnknown ? ['any', built, ['!', HISTORY_KNOWN]] : built;
+}
+function historyCombinedFilter(original, filter) {
+  return original ? ['all', original, filter] : filter;
+}
+function applyHistoryYear() {
+  if (!historyActive || !ready) return;
+  const year = Number($('timeline-range').value);
+  $('timeline-year').textContent = String(year);
+  $('timeline-mode-label').textContent = `Construction through ${year}`;
+  const filter = historyFilter(year, $('timeline-unknown').checked);
+  closeSelection();
+  clearHover();
+  for (const [id, original] of historyOriginal) {
+    map.setFilter(id, historyCombinedFilter(original.filter, filter));
+  }
+}
+function scheduleHistoryYear() {
+  $('timeline-year').textContent = $('timeline-range').value;
+  if (historyFrame !== null) cancelAnimationFrame(historyFrame);
+  historyFrame = requestAnimationFrame(() => { historyFrame = null; applyHistoryYear(); });
+}
+function stopHistoryPlayback() {
+  if (historyTimer !== null) clearInterval(historyTimer);
+  historyTimer = null;
+  $('timeline-play').textContent = '▶ Play';
+  $('timeline-play').setAttribute('aria-label', 'Play construction timeline');
+}
+function toggleHistory() {
+  if (!ready) return;
+  historyActive = !historyActive;
+  $('timeline-toggle').setAttribute('aria-expanded', String(historyActive));
+  $('timeline-content').hidden = !historyActive;
+  stopHistoryPlayback();
+  if (historyFrame !== null) { cancelAnimationFrame(historyFrame); historyFrame = null; }
+  closeSelection();
+  clearHover();
+  for (const [id, original] of historyOriginal) {
+    if (original.paint) map.setPaintProperty(id, original.paint, historyActive ? HISTORY_COLOR : original.color);
+    if (!historyActive) map.setFilter(id, original.filter);
+  }
+  if (historyActive) applyHistoryYear();
+  else $('timeline-mode-label').textContent = 'Present-day map';
+  requestAnimationFrame(() => map.resize());
+}
+function playHistory() {
+  if (!historyActive) return;
+  if (historyTimer !== null) { stopHistoryPlayback(); return; }
+  const range = $('timeline-range');
+  if (Number(range.value) >= TIMELINE_MAX) { range.value = String(TIMELINE_MIN); applyHistoryYear(); }
+  $('timeline-play').textContent = 'Ⅱ Pause';
+  $('timeline-play').setAttribute('aria-label', 'Pause construction timeline');
+  historyTimer = setInterval(() => {
+    range.value = String(Math.min(TIMELINE_MAX, Number(range.value) + 1));
+    applyHistoryYear();
+    if (Number(range.value) >= TIMELINE_MAX) stopHistoryPlayback();
+  }, 550);
+}
+function installTimeline() {
+  const range = $('timeline-range');
+  range.min = String(TIMELINE_MIN);
+  range.max = String(TIMELINE_MAX);
+  document.querySelector('.timeline-ticks span:last-child').textContent = String(TIMELINE_MAX);
+  for (const id of GROUPS.buildings) {
+    if (!map.getLayer(id)) continue;
+    const paint = id === 'buildings-2d' ? 'fill-color' : id === 'buildings-3d' ? 'fill-extrusion-color' : null;
+    historyOriginal.set(id, { filter: map.getFilter(id) ?? null, paint, color: paint ? map.getPaintProperty(id, paint) : null });
+  }
+  $('timeline-toggle').addEventListener('click', toggleHistory);
+  $('timeline-play').addEventListener('click', playHistory);
+  range.addEventListener('input', () => { stopHistoryPlayback(); scheduleHistoryYear(); });
+  $('timeline-unknown').addEventListener('change', scheduleHistoryYear);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stopHistoryPlayback(); });
+  $('timeline-toggle').disabled = false;
+}
 
 function showError(message) {
   $('loading').textContent = message;
@@ -170,6 +260,7 @@ function buildingContent(properties, extended = false) {
   if (exactHeight) row('Height', `${exactHeight} m`);
   row('OSM ID', first(p.OSM_TYPE) && clean(p.OSM_ID) ? `${p.OSM_TYPE} / ${p.OSM_ID}` : '');
   container.append(dl);
+  if (year && clean(p.year_source) && !isTrue(p.year_verified)) container.append(makeNode('p', 'Construction year from housing registry; not independently verified.', 'building-note'));
   if (extended && clean(p.description)) container.append(makeNode('p', p.description, 'building-description'));
   if (extended && clean(p.source)) container.append(makeNode('p', `Source: ${p.source}`, 'building-note'));
   if (!exactHeight) container.append(makeNode('p', levels ? '3D height estimated from floor count (3 m per floor).' : '3D height is illustrative; floor count is not recorded.', 'building-note'));
@@ -257,6 +348,7 @@ async function init() {
     map.once('load', () => {
       ready = true;
       installUI();
+      installTimeline();
       rotationAllowed(false);
       fitArea('all', false);
       updateLayers();

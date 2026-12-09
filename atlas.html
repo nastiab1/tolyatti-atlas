@@ -6,14 +6,14 @@
   <meta name="description" content="An independent architectural, historical and urban atlas of Tolyatti.">
   <title>Interactive Atlas — Tolyatti Atlas</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.0/dist/maplibre-gl.css">
-  <link rel="stylesheet" href="css/atlas.css">
+  <link rel="stylesheet" href="css/atlas.css?v=0.2">
   <script defer src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.0/dist/maplibre-gl.js"></script>
-  <script defer src="atlas.js"></script>
+  <script defer src="atlas.js?v=0.2"></script>
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="index.html" aria-label="Tolyatti Atlas home"><span class="brand-letter">T</span>OLYATTI<span class="brand-suffix"> / ATLAS</span></a>
-    <span class="edition">01 / URBAN FABRIC <span>· V.0.1</span></span>
+    <span class="edition">01 / URBAN FABRIC <span>· V.0.2</span></span>
     <div class="top-actions">
       <div class="mode" role="group" aria-label="Map view">
         <button id="mode-2d" type="button" aria-pressed="true" disabled>2D</button>
@@ -56,9 +56,31 @@
     <div id="map-hint" class="map-hint panel">Zoom in and click a building to explore.</div>
     <noscript><div class="loading panel">JavaScript is required to display the atlas.</div></noscript>
   </main>
+  <section class="timeline" aria-label="Construction timeline">
+    <div class="timeline-header">
+      <button id="timeline-toggle" type="button" aria-expanded="false" aria-controls="timeline-content" disabled>04 / TIMELINE</button>
+      <span id="timeline-mode-label" class="timeline-mode-label">Present-day map</span>
+    </div>
+    <div id="timeline-content" hidden>
+      <div class="timeline-controls">
+        <button id="timeline-play" type="button" aria-label="Play construction timeline">▶ Play</button>
+        <output id="timeline-year" for="timeline-range">1950</output>
+        <div class="timeline-track">
+          <input id="timeline-range" type="range" min="1950" max="2026" step="1" value="1950" aria-label="Construction year, up to and including">
+          <div class="timeline-ticks" aria-hidden="true"><span>1950</span><span>1960</span><span>1980</span><span>2000</span><span>2026</span></div>
+        </div>
+        <label class="timeline-unknown"><input type="checkbox" id="timeline-unknown" checked> Show unknown dates</label>
+      </div>
+      <div class="timeline-caption">
+        <span><i class="timeline-key known"></i>Built by selected year</span>
+        <span><i class="timeline-key unknown"></i>Date unknown</span>
+        <span class="timeline-disclaimer">Surviving buildings only · Modern basemap · Registry dates are not independently verified.</span>
+      </div>
+    </div>
+  </section>
   <footer class="statusbar">
     <div id="map-status" aria-live="polite">INITIALISING / 2D</div>
-    <div class="credits">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> · © <a href="https://data.nextgis.com/" target="_blank" rel="noopener">NextGIS</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a></div>
+    <div class="credits">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> · © <a href="https://data.nextgis.com/" target="_blank" rel="noopener">NextGIS</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a> · Housing: <a href="https://tochno.st/datasets/gisgkh" target="_blank" rel="noopener">Ministry of Construction / GIS ЖКХ; processed by «Если быть точным»</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>) · adapted by Tolyatti Atlas</div>
   </footer>
 </body>
 </html>
