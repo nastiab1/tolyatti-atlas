@@ -18,6 +18,11 @@
 
 ## Планируемые возможности
 
+- [x] Разделы авторских проектов и литературы о Тольятти на лендинге
+- [x] Горизонтальная галерея открыток с увеличением по клику
+- [ ] Добавить оригиналы открыток и обложку артбука
+- [ ] Расширить библиографию о городе
+
 - [x] Интерактивная архитектурная карта
 - [x] 2D- и упрощённая 3D-визуализация всего города
 - [x] Информационные попапы зданий
@@ -84,3 +89,5 @@
 Лицензии сторонних компонентов относятся только к соответствующим материалам и не распространяются автоматически на оригинальный код, дизайн и авторские тексты атласа.
 
 Подписи карты: [Noto Sans](https://fonts.google.com/noto/specimen/Noto+Sans), [SIL OFL 1.1](https://github.com/protomaps/basemaps-assets/blob/main/fonts/OFL.txt), © 2022 The Noto Project Authors; готовые глифы — [Protomaps](https://docs.protomaps.com/basemaps/maplibre). Текстура лендинга: [Paper Fibers](https://www.toptal.com/designers/subtlepatterns/paper-fibers/) — Heliodor jalba, через [Transparent Textures](https://www.transparenttextures.com/) (лицензию предстоит уточнить).
+
+Изображение книги на лендинге: [Tolyatti: Exploring Post-Soviet Spaces](https://thevelvetcell.com/shop/tolyatti), Michele Cera и Guido Sechi, The Velvet Cell, 2020. Используется внешняя ссылка на изображение издательства; открытая лицензия не подтверждена.

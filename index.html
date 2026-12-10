@@ -5,18 +5,20 @@
         <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
         <title>Tolyatti Atlas</title>
         <link rel="icon" type="image/x-icon" href="favicon.ico">
-        <link href="css/style.css?v=0.2.2-ui1" rel="stylesheet"/>
+        <link href="css/style.css?v=0.3-landing2" rel="stylesheet"/>
+        <script defer src="js/landing.js?v=0.3-landing1"></script>
     </head>
     <body>
-      <!--
+
         <nav>
-            <a class="swatch-nav blue" href="#avtograd"></a>
-            <a class="swatch-nav red" href="#vaz"></a>
-            <a class="swatch-nav ochre" href="#blocks"></a>
-            <a class="swatch-nav sage" href="#meta"></a>
-        </nav> -->
+            <a class="swatch-nav blue" href="#main" aria-label="Home" title="Home"></a>
+            <a class="swatch-nav red" href="#about" aria-label="About this project" title="About this project"></a>
+            <a class="swatch-nav ochre" href="#other" aria-label="My other projects" title="My other projects"></a>
+            <a class="swatch-nav sage" href="#books" aria-label="Books on Tolyatti" title="Books on Tolyatti"></a>
+        </nav>
+
         <main class="grid-container">
-            <section class="hero">
+            <section class="hero" id="main">
                 <h1 class="hero-title"><span class="letter-blue">T</span>OLYATTI<span class="letter-heart" aria-hidden="true">&#10084;&#65038;</span></h1>
                 <p class="hero-subtitle">
                     Exploring the layered identity of a city through architecture, history and cartography.
@@ -27,11 +29,67 @@
                     <a href="atlas.html" class="atlas-button">EXPLORE THE ATLAS &gt;&gt;</a>
                 </div>
             </section>
-            <div class="section-tag" id="avtograd">01 / ABOUT THIS PROJECT</div>
-            <div class="manifesto" id="vaz">
+            <div class="section-tag" id="about">01 / ABOUT THIS PROJECT</div>
+            <div class="manifesto">
                 Tolyatti is a city I fell in love with without ever having visited it. Fascinated by its complex history, architectural heritage and striking contrasts, I began exploring it from afar. What started as a personal fascination gradually evolved into an independent research and design project — an interactive 3D atlas revealing the city's architectural, historical and cultural layers.
             </div>
-            <!-- <div class="section-tag">02 / CHROMATIC DATA</div>
+
+            <h2 class="section-tag landing-section-tag" id="other">02 / MY OTHER PROJECTS</h2>
+            <section class="works-section" aria-labelledby="other">
+                <div class="works-scroll" tabindex="0" role="region" aria-label="Postcards and art book, horizontal gallery">
+                    <article class="work-group">
+                        <header class="work-heading">
+                            <h3>Postcards</h3>
+                            <p>Illustration / Print design</p>
+                        </header>
+                        <div class="postcard-row">
+                        <button class="work-image postcard-preview" type="button" data-preview aria-label="Enlarge postcard set">
+                            <img src="images/postcard1.webp" alt="Tolyatti postcard set" loading="lazy" decoding="async">
+                            <span class="image-fallback">POSTCARD / 01</span>
+                        </button>
+                        <button class="work-image postcard-preview" type="button" data-preview aria-label="Enlarge postcard 1">
+                            <img src="images/postcard2.webp" alt="Tolyatti postcard 1" loading="lazy" decoding="async">
+                            <span class="image-fallback">POSTCARD / 02</span>
+                        </button>
+                        <button class="work-image postcard-preview" type="button" data-preview aria-label="Enlarge postcard 2">
+                            <img src="images/postcard3.webp" alt="Tolyatti postcard 2" loading="lazy" decoding="async">
+                            <span class="image-fallback">POSTCARD / 03</span>
+                        </button>
+                        </div>
+                    </article>
+                    <article class="work-group artbook-group">
+                        <header class="work-heading">
+                            <h3>Art book</h3>
+                            <p>Editorial design / Visual research</p>
+                        </header>
+                        <div class="work-image artbook-cover">
+                            <img src="images/cover.webp" alt="Cover of my Tolyatti art book" loading="lazy" decoding="async">
+                            <span class="image-fallback">ART BOOK</span>
+                            <span class="coming-soon">COMING SOON</span>
+                        </div>
+                    </article>
+                </div>
+            </section>
+            <h2 class="section-tag landing-section-tag" id="books">03 / BOOKS ON TOLYATTI</h2>
+            <section class="books-section" aria-labelledby="books">
+                <article class="book-card">
+                    <a class="book-image work-image" href="https://thevelvetcell.com/shop/tolyatti" target="_blank" rel="noopener noreferrer" aria-label="Tolyatti — publisher's page">
+                        <img src="images/velvet-cell.webp" alt="Tolyatti, published by The Velvet Cell" loading="lazy" decoding="async">
+                        <span class="image-fallback">TOLYATTI / THE VELVET CELL</span>
+                    </a>
+                    <div class="book-copy">
+                        <p class="book-category">Photography / Urban studies</p>
+                        <h3>Tolyatti: Exploring Post-Soviet Spaces</h3>
+                        <p class="book-authors">Michele Cera &amp; Guido Sechi</p>
+                        <p class="book-meta">The Velvet Cell / 2020 / ISBN 978-1-908889-72-0</p>
+                        <p class="book-description">A photographic and scholarly study of the social life and shared spaces of Tolyatti, a Soviet planned industrial city.</p>
+                        <a class="book-link" href="https://thevelvetcell.com/shop/tolyatti" target="_blank" rel="noopener noreferrer">PUBLISHER'S WEBSITE ↗</a>
+                        <p class="book-credit">Image: The Velvet Cell / publisher's preview</p>
+                    </div>
+                </article>
+            </section>
+
+             <!-- <div class="section-tag">04 / CHROMATIC DATA</div>
             <div class="swatch-strip">
                 <div class="swatch swatch-1"></div>
                 <div class="swatch swatch-2"></div>
@@ -45,7 +103,8 @@
                     // TERRACOTTA: TRADITIONAL CLAY ELEMENTS<br/>
                     // OCHRE: THE STEPPE LANDSCAPE
                 </p>
-            </div> -->
+            </div>  -->
+
             <footer id="meta">
                 <div class="footer-note">
                     AN INDEPENDENT RESEARCH AND DESIGN PROJECT<br/>
@@ -57,5 +116,9 @@
                 </div>
             </footer>
         </main>
+        <dialog class="image-preview" id="postcard-lightbox" aria-label="Postcard preview">
+            <button type="button" class="preview-close" aria-label="Close preview" autofocus>×</button>
+            <img class="preview-image" alt="">
+        </dialog>
     </body>
 </html>
