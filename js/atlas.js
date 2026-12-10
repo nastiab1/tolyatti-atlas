@@ -39,6 +39,9 @@ const positive = value => clean(value) !== '' && Number.isFinite(Number(value)) 
 
 const TRANSLATIONS = {
   "Interactive map": "Интерактивная карта",
+  "T": "Т",
+  "OLYATTI": "ОЛЬЯТТИ",
+  "ATLAS": "АТЛАС",
   "← Home": "← Главная",
   "01 / EXPLORE": "01 / ОБЗОР",
   "All Tolyatti": "Весь Тольятти",
@@ -136,7 +139,7 @@ const TRANSLATIONS = {
   "Language": "Язык",
   "Map view": "Вид карты",
   "Return to the landing page": "Вернуться на главную",
-  "Tolyatti Atlas home": "Главная Tolyatti Atlas",
+  "Tolyatti Atlas home": "Главная страница атласа Тольятти",
   "Interactive map of Tolyatti": "Интерактивная карта Тольятти",
   "Map. Zoom in to explore buildings.": "Карта. Приблизь для просмотра зданий.",
   "Building details": "Информация о здании",
@@ -165,7 +168,7 @@ function setLanguage(next) {
   language = next;
   try { localStorage.setItem('atlas-language', next); } catch {}
   document.documentElement.lang = next;
-  document.title = next === 'ru' ? 'Интерактивная карта — Tolyatti Atlas' : 'Interactive map — Tolyatti Atlas';
+  document.title = next === 'ru' ? 'Интерактивная карта — Тольятти / Атлас' : 'Interactive map — Tolyatti Atlas';
   document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = el.dataset.i18n === 'Housing registry attribution' && next === 'en' ? 'Ministry of Construction / GIS ЖКХ; processed by «Если быть точным»' : el.dataset.i18n === 'Reset view' && next === 'en' ? '↺  Reset view' : el.dataset.i18n === 'Adapted by Tolyatti Atlas' && next === 'en' ? 'adapted by Tolyatti Atlas' : el.dataset.i18n === 'Museum heritage source' && next === 'en' ? 'Relocation history: Tolyatti City Administration' : tr(el.dataset.i18n); });
   document.querySelectorAll('[aria-label]').forEach(el => {
     if (!el.dataset.originalAria) el.dataset.originalAria = el.getAttribute('aria-label');
@@ -186,6 +189,7 @@ function setLanguage(next) {
       if (hasProfile(selectedProps) || isTrue(selectedProps.featured)) renderProfile(selectedProps);
       else if (popup.isOpen()) { popup.setDOMContent(buildingContent(selectedProps)); const close = document.querySelector('.maplibregl-popup-close-button'); if (close) close.setAttribute('aria-label', tr('Close popup')); }
     }
+    map.resize();
     updateStatus();
   }
 }

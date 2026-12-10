@@ -7,14 +7,14 @@
   <title>Interactive Atlas — Tolyatti Atlas</title>
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.0/dist/maplibre-gl.css">
-  <link rel="stylesheet" href="css/atlas.css?v=0.3.0">
+  <link rel="stylesheet" href="css/atlas.css?v=0.3.2-ui">
   <script defer src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.0/dist/maplibre-gl.js"></script>
-  <script defer src="js/atlas.js?v=0.3.0"></script>
+  <script defer src="js/atlas.js?v=0.3.2-ui"></script>
   <link rel="stylesheet" href="css/building-cards.css?v=0.3.0">
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="index.html" aria-label="Tolyatti Atlas home"><span class="brand-letter">T</span>OLYATTI<span class="brand-heart" aria-hidden="true">&#10084;&#65038;</span><span class="brand-suffix"> / ATLAS</span></a>
+    <a class="brand" href="index.html" aria-label="Tolyatti Atlas home"><span class="brand-letter" data-i18n="T">T</span><span data-i18n="OLYATTI">OLYATTI</span><span class="brand-heart" aria-hidden="true">&#10084;&#65038;</span><span class="brand-suffix"> / <span data-i18n="ATLAS">ATLAS</span></span></a>
     <span class="edition"><span data-i18n="Interactive map">Interactive map</span></span>
     <div class="top-actions">
       <div class="mode language" role="group" aria-label="Language"><button id="lang-en" type="button" aria-pressed="true" lang="en">EN</button><button id="lang-ru" type="button" aria-pressed="false" lang="ru">RU</button></div>
@@ -22,7 +22,6 @@
         <button id="mode-2d" type="button" aria-pressed="true" disabled>2D</button>
         <button id="mode-3d" type="button" aria-pressed="false" disabled>3D</button>
       </div>
-      <a class="home-link" href="index.html" aria-label="Return to the landing page"><span data-i18n="← Home">← Home</span></a>
     </div>
   </header>
   <main class="atlas" aria-label="Interactive map of Tolyatti">

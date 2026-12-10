@@ -18,6 +18,11 @@ Combining geographic data, historical research and visual design, the atlas expl
 
 ## Planned features
 
+- [x] Landing page sections for author projects and books on Tolyatti
+- [x] Horizontally scrollable postcard gallery with image previews
+- [ ] Add original postcard images and art book cover
+- [ ] Expand the city bibliography
+
 - [x] Interactive architectural map
 - [x] Citywide 2D and simplified 3D visualisation
 - [x] Interactive building information pop-ups
@@ -30,7 +35,9 @@ Combining geographic data, historical research and visual design, the atlas expl
 - [x] External bilingual HTML building profiles (first profile: Nasledie)
 - [x] Building profile cover images, galleries and source links supported
 - [x] Street names with zoom-dependent visibility
-- [x] Improve cartographic typography and map label legibility
+- [x] Improve cartographic typography and use integer zoom thresholds
+- [x] Accessible-sized map hint and consistent bilingual navigation controls
+- [ ] Muted regional context map (Volga, Kuybyshev Reservoir, land cover, roads and railways; no buildings or labels)
 - [ ] Self-host Cyrillic and Latin map glyphs (Montserrat)
 - [x] Independent district label positioning
 - [x] Initial neighbourhood and block labels
@@ -83,3 +90,5 @@ Map labels use [Noto Sans](https://fonts.google.com/noto/specimen/Noto+Sans) ([S
 The original NextGIS QGIS project and styles are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); its QGIS symbols are credited to Yury Ryabov and Pavel Sergeev under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). These licences apply if those assets are reused.
 
 Third-party licences apply to their respective components only, not automatically to the atlas's original code, design or editorial content.
+
+Landing page book image: [Tolyatti: Exploring Post-Soviet Spaces](https://thevelvetcell.com/shop/tolyatti), Michele Cera and Guido Sechi, The Velvet Cell, 2020. Publisher-hosted preview image; no open licence has been confirmed.
