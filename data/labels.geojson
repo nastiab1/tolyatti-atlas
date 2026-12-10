@@ -42,13 +42,13 @@
         "name_ru": "Комсомольский район",
         "name_en": "Komsomolsky District",
         "kind": "district",
-        "source": "Editorial anchor near embankment; https://tlt-history.ru/naberezhnaya-komsomolskogo-rajona/"
+        "source": "Editorial anchor shifted north-east into built-up area of Komsomolsky District"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          49.456164,
-          53.474
+          49.4625,
+          53.4788
         ]
       }
     },

@@ -11,7 +11,7 @@
       "id": "street-labels-minor",
       "type": "symbol",
       "source": "roads",
-      "minzoom": 16,
+      "minzoom": 15.2,
       "filter": [
         "all",
         [
@@ -97,7 +97,7 @@
       ],
       "layout": {
         "symbol-placement": "line",
-        "symbol-spacing": 240,
+        "symbol-spacing": 180,
         "text-field": [
           "case",
           [
@@ -167,8 +167,22 @@
         "text-font": [
           "Noto Sans Regular"
         ],
-        "text-size": 10,
-        "text-max-angle": 35,
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          15.2,
+          12.5,
+          16.5,
+          13.5,
+          18,
+          15
+        ],
+        "text-max-angle": 40,
         "text-padding": 4,
         "text-keep-upright": true,
         "text-rotation-alignment": "map",
@@ -177,17 +191,17 @@
         "text-ignore-placement": false
       },
       "paint": {
-        "text-color": "#66594C",
+        "text-color": "#4A4037",
         "text-halo-color": "#F5F1E1",
-        "text-halo-width": 1.1,
-        "text-halo-blur": 0.25
+        "text-halo-width": 1.6,
+        "text-halo-blur": 0.45
       }
     },
     {
       "id": "street-labels-local",
       "type": "symbol",
       "source": "roads",
-      "minzoom": 14.5,
+      "minzoom": 14.1,
       "filter": [
         "all",
         [
@@ -265,7 +279,7 @@
       ],
       "layout": {
         "symbol-placement": "line",
-        "symbol-spacing": 240,
+        "symbol-spacing": 190,
         "text-field": [
           "case",
           [
@@ -335,8 +349,22 @@
         "text-font": [
           "Noto Sans Regular"
         ],
-        "text-size": 11,
-        "text-max-angle": 35,
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          14.1,
+          12.8,
+          15.5,
+          14.2,
+          18,
+          15.4
+        ],
+        "text-max-angle": 40,
         "text-padding": 4,
         "text-keep-upright": true,
         "text-rotation-alignment": "map",
@@ -345,17 +373,17 @@
         "text-ignore-placement": false
       },
       "paint": {
-        "text-color": "#66594C",
+        "text-color": "#433830",
         "text-halo-color": "#F5F1E1",
-        "text-halo-width": 1.1,
-        "text-halo-blur": 0.25
+        "text-halo-width": 1.8,
+        "text-halo-blur": 0.45
       }
     },
     {
       "id": "street-labels-major",
       "type": "symbol",
       "source": "roads",
-      "minzoom": 12.5,
+      "minzoom": 12.2,
       "filter": [
         "all",
         [
@@ -433,7 +461,7 @@
       ],
       "layout": {
         "symbol-placement": "line",
-        "symbol-spacing": 300,
+        "symbol-spacing": 220,
         "text-field": [
           "case",
           [
@@ -503,8 +531,22 @@
         "text-font": [
           "Noto Sans Regular"
         ],
-        "text-size": 12,
-        "text-max-angle": 35,
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          12.2,
+          13.4,
+          14.5,
+          14.8,
+          17,
+          16.5
+        ],
+        "text-max-angle": 40,
         "text-padding": 4,
         "text-keep-upright": true,
         "text-rotation-alignment": "map",
@@ -513,18 +555,18 @@
         "text-ignore-placement": false
       },
       "paint": {
-        "text-color": "#66594C",
+        "text-color": "#332B26",
         "text-halo-color": "#F5F1E1",
-        "text-halo-width": 1.1,
-        "text-halo-blur": 0.25
+        "text-halo-width": 1.9,
+        "text-halo-blur": 0.5
       }
     },
     {
       "id": "labels-block",
       "type": "symbol",
       "source": "atlas-labels",
-      "minzoom": 13.5,
-      "maxzoom": 17,
+      "minzoom": 13.1,
+      "maxzoom": 17.4,
       "filter": [
         "==",
         [
@@ -541,28 +583,42 @@
         "text-font": [
           "Noto Sans Regular"
         ],
-        "text-size": 11,
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          13.1,
+          12.5,
+          15,
+          14.5,
+          17.4,
+          16
+        ],
         "text-transform": "none",
-        "text-padding": 5,
+        "text-padding": 8,
         "text-allow-overlap": false,
         "text-ignore-placement": false,
         "text-pitch-alignment": "viewport",
         "text-rotation-alignment": "viewport",
-        "text-max-width": 14
+        "text-max-width": 16
       },
       "paint": {
-        "text-color": "#817363",
+        "text-color": "#5A4D43",
         "text-halo-color": "#F5F1E1",
-        "text-halo-width": 1.4,
-        "text-halo-blur": 0.25
+        "text-halo-width": 1.8,
+        "text-halo-blur": 0.45
       }
     },
     {
       "id": "labels-neighbourhood",
       "type": "symbol",
       "source": "atlas-labels",
-      "minzoom": 11.8,
-      "maxzoom": 16,
+      "minzoom": 11.4,
+      "maxzoom": 16.3,
       "filter": [
         "==",
         [
@@ -579,28 +635,42 @@
         "text-font": [
           "Noto Sans Regular"
         ],
-        "text-size": 12,
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          11.4,
+          14,
+          13.5,
+          16,
+          16.3,
+          18
+        ],
         "text-transform": "none",
-        "text-padding": 5,
+        "text-padding": 8,
         "text-allow-overlap": false,
         "text-ignore-placement": false,
         "text-pitch-alignment": "viewport",
         "text-rotation-alignment": "viewport",
-        "text-max-width": 14
+        "text-max-width": 16
       },
       "paint": {
-        "text-color": "#66594C",
+        "text-color": "#3B322D",
         "text-halo-color": "#F5F1E1",
-        "text-halo-width": 1.4,
-        "text-halo-blur": 0.25
+        "text-halo-width": 2.1,
+        "text-halo-blur": 0.5
       }
     },
     {
       "id": "labels-district",
       "type": "symbol",
       "source": "atlas-labels",
-      "minzoom": 8,
-      "maxzoom": 13.2,
+      "minzoom": 7.4,
+      "maxzoom": 13.4,
       "filter": [
         "==",
         [
@@ -617,20 +687,36 @@
         "text-font": [
           "Noto Sans Regular"
         ],
-        "text-size": 13,
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          7.4,
+          16,
+          9,
+          18,
+          11.5,
+          21,
+          13.4,
+          24
+        ],
         "text-transform": "uppercase",
-        "text-padding": 5,
+        "text-padding": 10,
         "text-allow-overlap": false,
         "text-ignore-placement": false,
         "text-pitch-alignment": "viewport",
         "text-rotation-alignment": "viewport",
-        "text-max-width": 14
+        "text-max-width": 18
       },
       "paint": {
-        "text-color": "#55473C",
+        "text-color": "#2C2621",
         "text-halo-color": "#F5F1E1",
-        "text-halo-width": 1.4,
-        "text-halo-blur": 0.25
+        "text-halo-width": 2.4,
+        "text-halo-blur": 0.65
       }
     }
   ]
