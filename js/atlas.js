@@ -12,7 +12,8 @@ const GROUPS = {
   buildings: ['buildings-2d', 'buildings-outline', 'buildings-3d'],
   roads: ['roads-minor-casing', 'roads-minor', 'roads-major-casing', 'roads-major', 'roads-paths', 'street-labels-major', 'street-labels-local', 'street-labels-minor'],
   green: ['vegetation'], water: ['water', 'city-water-base'], landuse: ['landuse'],
-  railways: ['railways'], boundaries: ['city-outline', 'district-outline', 'labels-district']
+  railways: ['railways'], boundaries: ['city-outline', 'district-outline', 'labels-district'],
+  context: ['context-landuse', 'context-green', 'context-water', 'context-roads-major', 'context-roads-minor', 'context-railways', 'context-labels-water', 'context-labels-landform', 'context-labels-peak']
 };
 const BUILDING_TYPES = {
   yes: 'Building', apartments: 'Apartment building', house: 'House', detached: 'Detached house',
@@ -61,6 +62,7 @@ const TRANSLATIONS = {
   "Land use": "Функциональные зоны",
   "Railways": "Железные дороги",
   "District boundaries": "Границы районов",
+  "Regional context": "Окружающая территория",
   "03 / ARCHITECTURE": "03 / АРХИТЕКТУРА",
   "Loading atlas…": "Загрузка атласа…",
   "Zoom in and click a building to explore.": "Приблизь карту и нажми на здание.",
