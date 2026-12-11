@@ -36,8 +36,8 @@ Combining geographic data, historical research and visual design, the atlas expl
 - [x] Building profile cover images, galleries and source links supported
 - [x] Street names with zoom-dependent visibility
 - [x] Improve cartographic typography and use integer zoom thresholds
-- [x] Accessible-sized map hint and consistent bilingual navigation controls
-- [ ] Muted regional context map (Volga, Kuybyshev Reservoir, land cover, roads and railways; no buildings or labels)
+- [x] Accessible-sized map hint, consistent bilingual navigation controls and compact mobile header
+- [x] Muted regional context map around Tolyatti (Volga, Kuybyshev Reservoir, land cover, roads, railways and major natural labels; no buildings)
 - [ ] Self-host Cyrillic and Latin map glyphs (Montserrat)
 - [x] Independent district label positioning
 - [x] Initial neighbourhood and block labels
@@ -71,7 +71,7 @@ The working prototype contains 23,455 building features, including imported cons
 | © [NextGIS](https://data.nextgis.com/) | Processed OSM data | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) |
 | [Ministry of Construction / GIS Housing and Utilities (ГИС ЖКХ); processed by «Если быть точным»](https://tochno.st/datasets/gisgkh) | Housing registry, construction years and building characteristics; dataset updated 17 September 2026 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
-Geographic data have been converted to GeoJSON and enriched with selected housing registry attributes through address and spatial matching. The resulting adapted geographic database is available under ODbL 1.0; the original housing dataset retains its CC BY 4.0 licence. Registry values are not necessarily independently verified historical facts.
+Geographic data have been converted to GeoJSON and enriched with selected housing registry attributes through address and spatial matching. The city-core layers are based on the earlier NextGIS extract; the surrounding regional context uses a BBBike OpenStreetMap GeoPackage extract, clipped to the outside of the Tolyatti city boundary. The resulting adapted geographic database is available under ODbL 1.0; the original housing dataset retains its CC BY 4.0 licence. Registry values are not necessarily independently verified historical facts.
 
 Historical relocation source: [Tolyatti City Administration — Starikov family house](https://docs.tgl.ru/news/item/21083-70-let-nazad-stavropol-tolyatti-obrel-novuyu-zhizn-na-novom-meste/) and [Nasledie museum](https://musnasl.ru/museum.php?open_page=1334). Relocation on 1 May 1953 is recorded separately from the unknown original construction year.
 

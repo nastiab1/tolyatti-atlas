@@ -30,7 +30,7 @@ let map, popup, hoverId = null, selectedId = null, mode = '2d', ready = false;
 let profiles = Object.create(null);
 let profileRender = 0;
 const STREET_LABELS = ['street-labels-major', 'street-labels-local', 'street-labels-minor'];
-const PLACE_LABELS = ['labels-district', 'labels-neighbourhood', 'labels-block'];
+const PLACE_LABELS = ['labels-district', 'labels-neighbourhood', 'labels-block', 'context-labels-water', 'context-labels-landform', 'context-labels-peak'];
 const enabled = Object.fromEntries(Object.keys(GROUPS).map(key => [key, true]));
 const clean = value => value == null ? '' : String(value).trim();
 const first = (...values) => values.map(clean).find(Boolean) || '';
@@ -39,6 +39,11 @@ const positive = value => clean(value) !== '' && Number.isFinite(Number(value)) 
 
 const TRANSLATIONS = {
   "Interactive map": "Интерактивная карта",
+  "Tolyatti Atlas home": "Тольятти / Атлас — главная",
+  "Language": "Язык",
+  "Map view": "Вид карты",
+  "Building details": "Карточка здания",
+  "Construction timeline": "Хронология застройки",
   "T": "Т",
   "OLYATTI": "ОЛЬЯТТИ",
   "ATLAS": "АТЛАС",

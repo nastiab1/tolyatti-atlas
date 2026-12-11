@@ -36,14 +36,15 @@ button:disabled, select:disabled { cursor: wait; opacity: .55; }
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--terracotta); outline-offset: 3px; }
 .topbar { min-height: 65px; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 12px 24px; border-bottom: 2px solid var(--ink); z-index: 2; background: var(--bg); }
-.brand { font-size: clamp(18px, 2.4vw, 32px); line-height: 1; font-weight: 800; text-decoration: none; white-space: nowrap; }
+.brand { display: inline-flex; align-items: flex-end; gap: .04em; font-size: clamp(18px, 2.4vw, 32px); line-height: 1; font-weight: 800; text-decoration: none; white-space: nowrap; }
 .brand-letter { color: var(--blue); }
+.brand-word { display: inline-block; }
 .brand-suffix { font: 400 .48em var(--font-mono); }
 .edition, .statusbar, .district-panel label, .layers summary, .detail-heading { font-family: var(--font-mono); font-size: 11px; }
 .edition { color: #665c50; white-space: nowrap; }
 .top-actions { display: flex; align-items: center; gap: 16px; }
 .mode { display: flex; border: 1px solid var(--ink); }
-.mode button { display: grid; place-items: center; border: 0; background: transparent; inline-size: 46px; min-block-size: 44px; padding: 0; font-family: var(--font-main); font-size: 15px; font-weight: 600; line-height: 1.2; }
+.mode button { display: grid; place-items: center; border: 0; background: transparent; inline-size: 48px; min-block-size: 44px; padding: 0; font-family: var(--font-main); font-size: 15px; font-weight: 600; line-height: 1.2; letter-spacing: .02em; }
 .mode button + button { border-left: 1px solid var(--ink); }
 .mode button[aria-pressed='true'] { background: var(--terracotta); color: white; }
 .atlas { position: relative; flex: 1; min-height: 0; }
@@ -71,7 +72,7 @@ a { color: inherit; }
 .reset:hover:not(:disabled) { background: var(--bg); }
 .loading { position: absolute; z-index: 5; top: 50%; left: 50%; transform: translate(-50%, -50%); padding: 18px 22px; max-width: min(460px, 90%); font-size: 13px; line-height: 1.6; text-align: center; }
 .loading.error { border-color: var(--terracotta); color: #8A3325; }
-.map-hint { position: absolute; bottom: 42px; left: 50%; transform: translateX(-50%); font-size: 16px; font-weight: 600; line-height: 1.5; padding: 10px 16px; text-align: center; color: var(--ink); pointer-events: none; max-width: 90%; width: max-content; }
+.map-hint { position: absolute; bottom: 42px; left: 50%; transform: translateX(-50%); font-size: 18px; font-weight: 600; line-height: 1.45; padding: 12px 18px; text-align: center; color: var(--ink); pointer-events: none; max-width: min(92%, 560px); width: max-content; }
 .statusbar { display: flex; justify-content: space-between; gap: 8px 20px; flex-wrap: wrap; padding: 8px 16px; background: var(--bg); border-top: 1px solid var(--ink); font-size: 10px; }
 .credits a { text-decoration: underline; text-underline-offset: 2px; }
 
@@ -105,8 +106,7 @@ a { color: inherit; }
   .layer-list { gap: 6px; }
   .layer-list label { font-size: 11px; }
   .statusbar { font-size: 9px; padding: 6px 9px; }
-
-  .map-hint { bottom: 34px; font-size: 16px; padding: 8px 12px; }
+  .map-hint { bottom: 34px; font-size: 17px; padding: 10px 14px; }
   .building-panel { top: auto; bottom: 12px; right: 12px; width: calc(100% - 24px); max-height: 55%; }
 }
 @media (max-height: 580px) { .map-tools { max-height: calc(100% - 35px); overflow: auto; } }
@@ -151,7 +151,8 @@ a { color: inherit; }
 }
 
 /* v0.2.2: typographic heart and language controls */
-.brand-heart { display: inline-block; color: var(--terracotta); font-family: Arial, sans-serif; font-size: .89em; margin-left: .13em; vertical-align: .035em; }
+.brand-heart { display: inline-block; width: .86em; height: .78em; color: var(--terracotta); margin-left: .11em; vertical-align: -.02em; opacity: .92; flex: none; }
+.brand-heart path { fill: currentColor; }
 /* Both switch groups share exactly the same typography and dimensions. */
-@media (max-width: 700px) { .top-actions { gap: 8px; } .brand { font-size: 18px; } }
-@media (max-width: 560px) { .topbar { flex-wrap: wrap; } .top-actions { margin-left: auto; } }
+@media (max-width: 700px) { .brand { font-size: 18px; } }
+@media (max-width: 520px) { .topbar { flex-wrap: wrap; gap: 8px; } .top-actions { margin-left: auto; } .brand-word, .brand-suffix { display: none; } .brand { font-size: 24px; align-items: center; } .brand-heart { width: .8em; height: .73em; margin-left: .09em; } }

@@ -536,6 +536,9 @@ footer {
     z-index: 1;
 }
 body.preview-open { overflow: hidden; }
+
+/* Responsive */
+
 @media (max-width: 900px) {
     .landing-section-tag { scroll-margin-top: 20px; }
     .works-section, .books-section { margin-bottom: 45px; }
