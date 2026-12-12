@@ -83,6 +83,7 @@
 
 Точки подписей — авторские позиции, не административные центры. Источники указаны в [labels.geojson](data/labels.geojson).
 
+Региональная подложка: [BBBike](https://extract.bbbike.org/), данные OpenStreetMap (ODbL 1.0), выгрузка 11 декабря 2026 г. Дополнительная заливка воды: [OpenFreeMap](https://openfreemap.org/) / [OpenMapTiles](https://openmaptiles.org/), данные OpenStreetMap. В локальной выгрузке отсутствует основной полигон водохранилища. Внешний векторный слой показывает современную воду, а не историческую береговую линию. При недоступности внешнего источника сохраняются локальные слои.
 
 ## Сторонние материалы и лицензии
 
@@ -99,6 +100,3 @@
 Подписи карты: [Noto Sans](https://fonts.google.com/noto/specimen/Noto+Sans), [SIL OFL 1.1](https://github.com/protomaps/basemaps-assets/blob/main/fonts/OFL.txt), © 2022 The Noto Project Authors; готовые глифы — [Protomaps](https://docs.protomaps.com/basemaps/maplibre). Текстура лендинга: [Paper Fibers](https://www.toptal.com/designers/subtlepatterns/paper-fibers/) — Heliodor jalba, через [Transparent Textures](https://www.transparenttextures.com/) (лицензию предстоит уточнить).
 
 Изображение книги на лендинге: [Tolyatti: Exploring Post-Soviet Spaces](https://thevelvetcell.com/shop/tolyatti), Michele Cera и Guido Sechi, The Velvet Cell, 2020. Используется внешняя ссылка на изображение издательства; открытая лицензия не подтверждена.
-
-
-- Окружающая территория выводится как единый приглушённый монохромный слой, при этом Волга и Куйбышевское водохранилище остаются голубыми.

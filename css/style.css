@@ -145,14 +145,11 @@ nav {
 
 .hero-title .letter-heart {
     display: inline-block;
-    width: .82em;
-    height: .74em;
-    margin-left: .12em;
-    vertical-align: .03em;
     color: var(--red);
-    opacity: .92;
+    font-family: Arial, sans-serif;
+    font-size: .93em;
+    margin-left: .13em;
 }
-.hero-title .letter-heart path { fill: currentColor; }
 
 .hero-subtitle {
     font-size: 1.5rem;
@@ -539,6 +536,9 @@ footer {
     z-index: 1;
 }
 body.preview-open { overflow: hidden; }
+
+/* Responsive */
+
 @media (max-width: 900px) {
     .landing-section-tag { scroll-margin-top: 20px; }
     .works-section, .books-section { margin-bottom: 45px; }
@@ -549,6 +549,5 @@ body.preview-open { overflow: hidden; }
     .book-card { flex-direction: column; gap: 14px; }
     .book-copy { flex-basis: auto; }
     .preview-close { right: 12px; top: 12px; }
-    .hero-title .letter-heart { width: .8em; height: .72em; margin-left: .1em; vertical-align: .02em; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
