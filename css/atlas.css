@@ -35,7 +35,7 @@ button, select, summary { cursor: pointer; }
 button:disabled, select:disabled { cursor: wait; opacity: .55; }
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--terracotta); outline-offset: 3px; }
-.topbar { min-height: 65px; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 12px 24px; border-bottom: 2px solid var(--ink); z-index: 2; background: var(--bg); }
+.topbar { --switch-height: 44px; min-height: 65px; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 12px 24px; border-bottom: 2px solid var(--ink); z-index: 2; background: var(--bg); }
 .brand { display: inline-block; font-size: clamp(18px, 2.4vw, 32px); line-height: 1; font-weight: 800; text-decoration: none; white-space: nowrap; }
 .brand-letter { color: var(--blue); }
 .brand-word { display: inline-block; }
@@ -44,7 +44,7 @@ a { color: inherit; }
 .edition { color: #665c50; white-space: nowrap; }
 .top-actions { display: flex; align-items: center; gap: 16px; }
 .mode { display: flex; border: 1px solid var(--ink); }
-.mode button { display: grid; place-items: center; border: 0; background: transparent; inline-size: 48px; min-block-size: 44px; padding: 0; font-family: var(--font-main); font-size: 15px; font-weight: 600; line-height: 1.2; letter-spacing: .02em; }
+.mode button { display: grid; place-items: center; border: 0; background: transparent; inline-size: 48px; min-block-size: var(--switch-height); padding: 0; font-family: var(--font-main); font-size: 15px; font-weight: 600; line-height: 1.2; letter-spacing: .02em; }
 .mode button + button { border-left: 1px solid var(--ink); }
 .mode button[aria-pressed='true'] { background: var(--terracotta); color: white; }
 .atlas { position: relative; flex: 1; min-height: 0; }
@@ -150,12 +150,31 @@ a { color: inherit; }
   .timeline-ticks span:nth-child(2), .timeline-ticks span:nth-child(4) { display: none; }
 }
 
-/* v0.2.2: typographic heart and language controls */
-.brand-heart { display: inline-block; width: .80em; height: .725em; color: var(--terracotta); margin-left: .11em; vertical-align: .015em; opacity: .92; flex: none; }
-.brand-heart path { fill: currentColor; }
-/* Both switch groups share exactly the same typography and dimensions. */
+/* Keep the original SVG inside the wordmark’s cap height. */
+.brand-heart {
+  width: auto;
+  height: .685em;
+  height: .98cap;
+  margin-inline-start: .11em;
+  vertical-align: 0;
+}
 @media (max-width: 700px) { .brand { font-size: 18px; } }
-@media (max-width: 520px) { .topbar { flex-wrap: wrap; gap: 8px; } .top-actions { margin-left: auto; } .brand-word, .brand-suffix { display: none; } .brand { font-size: 24px; } .brand-heart { width: .8em; height: .73em; margin-left: .09em; } }
+/* On phones the single-row mark matches the outer height of both switches. */
+@media (max-width: 520px) {
+  .topbar { gap: 8px; }
+  .top-actions { margin-inline-start: auto; }
+  .mode button { inline-size: clamp(36px, 11vw, 48px); }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+    block-size: calc(var(--switch-height) + 2px);
+    font-size: calc((var(--switch-height) + 2px) / .7);
+  }
+  .brand-letter { line-height: .7; transform: translateY(-.01em); }
+  .brand-word, .brand-suffix { display: none; }
+  .brand-heart { height: 100%; margin-inline-start: .09em; }
+}
 
 /* Regional context: neutral land and full-colour water. */
 .swatch.context { background: linear-gradient(135deg, #B5B5B5 0 50%, #5E89B1 50% 100%); }

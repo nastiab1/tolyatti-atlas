@@ -144,11 +144,11 @@ nav {
 }
 
 .hero-title .letter-heart {
-    display: inline-block;
-    color: var(--red);
-    font-family: Arial, sans-serif;
-    font-size: .93em;
-    margin-left: .13em;
+    width: auto;
+    height: .685em;
+    height: .98cap;
+    margin-inline-start: .13em;
+    vertical-align: 0;
 }
 
 .hero-subtitle {
