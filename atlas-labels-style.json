@@ -37,8 +37,8 @@
       "source": "context-landuse",
       "minzoom": 7,
       "paint": {
-        "fill-color": "#858585",
-        "fill-opacity": 0.1
+        "fill-color": "#7E7E7E",
+        "fill-opacity": 0.06
       }
     },
     {
@@ -47,15 +47,42 @@
       "source": "context-green",
       "minzoom": 7,
       "paint": {
-        "fill-color": "#666666",
-        "fill-opacity": 0.2
+        "fill-color": "#7E7E7E",
+        "fill-opacity": 0.08
       }
     },
     {
-      "id": "context-water",
+      "id": "context-water-minor",
       "type": "fill",
       "source": "context-water",
       "minzoom": 7,
+      "filter": [
+        "==",
+        [
+          "get",
+          "water_class"
+        ],
+        "minor"
+      ],
+      "paint": {
+        "fill-color": "#BDBDBD",
+        "fill-opacity": 0.55,
+        "fill-antialias": false
+      }
+    },
+    {
+      "id": "context-water-major",
+      "type": "fill",
+      "source": "context-water",
+      "minzoom": 7,
+      "filter": [
+        "==",
+        [
+          "get",
+          "water_class"
+        ],
+        "major"
+      ],
       "paint": {
         "fill-color": "#5E89B1",
         "fill-opacity": 1,
@@ -67,62 +94,23 @@
       "type": "line",
       "source": "context-roads",
       "minzoom": 8,
-      "filter": [
-        "==",
-        [
-          "get",
-          "road_class"
-        ],
-        "major"
-      ],
       "paint": {
-        "line-color": "#626262",
-        "line-opacity": 0.32,
+        "line-color": "#8B8B8B",
+        "line-opacity": 0.22,
         "line-width": [
           "step",
           [
             "zoom"
           ],
-          1.3,
+          0.9,
           10,
-          1.8,
+          1.2,
           12,
-          2.6,
+          1.7,
           14,
-          3.4,
+          2.2,
           16,
-          4.4
-        ]
-      }
-    },
-    {
-      "id": "context-roads-minor",
-      "type": "line",
-      "source": "context-roads",
-      "minzoom": 10,
-      "filter": [
-        "==",
-        [
-          "get",
-          "road_class"
-        ],
-        "minor"
-      ],
-      "paint": {
-        "line-color": "#777777",
-        "line-opacity": 0.2,
-        "line-width": [
-          "step",
-          [
-            "zoom"
-          ],
-          0.8,
-          11,
-          1.1,
-          13,
-          1.5,
-          15,
-          2.1
+          2.8
         ]
       }
     },
@@ -132,23 +120,23 @@
       "source": "context-railways",
       "minzoom": 8,
       "paint": {
-        "line-color": "#555555",
-        "line-opacity": 0.35,
+        "line-color": "#777777",
+        "line-opacity": 0.24,
         "line-width": [
           "step",
           [
             "zoom"
           ],
-          1.0,
+          0.8,
           10,
-          1.4,
+          1.1,
           12,
-          1.9,
+          1.4,
           14,
-          2.5
+          1.8
         ],
         "line-dasharray": [
-          5,
+          4,
           3
         ]
       }
@@ -189,7 +177,7 @@
         "text-max-width": 20
       },
       "paint": {
-        "text-color": "#2C4965",
+        "text-color": "#486C8A",
         "text-halo-color": "#F5F1E1",
         "text-halo-width": 2,
         "text-halo-blur": 0.15

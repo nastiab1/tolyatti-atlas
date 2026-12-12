@@ -39,8 +39,7 @@ Combining geographic data, historical research and visual design, the atlas expl
 - [x] Accessible-sized map hint, consistent bilingual navigation controls and compact mobile header
 - [x] Monochrome regional context with full-colour water and a single layer toggle
 - [x] Limit 2D zoom-out to 9.8 and restrict panning to regional coverage
-- [ ] Verify supplemental reservoir water tiles in the published map
-- [ ] Obtain complete self-hosted reservoir and Volga polygons
+- [x] Serve local Volga and Kuybyshev Reservoir geometry within the map coverage
 - [ ] Verify remaining neighbourhoods, including Timofeyevka-2
 - [ ] Self-host Cyrillic and Latin map glyphs (Montserrat)
 - [x] Independent district label positioning
@@ -81,7 +80,7 @@ Historical relocation source: [Tolyatti City Administration — Starikov family 
 
 Label anchors are editorial positions, not administrative centroids. District and block labels use OSM/NextGIS geometry plus selected public location references (listed in [labels.geojson](data/labels.geojson)).
 
-Regional water supplement: [OpenFreeMap](https://openfreemap.org/) / [OpenMapTiles](https://openmaptiles.org/), based on OpenStreetMap data. The local BBBike extract is missing the main reservoir polygon; the supplemental live water-only vector layer is not an archival or historical shoreline. The atlas retains local data if the external source fails.
+Regional water is served from local [GeoJSON](data/context/water.geojson) under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The Volga reaches come from the BBBike OpenStreetMap extract. The missing Kuybyshev Reservoir reaches (OpenStreetMap relations [2809071](https://www.openstreetmap.org/relation/2809071), [2101875](https://www.openstreetmap.org/relation/2101875)) were obtained via the OpenStreetMap Nominatim API and clipped to the map coverage. They show the modern, not a historical, shoreline. Only the Volga and reservoir are blue outside the city.
 
 ## Third-party assets & licences
 
