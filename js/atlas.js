@@ -16,7 +16,7 @@ const GROUPS = {
   roads: ['roads-minor-casing', 'roads-minor', 'roads-major-casing', 'roads-major', 'roads-paths', 'street-labels-major', 'street-labels-local', 'street-labels-minor'],
   green: ['vegetation'], water: ['water', 'city-water-base'], landuse: ['landuse'],
   railways: ['railways'], boundaries: ['city-outline', 'district-outline', 'labels-district'],
-  context: ['context-landuse', 'context-green', 'context-water', 'context-roads-major', 'context-roads-minor', 'context-railways', 'context-water-complete', 'context-labels-water']
+  context: ['context-landuse', 'context-green', 'context-water-minor', 'context-water-major', 'context-roads-major', 'context-railways', 'context-labels-water']
 };
 const BUILDING_TYPES = {
   yes: 'Building', apartments: 'Apartment building', house: 'House', detached: 'Detached house',
@@ -586,20 +586,6 @@ function installUI() {
   if (window.matchMedia('(max-width: 700px)').matches) document.querySelector('.layers').open = false;
 }
 
-// The BBBike extract lacks the main reservoir polygons. Add a water-only tile
-// source after the local map has loaded, so a failed network request does not block it.
-function installSupplementalWater() {
-  if (!map.getLayer('context-water') || map.getSource('context-water-tiles')) return;
-  try {
-    map.addSource('context-water-tiles', {
-      type: 'vector', url: 'https://tiles.openfreemap.org/planet',
-      bounds: [CONTEXT_BOUNDS[0][0], CONTEXT_BOUNDS[0][1], CONTEXT_BOUNDS[1][0], CONTEXT_BOUNDS[1][1]]
-    });
-    map.addLayer({id:'context-water-complete',type:'fill',source:'context-water-tiles','source-layer':'water',
-      layout:{visibility:enabled.context ? 'visible' : 'none'},
-      paint:{'fill-color':'#5E89B1','fill-opacity':1,'fill-antialias':false}}, 'context-water');
-  } catch (error) { console.warn('Supplemental water tiles unavailable; using local water polygons.', error); }
-}
 async function init() {
   try {
     if (!window.maplibregl) throw new Error('MapLibre could not load. Check your internet connection and CDN access.');
@@ -643,7 +629,7 @@ async function init() {
     }
     // Resolve paths relative to the style file, including the GitHub project subdirectory.
     for (const source of Object.values(style.sources)) {
-      if (source.type === 'geojson' && typeof source.data === 'string') { const dataURL = new URL(source.data, styleURL); if (dataURL.pathname.endsWith('/buildings.geojson')) dataURL.searchParams.set('v', '0.3.0'); if (dataURL.pathname.endsWith('/labels.geojson')) dataURL.searchParams.set('v','0.3.5'); source.data = dataURL.href; }
+      if (source.type === 'geojson' && typeof source.data === 'string') { const dataURL = new URL(source.data, styleURL); if (dataURL.pathname.endsWith('/buildings.geojson')) dataURL.searchParams.set('v', '0.3.0'); if (dataURL.pathname.endsWith('/labels.geojson')) dataURL.searchParams.set('v','0.3.6'); if (dataURL.pathname.includes('/data/context/')) dataURL.searchParams.set('v','0.3.6'); source.data = dataURL.href; }
     }
     map = new maplibregl.Map({
       container: 'map', style, center: [49.43, 53.52], zoom: 10.1,
@@ -651,7 +637,6 @@ async function init() {
       renderWorldCopies: false, attributionControl: false
     });
     map.on('error', event => {
-      if (event.sourceId === 'context-water-tiles' || /openfreemap/i.test(String(event.error?.message || ''))) { console.warn('Supplemental water tiles unavailable; local map remains active.', event.error || event); return; }
       console.error('Atlas / MapLibre:', event.error || event);
       if (!ready) showError(`Map loading error: ${event.error?.message || 'Check GeoJSON paths and console (F12).'}`);
       else $('map-status').textContent = tr('MAP ERROR / SEE BROWSER CONSOLE');
@@ -666,7 +651,6 @@ async function init() {
       setLanguage(language);
       updateStatus();
       $('loading').hidden = true;
-      installSupplementalWater();
     });
   } catch (error) {
     showError(error.message);

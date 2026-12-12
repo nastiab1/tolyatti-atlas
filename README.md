@@ -81,7 +81,6 @@ Historical relocation source: [Tolyatti City Administration — Starikov family 
 
 Label anchors are editorial positions, not administrative centroids. District and block labels use OSM/NextGIS geometry plus selected public location references (listed in [labels.geojson](data/labels.geojson)).
 
-Regional water supplement: [OpenFreeMap](https://openfreemap.org/) / [OpenMapTiles](https://openmaptiles.org/), based on OpenStreetMap data. The local BBBike extract is missing the main reservoir polygon; the supplemental live water-only vector layer is not an archival or historical shoreline. The atlas retains local data if the external source fails.
 
 ## Third-party assets & licences
 
@@ -98,3 +97,6 @@ The original NextGIS QGIS project and styles are licensed under [CC BY 4.0](http
 Third-party licences apply to their respective components only, not automatically to the atlas's original code, design or editorial content.
 
 Landing page book image: [Tolyatti: Exploring Post-Soviet Spaces](https://thevelvetcell.com/shop/tolyatti), Michele Cera and Guido Sechi, The Velvet Cell, 2020. Publisher-hosted preview image; no open licence has been confirmed.
+
+
+- Regional context is rendered as a single muted monochrome layer in the UI, while the Volga and the Kuybyshev Reservoir remain blue.
