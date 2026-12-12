@@ -44,6 +44,7 @@ Combining geographic data, historical research and visual design, the atlas expl
 - [ ] Self-host Cyrillic and Latin map glyphs (Montserrat)
 - [x] Independent district label positioning
 - [x] Initial neighbourhood and block labels
+- [x] Bilingual landscape labels for Kopylovo Peninsula and Fyodorovskie Meadows
 - [x] Compact map attribution
 - [ ] Expand landmark profiles and verify remaining neighbourhood / block labels
 - [ ] Building number labels
@@ -80,7 +81,7 @@ Historical relocation source: [Tolyatti City Administration — Starikov family 
 
 Label anchors are editorial positions, not administrative centroids. District and block labels use OSM/NextGIS geometry plus selected public location references (listed in [labels.geojson](data/labels.geojson)).
 
-Regional water is served from local [GeoJSON](data/context/water.geojson) under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The Volga reaches come from the BBBike OpenStreetMap extract. The missing Kuybyshev Reservoir reaches (OpenStreetMap relations [2809071](https://www.openstreetmap.org/relation/2809071), [2101875](https://www.openstreetmap.org/relation/2101875)) were obtained via the OpenStreetMap Nominatim API and clipped to the map coverage. They show the modern, not a historical, shoreline. Only the Volga and reservoir are blue outside the city.
+Regional water is served from local [GeoJSON](data/context/water.geojson) under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The Volga reaches come from the BBBike OpenStreetMap extract. The missing Kuybyshev Reservoir reaches (OpenStreetMap relations [2809071](https://www.openstreetmap.org/relation/2809071), [2101875](https://www.openstreetmap.org/relation/2101875)) were obtained via the OpenStreetMap Nominatim API and clipped to the map coverage. They show the modern, not a historical, shoreline. Outside the city, blue is reserved for the Volga, the reservoir and the navigation channel by Kopylovo, whose water geometry is based on [OpenStreetMap way 14574203](https://www.openstreetmap.org/way/14574203).
 
 ## Third-party assets & licences
 

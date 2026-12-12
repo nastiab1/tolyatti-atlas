@@ -34,7 +34,7 @@ let map, popup, hoverId = null, selectedId = null, mode = '2d', ready = false;
 let profiles = Object.create(null);
 let profileRender = 0;
 const STREET_LABELS = ['street-labels-major', 'street-labels-local', 'street-labels-minor'];
-const PLACE_LABELS = ['labels-district', 'labels-neighbourhood', 'labels-block', 'context-labels-water'];
+const PLACE_LABELS = ['labels-district', 'labels-neighbourhood', 'labels-landscape', 'labels-block', 'context-labels-water'];
 const enabled = Object.fromEntries(Object.keys(GROUPS).map(key => [key, true]));
 const clean = value => value == null ? '' : String(value).trim();
 const first = (...values) => values.map(clean).find(Boolean) || '';
@@ -629,7 +629,7 @@ async function init() {
     }
     // Resolve paths relative to the style file, including the GitHub project subdirectory.
     for (const source of Object.values(style.sources)) {
-      if (source.type === 'geojson' && typeof source.data === 'string') { const dataURL = new URL(source.data, styleURL); if (dataURL.pathname.endsWith('/buildings.geojson')) dataURL.searchParams.set('v', '0.3.0'); if (dataURL.pathname.endsWith('/labels.geojson')) dataURL.searchParams.set('v','0.3.5'); if (dataURL.pathname.endsWith('/data/context/water.geojson')) dataURL.searchParams.set('v','0.3.6-water'); source.data = dataURL.href; }
+      if (source.type === 'geojson' && typeof source.data === 'string') { const dataURL = new URL(source.data, styleURL); if (dataURL.pathname.endsWith('/buildings.geojson')) dataURL.searchParams.set('v', '0.3.0'); if (dataURL.pathname.endsWith('/labels.geojson')) dataURL.searchParams.set('v','0.3.7-kopylovo'); if (dataURL.pathname.endsWith('/data/context/water.geojson')) dataURL.searchParams.set('v','0.3.7-kopylovo'); source.data = dataURL.href; }
     }
     map = new maplibregl.Map({
       container: 'map', style, center: [49.43, 53.52], zoom: 10.1,

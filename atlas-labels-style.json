@@ -780,6 +780,54 @@
       }
     },
     {
+      "id": "labels-landscape",
+      "type": "symbol",
+      "source": "atlas-labels",
+      "minzoom": 11,
+      "maxzoom": 16,
+      "filter": [
+        "==",
+        [
+          "get",
+          "kind"
+        ],
+        "landscape"
+      ],
+      "layout": {
+        "text-field": [
+          "get",
+          "name_en"
+        ],
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-size": [
+          "step",
+          [
+            "zoom"
+          ],
+          15,
+          13,
+          17,
+          14,
+          19
+        ],
+        "text-transform": "none",
+        "text-padding": 6,
+        "text-allow-overlap": false,
+        "text-ignore-placement": false,
+        "text-pitch-alignment": "viewport",
+        "text-rotation-alignment": "viewport",
+        "text-max-width": 20
+      },
+      "paint": {
+        "text-color": "#304A32",
+        "text-halo-color": "#FCF9EF",
+        "text-halo-width": 2.2,
+        "text-halo-blur": 0.15
+      }
+    },
+    {
       "id": "labels-neighbourhood",
       "type": "symbol",
       "source": "atlas-labels",

@@ -1029,13 +1029,48 @@
         "name_ru": "Северный",
         "name_en": "Severny",
         "kind": "neighbourhood",
-        "source": "Approximate anchor derived from OSM residential street cluster; https://tgl.ru/documentation/obj?obj=31909; https://vstrg.info/novosti/beda-v-zhk-severnyj-pridet-vmeste-s-zimoj.html"
+        "source": "Approximate anchor derived from OSM residential street cluster; https://tgl.ru/documentation/obj?obj=31909; https://vstrg.info/novosti/beda-v-zhk-severnyj-pridet-vmeste-s-zimoj.html",
+        "anchor_source": "Editorial anchor provided by the atlas author"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          49.37613,
-          53.554175
+          49.37563,
+          53.554919
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "landscape-kopylovo",
+      "properties": {
+        "name_ru": "Полуостров Копылово",
+        "name_en": "Kopylovo Peninsula",
+        "kind": "landscape",
+        "source": "OpenStreetMap way/1008019435 (peninsula); editorial point"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.568945,
+          53.455164
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "landscape-fyodorovskie-luga",
+      "properties": {
+        "name_ru": "Фёдоровские луга",
+        "name_en": "Fyodorovskie Meadows",
+        "kind": "landscape",
+        "source": "Tolyatti city planning: https://tgl.ru/files/documentresult/ps-35_-genplan-po-3-rayonam_file_1480079937.pdf#page=13 ; editorial anchor near OpenStreetMap node/5576053519 (named stop)"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.669925,
+          53.464665
         ]
       }
     }
