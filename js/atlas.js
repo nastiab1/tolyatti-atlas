@@ -15,7 +15,7 @@ const GROUPS = {
   buildings: ['buildings-2d', 'buildings-outline', 'buildings-3d'],
   roads: ['roads-minor-casing', 'roads-minor', 'roads-major-casing', 'roads-major', 'roads-paths', 'street-labels-major', 'street-labels-local', 'street-labels-minor'],
   green: ['vegetation'], water: ['water', 'city-water-base'], landuse: ['landuse'],
-  railways: ['railways'], boundaries: ['city-outline', 'district-outline', 'labels-district'],
+  railways: ['railways'], boundaries: ['city-outline', 'district-outline'],
   context: ['context-landuse', 'context-green', 'context-water-minor', 'context-water-major', 'context-roads-major', 'context-railways', 'context-labels-water']
 };
 const BUILDING_TYPES = {
