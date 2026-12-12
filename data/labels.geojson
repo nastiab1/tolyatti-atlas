@@ -875,7 +875,8 @@
         "name_ru": "Портпосёлок",
         "name_en": "Portposyolok",
         "kind": "neighbourhood",
-        "source": "OSM / NextGIS landuse way/1007583189"
+        "source": "OSM / NextGIS landuse way/1007583189",
+        "official_name_ru": "Микрорайон Портовый"
       },
       "geometry": {
         "type": "Point",
@@ -926,13 +927,13 @@
         "name_ru": "Фёдоровка",
         "name_en": "Fyodorovka",
         "kind": "neighbourhood",
-        "source": "https://www.komandirovka.ru/cities/fedorovka-tlt/"
+        "source": "OpenStreetMap node/728263015 (BBBike 2026-12-11)"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          49.632198,
-          53.466701
+          49.626663,
+          53.465824
         ]
       }
     },
@@ -943,13 +944,13 @@
         "name_ru": "Жигулёвское море",
         "name_en": "Zhigulyovskoye More",
         "kind": "neighbourhood",
-        "source": "Approximate label near named settlement bus stop: https://opentgl.github.io/route/"
+        "source": "OpenStreetMap node/1651510079 (BBBike 2026-12-11)"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          49.514116,
-          53.483414
+          49.528157,
+          53.484065
         ]
       }
     },
@@ -967,6 +968,74 @@
         "coordinates": [
           49.518539,
           53.481204
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "area-zagorodny",
+      "properties": {
+        "name_ru": "Загородный",
+        "name_en": "Zagorodny",
+        "kind": "neighbourhood",
+        "source": "OpenStreetMap node/1659139325 (BBBike 2026-12-11)"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.440861,
+          53.571944
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "area-novomatyushkino",
+      "properties": {
+        "name_ru": "Новоматюшкино",
+        "name_en": "Novomatyushkino",
+        "kind": "neighbourhood",
+        "source": "OpenStreetMap node/1068592872 (BBBike 2026-12-11)"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.732166,
+          53.587778
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "area-traktorny",
+      "properties": {
+        "name_ru": "Тракторный",
+        "name_en": "Traktorny",
+        "kind": "neighbourhood",
+        "source": "OpenStreetMap node/1651510080 (BBBike 2026-12-11)"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.602475,
+          53.467275
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "area-severny",
+      "properties": {
+        "name_ru": "Северный",
+        "name_en": "Severny",
+        "kind": "neighbourhood",
+        "source": "Approximate anchor derived from OSM residential street cluster; https://tgl.ru/documentation/obj?obj=31909; https://vstrg.info/novosti/beda-v-zhk-severnyj-pridet-vmeste-s-zimoj.html"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.37613,
+          53.554175
         ]
       }
     }

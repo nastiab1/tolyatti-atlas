@@ -37,7 +37,11 @@ Combining geographic data, historical research and visual design, the atlas expl
 - [x] Street names with zoom-dependent visibility
 - [x] Improve cartographic typography and use integer zoom thresholds
 - [x] Accessible-sized map hint, consistent bilingual navigation controls and compact mobile header
-- [x] Muted regional context map around Tolyatti (Volga, Kuybyshev Reservoir, land cover, roads, railways and major natural labels; no buildings)
+- [x] Monochrome regional context with full-colour water and a single layer toggle
+- [x] Limit 2D zoom-out to 9.8 and restrict panning to regional coverage
+- [ ] Verify supplemental reservoir water tiles in the published map
+- [ ] Obtain complete self-hosted reservoir and Volga polygons
+- [ ] Verify remaining neighbourhoods, including Timofeyevka-2
 - [ ] Self-host Cyrillic and Latin map glyphs (Montserrat)
 - [x] Independent district label positioning
 - [x] Initial neighbourhood and block labels
@@ -76,6 +80,8 @@ Geographic data have been converted to GeoJSON and enriched with selected housin
 Historical relocation source: [Tolyatti City Administration — Starikov family house](https://docs.tgl.ru/news/item/21083-70-let-nazad-stavropol-tolyatti-obrel-novuyu-zhizn-na-novom-meste/) and [Nasledie museum](https://musnasl.ru/museum.php?open_page=1334). Relocation on 1 May 1953 is recorded separately from the unknown original construction year.
 
 Label anchors are editorial positions, not administrative centroids. District and block labels use OSM/NextGIS geometry plus selected public location references (listed in [labels.geojson](data/labels.geojson)).
+
+Regional water supplement: [OpenFreeMap](https://openfreemap.org/) / [OpenMapTiles](https://openmaptiles.org/), based on OpenStreetMap data. The local BBBike extract is missing the main reservoir polygon; the supplemental live water-only vector layer is not an archival or historical shoreline. The atlas retains local data if the external source fails.
 
 ## Third-party assets & licences
 

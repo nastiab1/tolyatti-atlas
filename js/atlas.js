@@ -3,6 +3,9 @@
 
 // Bounds and district centres are taken from the supplied boundaries.geojson.
 const CITY_BOUNDS = [[49.147138, 53.446357], [49.776553, 53.597258]];
+const CONTEXT_BOUNDS = [[48.456, 53.229], [50.261, 53.853]];
+const MIN_ZOOM_2D = 9.8;
+const MIN_ZOOM_3D = 8;
 const DISTRICTS = {
   '2448019': { name: 'Avtozavodsky', center: [49.284068, 53.536751], bounds: [[49.147138, 53.480888], [49.374442, 53.593269]] },
   '2448021': { name: 'Central', center: [49.446493, 53.524771], bounds: [[49.294763, 53.455973], [49.532830, 53.597258]] },
@@ -13,7 +16,7 @@ const GROUPS = {
   roads: ['roads-minor-casing', 'roads-minor', 'roads-major-casing', 'roads-major', 'roads-paths', 'street-labels-major', 'street-labels-local', 'street-labels-minor'],
   green: ['vegetation'], water: ['water', 'city-water-base'], landuse: ['landuse'],
   railways: ['railways'], boundaries: ['city-outline', 'district-outline', 'labels-district'],
-  context: ['context-landuse', 'context-green', 'context-water', 'context-roads-major', 'context-roads-minor', 'context-railways', 'context-labels-water', 'context-labels-landform', 'context-labels-peak']
+  context: ['context-landuse', 'context-green', 'context-water', 'context-roads-major', 'context-roads-minor', 'context-railways', 'context-water-complete', 'context-labels-water']
 };
 const BUILDING_TYPES = {
   yes: 'Building', apartments: 'Apartment building', house: 'House', detached: 'Detached house',
@@ -31,7 +34,7 @@ let map, popup, hoverId = null, selectedId = null, mode = '2d', ready = false;
 let profiles = Object.create(null);
 let profileRender = 0;
 const STREET_LABELS = ['street-labels-major', 'street-labels-local', 'street-labels-minor'];
-const PLACE_LABELS = ['labels-district', 'labels-neighbourhood', 'labels-block', 'context-labels-water', 'context-labels-landform', 'context-labels-peak'];
+const PLACE_LABELS = ['labels-district', 'labels-neighbourhood', 'labels-block', 'context-labels-water'];
 const enabled = Object.fromEntries(Object.keys(GROUPS).map(key => [key, true]));
 const clean = value => value == null ? '' : String(value).trim();
 const first = (...values) => values.map(clean).find(Boolean) || '';
@@ -335,6 +338,10 @@ function rotationAllowed(allowed) {
     if (map.keyboard && map.keyboard.disableRotation) map.keyboard.disableRotation();
   }
 }
+function applyCameraLimits() {
+  map.setMaxBounds(mode === '2d' ? CONTEXT_BOUNDS : null);
+  map.setMinZoom(mode === '2d' ? MIN_ZOOM_2D : MIN_ZOOM_3D);
+}
 function setMode(next, animate = true) {
   if (!ready) return;
   mode = next;
@@ -344,6 +351,7 @@ function setMode(next, animate = true) {
   $('mode-3d').setAttribute('aria-pressed', String(mode === '3d'));
   updateLayers();
   rotationAllowed(mode === '3d');
+  applyCameraLimits();
   map.easeTo({ pitch: mode === '3d' ? 55 : 0, bearing: mode === '3d' ? -20 : 0, duration: animate ? 650 : 0 });
   updateStatus();
 }
@@ -578,6 +586,20 @@ function installUI() {
   if (window.matchMedia('(max-width: 700px)').matches) document.querySelector('.layers').open = false;
 }
 
+// The BBBike extract lacks the main reservoir polygons. Add a water-only tile
+// source after the local map has loaded, so a failed network request does not block it.
+function installSupplementalWater() {
+  if (!map.getLayer('context-water') || map.getSource('context-water-tiles')) return;
+  try {
+    map.addSource('context-water-tiles', {
+      type: 'vector', url: 'https://tiles.openfreemap.org/planet',
+      bounds: [CONTEXT_BOUNDS[0][0], CONTEXT_BOUNDS[0][1], CONTEXT_BOUNDS[1][0], CONTEXT_BOUNDS[1][1]]
+    });
+    map.addLayer({id:'context-water-complete',type:'fill',source:'context-water-tiles','source-layer':'water',
+      layout:{visibility:enabled.context ? 'visible' : 'none'},
+      paint:{'fill-color':'#5E89B1','fill-opacity':1,'fill-antialias':false}}, 'context-water');
+  } catch (error) { console.warn('Supplemental water tiles unavailable; using local water polygons.', error); }
+}
 async function init() {
   try {
     if (!window.maplibregl) throw new Error('MapLibre could not load. Check your internet connection and CDN access.');
@@ -594,19 +616,42 @@ async function init() {
       const labels = await labelResponse.json();
       style.glyphs = new URL(labels.glyphs, labelURL).href.replace(/%7B/gi, '{').replace(/%7D/gi, '}');
       Object.assign(style.sources, labels.sources);
-      style.layers.push(...labels.layers);
+      // Context geometry is behind the city's own land and water, and labels remain above.
+      const regionalGeometry = labels.layers.filter(layer => layer.id.startsWith('context-') && layer.type !== 'symbol');
+      const remainingLabels = labels.layers.filter(layer => !regionalGeometry.includes(layer));
+      const cityWaterIndex = style.layers.findIndex(layer => layer.id === 'city-water-base');
+      if (cityWaterIndex >= 0) {
+        const cityMask = JSON.parse(JSON.stringify(style.layers[cityWaterIndex]));
+        cityMask.id = 'city-context-mask';
+        cityMask.paint = {'fill-color': '#E3DED2', 'fill-opacity': 1, 'fill-antialias': false};
+        cityMask.layout = {'visibility': 'visible'};
+        style.layers.splice(cityWaterIndex, 0, ...regionalGeometry, cityMask);
+      } else {
+        style.layers.splice(1, 0, ...regionalGeometry);
+      }
+      style.layers.push(...remainingLabels);
     } catch (error) { console.warn('Atlas label style unavailable; continuing without new labels.', error); }
 
+    // Strengthen only the municipal outer boundary; district boundaries stay unchanged.
+    const background = style.layers.find(layer => layer.type === 'background');
+    if (background) Object.assign(background.paint, {'background-color':'#E6E6E6'});
+    const cityOutline = style.layers.find(layer => layer.id === 'city-outline');
+    if (cityOutline) Object.assign(cityOutline.paint, {'line-color':'#705349','line-opacity':1,'line-width':['step',['zoom'],2,13,3,16,4]});
+    for (const id of ['water', 'city-water-base']) {
+      const layer = style.layers.find(item => item.id === id);
+      if (layer) Object.assign(layer.paint, {'fill-color':'#5E89B1','fill-opacity':1});
+    }
     // Resolve paths relative to the style file, including the GitHub project subdirectory.
     for (const source of Object.values(style.sources)) {
-      if (source.type === 'geojson' && typeof source.data === 'string') { const dataURL = new URL(source.data, styleURL); if (dataURL.pathname.endsWith('/buildings.geojson')) dataURL.searchParams.set('v', '0.3.0'); source.data = dataURL.href; }
+      if (source.type === 'geojson' && typeof source.data === 'string') { const dataURL = new URL(source.data, styleURL); if (dataURL.pathname.endsWith('/buildings.geojson')) dataURL.searchParams.set('v', '0.3.0'); if (dataURL.pathname.endsWith('/labels.geojson')) dataURL.searchParams.set('v','0.3.5'); source.data = dataURL.href; }
     }
     map = new maplibregl.Map({
       container: 'map', style, center: [49.43, 53.52], zoom: 10.1,
-      pitch: 0, bearing: 0, minZoom: 8, maxZoom: 20, maxPitch: 65,
+      pitch: 0, bearing: 0, minZoom: MIN_ZOOM_2D, maxZoom: 20, maxPitch: 65, maxBounds: CONTEXT_BOUNDS,
       renderWorldCopies: false, attributionControl: false
     });
     map.on('error', event => {
+      if (event.sourceId === 'context-water-tiles' || /openfreemap/i.test(String(event.error?.message || ''))) { console.warn('Supplemental water tiles unavailable; local map remains active.', event.error || event); return; }
       console.error('Atlas / MapLibre:', event.error || event);
       if (!ready) showError(`Map loading error: ${event.error?.message || 'Check GeoJSON paths and console (F12).'}`);
       else $('map-status').textContent = tr('MAP ERROR / SEE BROWSER CONSOLE');
@@ -621,6 +666,7 @@ async function init() {
       setLanguage(language);
       updateStatus();
       $('loading').hidden = true;
+      installSupplementalWater();
     });
   } catch (error) {
     showError(error.message);
