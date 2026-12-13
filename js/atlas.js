@@ -56,7 +56,7 @@ const TRANSLATIONS = {
   "Avtozavodsky District": "Автозаводский район",
   "Central District": "Центральный район",
   "Komsomolsky District": "Комсомольский район",
-  "02 / MAP LAYERS": "02 / СЛОИ КАРТЫ",
+  "02 / FILTERS": "02 / ФИЛЬТРЫ",
   "Buildings": "Здания",
   "Roads": "Дороги",
   "Green areas": "Зелёные зоны",
@@ -546,7 +546,6 @@ function installUI() {
   popup = new maplibregl.Popup({ closeButton: true, closeOnClick: false, maxWidth: '300px', offset: 10 });
   popup.on('close', clearSelectionState);
   map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right');
-  map.addControl(new maplibregl.ScaleControl({ maxWidth: 100, unit: 'metric' }), 'bottom-right');
   $('mode-2d').addEventListener('click', () => setMode('2d'));
   $('mode-3d').addEventListener('click', () => setMode('3d'));
   $('district').addEventListener('change', event => fitArea(event.target.value));
