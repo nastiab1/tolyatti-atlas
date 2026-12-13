@@ -11,12 +11,11 @@ const DISTRICTS = {
   '2448021': { name: 'Central', center: [49.446493, 53.524771], bounds: [[49.294763, 53.455973], [49.532830, 53.597258]] },
   '2448020': { name: 'Komsomolsky', center: [49.539095, 53.521313], bounds: [[49.442720, 53.446357], [49.776553, 53.596195]] }
 };
-const GROUPS = {
-  buildings: ['buildings-2d', 'buildings-outline', 'buildings-3d'],
-  roads: ['roads-minor-casing', 'roads-minor', 'roads-major-casing', 'roads-major', 'roads-paths', 'street-labels-major', 'street-labels-local', 'street-labels-minor'],
-  green: ['vegetation'], water: ['water', 'city-water-base'], landuse: ['landuse'],
-  railways: ['railways'], boundaries: ['city-outline', 'district-outline'],
-  context: ['context-landuse', 'context-green', 'context-water-minor', 'context-water-major', 'context-roads-major', 'context-railways', 'context-labels-water']
+const BUILDING_LAYERS = ['buildings-2d', 'buildings-outline', 'buildings-3d'];
+const TOGGLE_LAYERS = {
+  boundaries: ['city-outline', 'district-outline'],
+  // The Volga and reservoir, including their labels, are part of the basemap.
+  context: ['context-landuse', 'context-green', 'context-water-minor', 'context-roads-major', 'context-railways']
 };
 const BUILDING_TYPES = {
   yes: 'Building', apartments: 'Apartment building', house: 'House', detached: 'Detached house',
@@ -35,7 +34,7 @@ let profiles = Object.create(null);
 let profileRender = 0;
 const STREET_LABELS = ['street-labels-major', 'street-labels-local', 'street-labels-minor'];
 const PLACE_LABELS = ['labels-district', 'labels-neighbourhood', 'labels-landscape', 'labels-block', 'context-labels-water'];
-const enabled = Object.fromEntries(Object.keys(GROUPS).map(key => [key, true]));
+const enabled = Object.fromEntries(Object.keys(TOGGLE_LAYERS).map(key => [key, true]));
 const clean = value => value == null ? '' : String(value).trim();
 const first = (...values) => values.map(clean).find(Boolean) || '';
 const isTrue = value => value === true || value === 1 || /^(true|yes|1)$/i.test(clean(value));
@@ -281,7 +280,7 @@ function installTimeline() {
   range.min = String(TIMELINE_MIN);
   range.max = String(TIMELINE_MAX);
   document.querySelector('.timeline-ticks span:last-child').textContent = String(TIMELINE_MAX);
-  for (const id of GROUPS.buildings) {
+  for (const id of BUILDING_LAYERS) {
     if (!map.getLayer(id)) continue;
     const paint = id === 'buildings-2d' ? 'fill-color' : id === 'buildings-3d' ? 'fill-extrusion-color' : null;
     historyOriginal.set(id, { filter: map.getFilter(id) ?? null, paint, color: paint ? map.getPaintProperty(id, paint) : null });
@@ -312,13 +311,10 @@ function updateLabelLanguage() {
   for (const id of PLACE_LABELS) if (map.getLayer(id)) map.setLayoutProperty(id, 'text-field', ['get', language === 'ru' ? 'name_ru' : 'name_en']);
 }
 function updateLayers() {
-  for (const [group, ids] of Object.entries(GROUPS)) {
-    for (const id of ids) {
-      let visible = enabled[group];
-      if (group === 'buildings') visible = visible && (mode === '3d' ? id === 'buildings-3d' : id !== 'buildings-3d');
-      setVisibility(id, visible);
-    }
+  for (const [group, ids] of Object.entries(TOGGLE_LAYERS)) {
+    for (const id of ids) setVisibility(id, enabled[group]);
   }
+  for (const id of BUILDING_LAYERS) setVisibility(id, (id === 'buildings-3d') === (mode === '3d'));
 }
 function updateStatus() {
   const center = map.getCenter();
@@ -386,7 +382,7 @@ function closeSelection() {
   clearSelectionState();
 }
 function buildingAt(point) {
-  if (!ready || !enabled.buildings) return null;
+  if (!ready) return null;
   const id = mode === '3d' ? 'buildings-3d' : 'buildings-2d';
   return map.queryRenderedFeatures(point, { layers: [id] })[0] || null;
 }
@@ -559,7 +555,6 @@ function installUI() {
   document.querySelectorAll('[data-group]').forEach(input => {
     input.addEventListener('change', () => {
       enabled[input.dataset.group] = input.checked;
-      if (input.dataset.group === 'buildings' && !input.checked) { closeSelection(); clearHover(); }
       updateLayers();
     });
   });

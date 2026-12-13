@@ -26,7 +26,7 @@ Combining geographic data, historical research and visual design, the atlas expl
 - [x] Interactive architectural map
 - [x] Citywide 2D and simplified 3D visualisation
 - [x] Interactive building information pop-ups
-- [x] District navigation and basic map layer controls
+- [x] District navigation and two map layer toggles: district boundaries and regional context
 - [x] Initial integration of housing registry data
 - [x] English / Russian atlas interface
 - [x] Relocation-aware timeline and first featured historical building
@@ -37,7 +37,7 @@ Combining geographic data, historical research and visual design, the atlas expl
 - [x] Street names with zoom-dependent visibility
 - [x] Improve cartographic typography and use integer zoom thresholds
 - [x] Accessible-sized map hint, consistent bilingual navigation controls and compact mobile header
-- [x] Monochrome regional context with full-colour water and a single layer toggle
+- [x] Monochrome regional context; the Volga and Kuybyshev Reservoir stay visible when regional context is hidden
 - [x] Limit 2D zoom-out to 9.8 and restrict panning to regional coverage
 - [x] Serve local Volga and Kuybyshev Reservoir geometry within the map coverage
 - [ ] Verify remaining neighbourhoods, including Timofeyevka-2
