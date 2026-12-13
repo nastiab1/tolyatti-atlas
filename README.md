@@ -16,48 +16,20 @@ This project aims to document and visualise the city's multilayered architectura
 
 Combining geographic data, historical research and visual design, the atlas explores the city as a complex and evolving urban environment.
 
-## Planned features
+## What you can explore today
 
-- [x] Landing page sections for author projects and books on Tolyatti
-- [x] Horizontally scrollable postcard gallery with image previews
-- [ ] Add original postcard images and art book cover
-- [ ] Expand the city bibliography
+Explore Tolyatti in 2D and simplified 3D, open building profiles, and use the construction timeline to see when surviving buildings appeared. The atlas is available in English and Russian. The landing page features the project's postcards and art book, alongside a bibliography. The timeline uses a modern basemap, not a reconstruction of past street layouts. Building dates and architectural details are still being checked.
 
-- [x] Interactive architectural map
-- [x] Citywide 2D and simplified 3D visualisation
-- [x] Interactive building information pop-ups
-- [x] District navigation and two map layer toggles: district boundaries and regional context
-- [x] Initial integration of housing registry data
-- [x] English / Russian atlas interface
-- [x] Relocation-aware timeline and first featured historical building
-- [ ] Key historical events on the timeline
-- [ ] Building typologies and construction periods
-- [x] External bilingual HTML building profiles (first profile: Nasledie)
-- [x] Building profile cover images, galleries and source links supported
-- [x] Street names with zoom-dependent visibility
-- [x] Improve cartographic typography and use integer zoom thresholds
-- [x] Accessible-sized map hint, consistent bilingual navigation controls and compact mobile header
-- [x] Monochrome regional context; the Volga and Kuybyshev Reservoir stay visible when regional context is hidden
-- [x] Limit 2D zoom-out to 9.8 and restrict panning to regional coverage
-- [x] Serve local Volga and Kuybyshev Reservoir geometry within the map coverage
-- [ ] Verify remaining neighbourhoods, including Timofeyevka-2
-- [ ] Self-host Cyrillic and Latin map glyphs (Montserrat)
-- [x] Independent district label positioning
-- [x] Initial neighbourhood and block labels
-- [x] Bilingual landscape labels for Kopylovo Peninsula and Fyodorovskie Meadows
-- [x] Compact map attribution
-- [ ] Expand landmark profiles and verify remaining neighbourhood / block labels
-- [ ] Building number labels
-- [ ] Advanced thematic layers and filters
-- [x] Construction timeline for surviving buildings (1950–present; 2D and 3D)
-- [ ] Historical reconstruction of the changing urban fabric
-- [ ] Historical maps and reconstruction of Stavropol-on-the-Volga
-- [ ] Monumental art, mosaics and murals
-- [ ] Custom 3D models of selected buildings
+## Roadmap
 
-## Development status
+- Document building types and periods of construction.
+- Expand the coverage of architectural landmarks and their building profiles.
+- Add thematic layers and filters for exploring the city.
+- Add key events to the timeline and reconstruct Stavropol-on-the-Volga using historical maps.
+- Map monumental art, including mosaics and murals.
+- Create individual 3D models of selected buildings.
 
-The working prototype contains 23,455 building features, including imported construction years for 2,170 buildings. Version 0.3 (prepared for deployment) adds external HTML profiles, street and place labels, and compact attribution. Version 0.2.2 includes a bilingual interface, relocation-aware dating and the first featured historical building. Version 0.2 introduced an interactive construction timeline with playback and an option to hide buildings of unknown age. It depicts surviving buildings on a modern basemap, not a reconstruction of past city layouts. Data coverage is incomplete; registry dates and architectural details are being researched and verified.
+For smaller changes and fixes, see the [commit history](https://github.com/nastiab1/tolyatti-atlas/commits/main/).
 
 ## Technologies
 
