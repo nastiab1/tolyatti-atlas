@@ -33,7 +33,7 @@ let map, popup, hoverId = null, selectedId = null, mode = '2d', ready = false;
 let profiles = Object.create(null);
 let profileRender = 0;
 const STREET_LABELS = ['street-labels-major', 'street-labels-local', 'street-labels-minor'];
-const PLACE_LABELS = ['labels-district', 'labels-neighbourhood', 'labels-landscape', 'labels-block', 'context-labels-water'];
+const PLACE_LABELS = ['labels-district', 'labels-neighbourhood', 'labels-landscape', 'labels-block', 'context-labels-water', 'labels-city-water'];
 const enabled = Object.fromEntries(Object.keys(TOGGLE_LAYERS).map(key => [key, true]));
 const clean = value => value == null ? '' : String(value).trim();
 const first = (...values) => values.map(clean).find(Boolean) || '';
