@@ -7,9 +7,9 @@
   <title>Interactive Atlas — Tolyatti Atlas</title>
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.0/dist/maplibre-gl.css">
-  <link rel="stylesheet" href="css/atlas.css?v=0.3.8-heart">
+  <link rel="stylesheet" href="css/atlas.css?v=0.4.0-stavropol">
   <script defer src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.0/dist/maplibre-gl.js"></script>
-  <script defer src="js/atlas.js?v=0.3.12-filters"></script>
+  <script defer src="js/atlas.js?v=0.4.0-stavropol"></script>
   <link rel="stylesheet" href="css/building-cards.css?v=0.3.0">
 </head>
 <body>
@@ -41,6 +41,8 @@
         <div class="layer-list">
           <label><input type="checkbox" data-group="boundaries" checked disabled><span class="swatch boundaries"></span><span data-i18n="District boundaries">District boundaries</span></label>
           <label><input type="checkbox" data-group="context" checked disabled><span class="swatch context"></span><span data-i18n="Regional context">Regional context</span></label>
+          <label><input type="checkbox" data-group="stavropol" aria-describedby="stavropol-note" disabled><span class="swatch stavropol"></span><span data-i18n="Old Stavropol">Old Stavropol</span></label>
+          <p id="stavropol-note" class="historical-note" data-i18n="Approximate pre-reservoir shoreline and built-up area." hidden>Approximate pre-reservoir shoreline and built-up area.</p>
         </div>
       </details>
       <button id="reset-view" class="panel reset" type="button" disabled><span data-i18n="Reset view">↺ &nbsp; Reset view</span></button>
@@ -53,7 +55,7 @@
     <div id="map-hint" class="map-hint panel"><span data-i18n="Zoom in and click a building to explore.">Zoom in and click a building to explore.</span></div>
     <noscript><div class="loading panel"><span data-i18n="JavaScript is required to display the atlas.">JavaScript is required to display the atlas.</span></div></noscript>
   </main>
-  <section class="timeline" aria-label="Construction timeline">
+  <section class="timeline" aria-label="Atlas timeline">
     <div class="timeline-header">
       <button id="timeline-toggle" type="button" aria-expanded="false" aria-controls="timeline-content" disabled><span data-i18n="04 / TIMELINE">04 / TIMELINE</span></button>
       <span id="timeline-mode-label" class="timeline-mode-label">Present-day map</span>
@@ -72,6 +74,14 @@
         <span><i class="timeline-key known"></i><span data-i18n="Present at this site by selected year">Present at this site by selected year</span></span>
         <span><i class="timeline-key unknown"></i><span data-i18n="Date unknown">Date unknown</span></span>
         <span class="timeline-disclaimer"><span data-i18n="Surviving buildings only · Modern basemap · Registry dates are not independently verified.">Surviving buildings only · Modern basemap · Registry dates are not independently verified.</span></span>
+      </div>
+      <div class="timeline-events" role="group" aria-labelledby="timeline-events-label">
+        <strong id="timeline-events-label" data-i18n="Relocation of Stavropol">Relocation of Stavropol</strong>
+        <ol>
+          <li><button type="button" class="event-year" data-event-year="1951">1951</button> <a href="https://1737.tltsu.ru/?p=348" target="_blank" rel="noopener noreferrer" data-i18n="Relocation measures">Relocation measures</a></li>
+          <li><button type="button" class="event-year" data-event-year="1953">1953</button> <a href="https://tgl.ru/news/item/5333-trete-rozhdenie-doma-starikovyh/" target="_blank" rel="noopener noreferrer" data-i18n="First house moved">First house moved</a></li>
+          <li><button type="button" class="event-year" data-event-year="1955">1955–57</button> <a href="https://1737.tltsu.ru/?p=348" target="_blank" rel="noopener noreferrer" data-i18n="Reservoir filled gradually">Reservoir filled gradually</a></li>
+        </ol>
       </div>
     </div>
   </section>

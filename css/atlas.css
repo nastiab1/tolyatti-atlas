@@ -68,6 +68,8 @@ a { color: inherit; }
 .swatch.landuse { background: #E4D6BA; }
 .swatch.railways { background: #85786A; }
 .swatch.boundaries { background: transparent; border: 1px dashed #BC4B36; }
+.swatch.stavropol { background: #F0BA63; border: 1px dashed #573821; }
+.historical-note { margin: 0 0 0 22px; color: #665c50; font-size: 10px; line-height: 1.4; }
 .reset { padding: 9px 12px; font-size: 12px; text-align: left; }
 .reset:hover:not(:disabled) { background: var(--bg); }
 .loading { position: absolute; z-index: 5; top: 50%; left: 50%; transform: translate(-50%, -50%); padding: 18px 22px; max-width: min(460px, 90%); font-size: 13px; line-height: 1.6; text-align: center; }
@@ -139,12 +141,20 @@ a { color: inherit; }
 .timeline-key.known { background: var(--terracotta); }
 .timeline-key.unknown { background: #CFC8BA; }
 .timeline-disclaimer { margin-left: auto; }
+.timeline-events { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 16px; margin-top: 7px; padding-top: 6px; border-top: 1px solid var(--line); font-size: 11px; }
+.timeline-events > strong { color: #573821; }
+.timeline-events ol { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 13px; margin: 0; padding: 0; list-style: none; }
+.timeline-events a { text-underline-offset: 2px; }
+.timeline-events .event-year { padding: 2px 4px; background: #F4E4C5; color: #573821; border: 1px solid #B99B69; white-space: nowrap; }
 @media (max-width: 700px) {
   .timeline { padding: 6px 10px; }
   .timeline-controls { flex-wrap: wrap; gap: 5px 10px; }
   .timeline-track { flex: 1 1 130px; }
   #timeline-year { font-size: 23px; }
   .timeline-unknown { flex-basis: 100%; }
+  .timeline-events { gap: 3px 8px; margin-top: 5px; padding-top: 5px; font-size: 10px; }
+  .timeline-events ol { gap: 3px 8px; }
+  .timeline-events .event-year { font-size: 10px; }
   .timeline-caption { margin-top: 5px; gap: 3px 12px; font-size: 9px; }
   .timeline-disclaimer { margin-left: 0; flex-basis: 100%; }
   .timeline-ticks span:nth-child(2), .timeline-ticks span:nth-child(4) { display: none; }

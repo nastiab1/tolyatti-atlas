@@ -12,10 +12,13 @@ const DISTRICTS = {
   '2448020': { name: 'Komsomolsky', center: [49.539095, 53.521313], bounds: [[49.442720, 53.446357], [49.776553, 53.596195]] }
 };
 const BUILDING_LAYERS = ['buildings-2d', 'buildings-outline', 'buildings-3d'];
+const STAVROPOL_SOURCE = 'stavropol-historical';
+const STAVROPOL_LABEL = 'historical-stavropol-label';
 const TOGGLE_LAYERS = {
   boundaries: ['city-outline', 'district-outline'],
   // The Volga and reservoir, including their labels, are part of the basemap.
-  context: ['context-landuse', 'context-green', 'context-water-minor', 'context-roads-major', 'context-railways']
+  context: ['context-landuse', 'context-green', 'context-water-minor', 'context-roads-major', 'context-railways'],
+  stavropol: ['historical-stavropol-water', 'historical-stavropol-shore', 'historical-stavropol-area', 'historical-stavropol-outline', STAVROPOL_LABEL]
 };
 const BUILDING_TYPES = {
   yes: 'Building', apartments: 'Apartment building', house: 'House', detached: 'Detached house',
@@ -34,7 +37,7 @@ let profiles = Object.create(null);
 let profileRender = 0;
 const STREET_LABELS = ['street-labels-major', 'street-labels-local', 'street-labels-minor'];
 const PLACE_LABELS = ['labels-district', 'labels-neighbourhood', 'labels-landscape', 'labels-block', 'context-labels-water', 'labels-city-water'];
-const enabled = Object.fromEntries(Object.keys(TOGGLE_LAYERS).map(key => [key, true]));
+const enabled = Object.fromEntries(Object.keys(TOGGLE_LAYERS).map(key => [key, key !== 'stavropol']));
 const clean = value => value == null ? '' : String(value).trim();
 const first = (...values) => values.map(clean).find(Boolean) || '';
 const isTrue = value => value === true || value === 1 || /^(true|yes|1)$/i.test(clean(value));
@@ -65,6 +68,14 @@ const TRANSLATIONS = {
   "Railways": "Железные дороги",
   "District boundaries": "Границы районов",
   "Regional context": "Окружающая территория",
+  "Old Stavropol": "Старый Ставрополь",
+  "Approximate pre-reservoir shoreline and built-up area.": "Приблизительные контуры старого берега и застройки до затопления.",
+  "(approx.)": "(прибл.)",
+  "Atlas timeline": "Хронология атласа",
+  "Relocation of Stavropol": "Перенос Ставрополя",
+  "Relocation measures": "Меры по переносу",
+  "First house moved": "Перенос первого дома",
+  "Reservoir filled gradually": "Наполнение водохранилища",
   "03 / ARCHITECTURE": "03 / АРХИТЕКТУРА",
   "Loading atlas…": "Загрузка атласа…",
   "Zoom in and click a building to explore.": "Приблизь карту и нажми на здание.",
@@ -288,6 +299,13 @@ function installTimeline() {
   $('timeline-toggle').addEventListener('click', toggleHistory);
   $('timeline-play').addEventListener('click', playHistory);
   range.addEventListener('input', () => { stopHistoryPlayback(); scheduleHistoryYear(); });
+  document.querySelectorAll('[data-event-year]').forEach(button => {
+    button.addEventListener('click', () => {
+      stopHistoryPlayback();
+      range.value = button.dataset.eventYear;
+      scheduleHistoryYear();
+    });
+  });
   $('timeline-unknown').addEventListener('change', scheduleHistoryYear);
   document.addEventListener('visibilitychange', () => { if (document.hidden) stopHistoryPlayback(); });
   $('timeline-toggle').disabled = false;
@@ -309,11 +327,17 @@ function updateLabelLanguage() {
   const roadText = ['case', ['!=', value(keys[0]), ''], value(keys[0]), ['!=', value(keys[1]), ''], value(keys[1]), value(keys[2])];
   for (const id of STREET_LABELS) if (map.getLayer(id)) map.setLayoutProperty(id, 'text-field', roadText);
   for (const id of PLACE_LABELS) if (map.getLayer(id)) map.setLayoutProperty(id, 'text-field', ['get', language === 'ru' ? 'name_ru' : 'name_en']);
+  if (map.getLayer(STAVROPOL_LABEL)) {
+    map.setLayoutProperty(STAVROPOL_LABEL, 'text-field', ['concat',
+      ['to-string', ['coalesce', ['get', language === 'ru' ? 'name_ru' : 'name_en'], '']],
+      '\n', tr('(approx.)')]);
+  }
 }
 function updateLayers() {
   for (const [group, ids] of Object.entries(TOGGLE_LAYERS)) {
     for (const id of ids) setVisibility(id, enabled[group]);
   }
+  $('stavropol-note').hidden = !enabled.stavropol;
   for (const id of BUILDING_LAYERS) setVisibility(id, (id === 'buildings-3d') === (mode === '3d'));
 }
 function updateStatus() {
@@ -580,6 +604,38 @@ function installUI() {
   if (window.matchMedia('(max-width: 700px)').matches) document.querySelector('.layers').open = false;
 }
 
+function addStavropolStyle(style) {
+  // A separate reference overlay: never substitute these shapes for modern water.
+  style.sources[STAVROPOL_SOURCE] = {
+    type: 'geojson', data: './data/stavropol-historical.geojson'
+  };
+  const makeLayer = (id, type, kind, paint, layout = {}) => ({
+    id, type, source: STAVROPOL_SOURCE,
+    filter: ['==', ['get', 'kind'], kind], paint,
+    layout: { ...layout, visibility: 'none' }
+  });
+  const historicalGeometry = [
+    makeLayer('historical-stavropol-water', 'fill', 'river',
+      { 'fill-color': '#154D64', 'fill-opacity': 0.30 }),
+    makeLayer('historical-stavropol-shore', 'line', 'shore',
+      { 'line-color': '#143B52', 'line-width': 2, 'line-opacity': 0.92, 'line-dasharray': [2, 1.7] }),
+    makeLayer('historical-stavropol-area', 'fill', 'settlement',
+      { 'fill-color': '#F0BA63', 'fill-opacity': 0.78 }),
+    makeLayer('historical-stavropol-outline', 'line', 'settlement',
+      { 'line-color': '#573821', 'line-width': 1.5, 'line-dasharray': [2, 1.5] })
+  ];
+  const firstSymbol = style.layers.findIndex(layer => layer.type === 'symbol');
+  style.layers.splice(firstSymbol < 0 ? style.layers.length : firstSymbol, 0, ...historicalGeometry);
+  if (style.glyphs) {
+    style.layers.push(makeLayer(STAVROPOL_LABEL, 'symbol', 'label',
+      { 'text-color': '#40291C', 'text-halo-color': '#FCF9EF', 'text-halo-width': 1.6 },
+      { 'text-field': ['get', 'name_en'], 'text-font': ['Noto Sans Regular'],
+        'text-size': ['interpolate', ['linear'], ['zoom'], 9, 12, 14, 16],
+        'text-max-width': 16, 'text-anchor': 'bottom', 'text-offset': [0, -0.5],
+        'text-allow-overlap': true, 'text-ignore-placement': true }));
+  }
+}
+
 async function init() {
   try {
     if (!window.maplibregl) throw new Error('MapLibre could not load. Check your internet connection and CDN access.');
@@ -621,6 +677,7 @@ async function init() {
       const layer = style.layers.find(item => item.id === id);
       if (layer) Object.assign(layer.paint, {'fill-color':'#5E89B1','fill-opacity':1});
     }
+    addStavropolStyle(style);
     // Resolve paths relative to the style file, including the GitHub project subdirectory.
     for (const source of Object.values(style.sources)) {
       if (source.type === 'geojson' && typeof source.data === 'string') { const dataURL = new URL(source.data, styleURL); if (dataURL.pathname.endsWith('/buildings.geojson')) dataURL.searchParams.set('v', '0.3.0'); if (dataURL.pathname.endsWith('/labels.geojson')) dataURL.searchParams.set('v','0.3.7-kopylovo'); if (dataURL.pathname.endsWith('/data/context/water.geojson')) dataURL.searchParams.set('v','0.3.7-kopylovo'); source.data = dataURL.href; }

@@ -18,14 +18,14 @@ Combining geographic data, historical research and visual design, the atlas expl
 
 ## What you can explore today
 
-Explore Tolyatti in 2D and simplified 3D, open building profiles, and use the construction timeline to see when surviving buildings appeared. The atlas is available in English and Russian. The landing page features the project's postcards and art book, alongside a bibliography. The timeline uses a modern basemap, not a reconstruction of past street layouts. Building dates and architectural details are still being checked.
+Explore Tolyatti in 2D and simplified 3D, open building profiles, and use the construction timeline to see when surviving buildings appeared. The atlas is available in English and Russian. The landing page features the project's postcards and art book, alongside a bibliography. The construction timeline uses a modern basemap. Its relocation milestones are separate from the construction-year filter. Turn on **Old Stavropol** to compare the approximate pre-reservoir landscape with the present-day map. Building dates and architectural details are still being checked.
 
 ## Roadmap
 
 - Document building types and periods of construction.
 - Expand the coverage of architectural landmarks and their building profiles.
 - Add thematic layers and filters for exploring the city.
-- Add key events to the timeline and reconstruct Stavropol-on-the-Volga using historical maps.
+- Extend the historical reconstruction of Stavropol-on-the-Volga as detailed sources become available.
 - Map monumental art, including mosaics and murals.
 - Create individual 3D models of selected buildings.
 
@@ -50,6 +50,8 @@ For smaller changes and fixes, see the [commit history](https://github.com/nasti
 Geographic data have been converted to GeoJSON and enriched with selected housing registry attributes through address and spatial matching. The city-core layers are based on the earlier NextGIS extract; the surrounding regional context uses a wider BBBike OpenStreetMap GeoPackage extract, clipped to the outside of the Tolyatti city boundary. The resulting adapted geographic database is available under ODbL 1.0; the original housing dataset retains its CC BY 4.0 licence. Registry values are not necessarily independently verified historical facts.
 
 Historical relocation source: [Tolyatti City Administration — Starikov family house](https://docs.tgl.ru/news/item/21083-70-let-nazad-stavropol-tolyatti-obrel-novuyu-zhizn-na-novom-meste/) and [Nasledie museum](https://musnasl.ru/museum.php?open_page=1334). Relocation on 1 May 1953 is recorded separately from the unknown original construction year.
+
+The independent [Old Stavropol layer](data/stavropol-historical.geojson) shows a local stretch of the old Volga and the approximate extent of the built-up area. The vectors were traced from the [U.S. Army Map Service sheet Syzran (N501, NN 39-7, 1:250,000)](https://maps.lib.utexas.edu/maps/ams/eastern_europe/txu-oclc-6519747-nn39-7.jpg), edition 3–AMS, printed in October 1957 but showing pre-reservoir geography. The 1949 Soviet topographic map ([shared scans and context](https://honzales.livejournal.com/52899.html)) and a [partial 1953 aerial photograph](https://epron-pro.ru/news/stavropol-samarskij-gorod-na-dne-volgi/) provide visual context, not survey-level verification. The shorelines stop at the edge of the reconstructed section. The built-up outline is generalized, not a reconstruction of individual historical buildings. The later flood-overprint illustration was not used for the old shoreline; the original map rasters are not included. Relocation and reservoir milestones are sourced to the [municipal archive](https://tgl.ru/arhivvistavki/item/ot-plotiny-k-novomu-gorodu/) and the [Tolyatti State University chronology](https://1737.tltsu.ru/?p=348).
 
 Label anchors are editorial positions, not administrative centroids. District and block labels use OSM/NextGIS geometry plus selected public location references (listed in [labels.geojson](data/labels.geojson)).
 
