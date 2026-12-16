@@ -18,7 +18,7 @@ Combining geographic data, historical research and visual design, the atlas expl
 
 ## What you can explore today
 
-Explore Tolyatti in 2D and simplified 3D, open building profiles, and use the construction timeline to see when surviving buildings appeared. The atlas is available in English and Russian. The landing page features the project's postcards and art book, alongside a bibliography. The timeline uses a modern basemap, not a reconstruction of past street layouts. Building dates and architectural details are still being checked.
+Explore Tolyatti in 2D and simplified 3D, open building profiles, and use the construction timeline to see when surviving buildings appeared. The atlas and its landing page are available in English and Russian. The landing page features the project's postcards and art book, alongside a bibliography. The timeline uses a modern basemap, not a reconstruction of past street layouts. Building dates and architectural details are still being checked.
 
 ## Roadmap
 

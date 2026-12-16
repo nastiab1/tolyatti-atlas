@@ -58,3 +58,67 @@ if (preview && previewImage) {
         previewTrigger = null;
     });
 }
+
+// Keep both languages on this page and share the choice with the atlas.
+const languageControls = document.querySelector('.landing-languages');
+if (languageControls) {
+    const languageKey = 'atlas-language';
+    const languageButtons = languageControls.querySelectorAll('[data-landing-language]');
+    const translations = ['text', 'alt', 'aria-label', 'title'].flatMap(attribute => {
+        const key = attribute === 'text' ? 'data-ru' : `data-ru-${attribute}`;
+        return Array.from(document.querySelectorAll(`[${key}]`), element => ({
+            element,
+            attribute,
+            en: attribute === 'text' ? element.textContent : element.getAttribute(attribute),
+            ru: element.getAttribute(key)
+        }));
+    });
+    let currentLanguage = 'en';
+
+    function showLanguage(language) {
+        if (language === currentLanguage) return;
+        currentLanguage = language;
+        document.documentElement.lang = language;
+        for (const { element, attribute, en, ru } of translations) {
+            const value = language === 'ru' ? ru : en;
+            if (attribute === 'text') element.textContent = value;
+            else element.setAttribute(attribute, value);
+        }
+        for (const button of languageButtons) {
+            button.setAttribute('aria-pressed', String(button.dataset.landingLanguage === language));
+        }
+    }
+
+    function syncLanguage() {
+        try {
+            showLanguage(localStorage.getItem(languageKey) === 'ru' ? 'ru' : 'en');
+        } catch { /* The English page is usable without storage. */ }
+    }
+
+    for (const button of languageButtons) {
+        button.addEventListener('click', () => {
+            const language = button.dataset.landingLanguage;
+            showLanguage(language);
+            try { localStorage.setItem(languageKey, language); } catch { /* Current page still switches. */ }
+        });
+    }
+    syncLanguage();
+    window.addEventListener('pageshow', syncLanguage);
+    window.addEventListener('storage', event => {
+        if (event.key === languageKey || event.key === null) syncLanguage();
+    });
+    languageControls.hidden = false;
+}
+
+const toTop = document.querySelector('.landing-to-top');
+const hero = document.querySelector('#main');
+if (toTop && hero) {
+    const updateToTop = () => { toTop.hidden = window.scrollY < 240; };
+    window.addEventListener('scroll', updateToTop, { passive: true });
+    window.addEventListener('pageshow', updateToTop);
+    toTop.addEventListener('click', () => {
+        hero.focus({ preventScroll: true });
+        window.scrollTo({ top: 0 });
+    });
+    updateToTop();
+}

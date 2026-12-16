@@ -3,103 +3,108 @@
     <head>
         <meta charset="utf-8"/>
         <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-        <title>Tolyatti Atlas</title>
+        <title data-ru="Атлас Тольятти">Tolyatti Atlas</title>
         <link rel="icon" type="image/x-icon" href="favicon.ico">
-        <link href="css/style.css?v=0.3.8-heart" rel="stylesheet"/>
-        <script defer src="js/landing.js?v=0.3-landing1"></script>
+        <link href="css/style.css?v=0.3-landing-i18n" rel="stylesheet"/>
+        <script defer src="js/landing.js?v=0.3-landing-i18n"></script>
     </head>
-    <body>
+    <body class="landing-page">
 
-        <nav>
-            <a class="swatch-nav blue" href="#main" aria-label="Home" title="Home"></a>
-            <a class="swatch-nav red" href="#about" aria-label="About this project" title="About this project"></a>
-            <a class="swatch-nav ochre" href="#other" aria-label="My other projects" title="My other projects"></a>
-            <a class="swatch-nav sage" href="#books" aria-label="Books on Tolyatti" title="Books on Tolyatti"></a>
+        <div class="landing-languages" role="group" aria-label="Page language" data-ru-aria-label="Язык страницы" hidden>
+            <button type="button" class="landing-square" lang="ru" aria-label="Русский" aria-pressed="false" data-landing-language="ru">RU</button>
+            <button type="button" class="landing-square" lang="en" aria-label="English" aria-pressed="true" data-landing-language="en">EN</button>
+        </div>
+
+        <nav aria-label="Sections" data-ru-aria-label="Разделы">
+            <a class="swatch-nav blue" href="#main" aria-label="Home" data-ru-aria-label="Главная" title="Home" data-ru-title="Главная"></a>
+            <a class="swatch-nav red" href="#about" aria-label="About this project" data-ru-aria-label="О проекте" title="About this project" data-ru-title="О проекте"></a>
+            <a class="swatch-nav ochre" href="#other" aria-label="My other projects" data-ru-aria-label="Мои другие проекты" title="My other projects" data-ru-title="Мои другие проекты"></a>
+            <a class="swatch-nav sage" href="#books" aria-label="Books on Tolyatti" data-ru-aria-label="Книги о Тольятти" title="Books on Tolyatti" data-ru-title="Книги о Тольятти"></a>
         </nav>
 
         <main class="grid-container">
-            <section class="hero" id="main">
-                <h1 class="hero-title"><span class="letter-blue">T</span>OLYATTI<img class="letter-heart" src="images/heart.svg" alt="" aria-hidden="true"></h1>
-                <p class="hero-subtitle">
+            <section class="hero" id="main" tabindex="-1">
+                <h1 class="hero-title"><span class="letter-blue" data-ru="Т">T</span><span data-ru="ОЛЬЯТТИ">OLYATTI</span><img class="letter-heart" src="images/heart.svg" alt="" aria-hidden="true"></h1>
+                <p class="hero-subtitle" data-ru="Архитектура, история и карты помогают понять, из каких слоёв складывается город.">
                     Exploring the layered identity of a city through architecture, history and cartography.
                 </p>
                 <div class="hero-metadata">
-                    <div>COORD // 53°31′N 49°25′E</div>
-                    <div>EST // 1737 / 1964</div>
-                    <a href="atlas.html" class="atlas-button">EXPLORE THE ATLAS &gt;&gt;</a>
+                    <div data-ru="КООРД // 53°31′ с. ш. 49°25′ в. д.">COORD // 53°31′N 49°25′E</div>
+                    <div data-ru="ОСН // 1737 / 1964">EST // 1737 / 1964</div>
+                    <a href="atlas.html" class="atlas-button" data-ru="ОТКРЫТЬ АТЛАС &gt;&gt;">EXPLORE THE ATLAS &gt;&gt;</a>
                 </div>
             </section>
-            <div class="section-tag" id="about">01 / ABOUT THIS PROJECT</div>
-            <div class="manifesto">
+            <div class="section-tag" id="about" data-ru="01 / О ПРОЕКТЕ">01 / ABOUT THIS PROJECT</div>
+            <div class="manifesto" data-ru="Я влюбилась в Тольятти, ни разу там не побывав. Меня увлекли его непростая история, архитектура и резкие контрасты, и я начала узнавать город издалека. Со временем личное увлечение выросло в самостоятельный исследовательский и дизайнерский проект: интерактивный 3D-атлас, в котором можно рассмотреть архитектуру, историю и культуру города.">
                 Tolyatti is a city I fell in love with without ever having visited it. Fascinated by its complex history, architectural heritage and striking contrasts, I began exploring it from afar. What started as a personal fascination gradually evolved into an independent research and design project — an interactive 3D atlas revealing the city's architectural, historical and cultural layers.
             </div>
 
-            <h2 class="section-tag landing-section-tag" id="other">02 / MY OTHER PROJECTS</h2>
+            <h2 class="section-tag landing-section-tag" id="other" data-ru="02 / МОИ ДРУГИЕ ПРОЕКТЫ">02 / MY OTHER PROJECTS</h2>
             <section class="works-section" aria-labelledby="other">
-                <div class="works-scroll" tabindex="0" role="region" aria-label="Postcards and art book, horizontal gallery">
+                <div class="works-scroll" tabindex="0" role="region" aria-label="Postcards and art book, horizontal gallery" data-ru-aria-label="Открытки и артбук, горизонтальная галерея">
                     <article class="work-group">
                         <header class="work-heading">
-                            <h3>Postcards</h3>
-                            <p>Illustration / Print design</p>
+                            <h3 data-ru="Открытки">Postcards</h3>
+                            <p data-ru="Иллюстрация / Дизайн печатных изданий">Illustration / Print design</p>
                         </header>
                         <div class="postcard-row">
-                        <button class="work-image postcard-preview" type="button" data-preview aria-label="Enlarge postcard set">
-                            <img src="images/postcard1.webp" alt="Tolyatti postcard set" loading="lazy" decoding="async">
-                            <span class="image-fallback">POSTCARD / 01</span>
+                        <button class="work-image postcard-preview" type="button" data-preview aria-label="Enlarge postcard set" data-ru-aria-label="Увеличить изображение набора открыток">
+                            <img src="images/postcard1.webp" alt="Tolyatti postcard set" data-ru-alt="Набор открыток о Тольятти" loading="lazy" decoding="async">
+                            <span class="image-fallback" data-ru="ОТКРЫТКА / 01">POSTCARD / 01</span>
                         </button>
-                        <button class="work-image postcard-preview" type="button" data-preview aria-label="Enlarge postcard 1">
-                            <img src="images/postcard2.webp" alt="Tolyatti postcard 1" loading="lazy" decoding="async">
-                            <span class="image-fallback">POSTCARD / 02</span>
+                        <button class="work-image postcard-preview" type="button" data-preview aria-label="Enlarge postcard 1" data-ru-aria-label="Увеличить первую открытку">
+                            <img src="images/postcard2.webp" alt="Tolyatti postcard 1" data-ru-alt="Открытка о Тольятти № 1" loading="lazy" decoding="async">
+                            <span class="image-fallback" data-ru="ОТКРЫТКА / 02">POSTCARD / 02</span>
                         </button>
-                        <button class="work-image postcard-preview" type="button" data-preview aria-label="Enlarge postcard 2">
-                            <img src="images/postcard3.webp" alt="Tolyatti postcard 2" loading="lazy" decoding="async">
-                            <span class="image-fallback">POSTCARD / 03</span>
+                        <button class="work-image postcard-preview" type="button" data-preview aria-label="Enlarge postcard 2" data-ru-aria-label="Увеличить вторую открытку">
+                            <img src="images/postcard3.webp" alt="Tolyatti postcard 2" data-ru-alt="Открытка о Тольятти № 2" loading="lazy" decoding="async">
+                            <span class="image-fallback" data-ru="ОТКРЫТКА / 03">POSTCARD / 03</span>
                         </button>
                         </div>
                     </article>
                     <article class="work-group artbook-group">
                         <header class="work-heading">
-                            <h3>Art book</h3>
-                            <p>Editorial design / Visual research</p>
+                            <h3 data-ru="Артбук">Art book</h3>
+                            <p data-ru="Книжный дизайн / Визуальное исследование">Editorial design / Visual research</p>
                         </header>
                         <div class="work-image artbook-cover">
-                            <img src="images/artbook.webp" alt="Cover of my Tolyatti art book" loading="lazy" decoding="async">
-                            <span class="image-fallback">ART BOOK</span>
-                            <span class="coming-soon">COMING SOON</span>
+                            <img src="images/artbook.webp" alt="Cover of my Tolyatti art book" data-ru-alt="Обложка моего артбука о Тольятти" loading="lazy" decoding="async">
+                            <span class="image-fallback" data-ru="АРТБУК">ART BOOK</span>
+                            <span class="coming-soon" data-ru="СКОРО">COMING SOON</span>
                         </div>
                     </article>
                 </div>
             </section>
-            <h2 class="section-tag landing-section-tag" id="books">03 / BOOKS ON TOLYATTI</h2>
+            <h2 class="section-tag landing-section-tag" id="books" data-ru="03 / КНИГИ О ТОЛЬЯТТИ">03 / BOOKS ON TOLYATTI</h2>
             <section class="books-section" aria-labelledby="books">
                 <article class="book-card">
-                    <a class="book-image work-image" href="https://thevelvetcell.com/shop/tolyatti" target="_blank" rel="noopener noreferrer" aria-label="Tolyatti — publisher's page">
-                        <img src="images/velvet-cell.webp" alt="Tolyatti, published by The Velvet Cell" loading="lazy" decoding="async">
-                        <span class="image-fallback">TOLYATTI / THE VELVET CELL</span>
+                    <a class="book-image work-image" href="https://thevelvetcell.com/shop/tolyatti" target="_blank" rel="noopener noreferrer" aria-label="Tolyatti — publisher's page" data-ru-aria-label="Книга «Tolyatti» на сайте издательства">
+                        <img src="images/velvet-cell.webp" alt="Tolyatti, published by The Velvet Cell" data-ru-alt="Обложка книги «Tolyatti», издательство The Velvet Cell" loading="lazy" decoding="async">
+                        <span class="image-fallback" data-ru="ТОЛЬЯТТИ / THE VELVET CELL">TOLYATTI / THE VELVET CELL</span>
                     </a>
                     <div class="book-copy">
-                        <p class="book-category">Photography / Urban studies</p>
+                        <p class="book-category" data-ru="Фотография / Урбанистика">Photography / Urban studies</p>
                         <h3>Tolyatti: Exploring Post-Soviet Spaces</h3>
                         <p class="book-authors">Michele Cera &amp; Guido Sechi</p>
                         <p class="book-meta">The Velvet Cell / 2020 / ISBN 978-1-908889-72-0</p>
-                        <p class="book-description">A photographic and scholarly study of the social life and shared spaces of Tolyatti, a Soviet planned industrial city.</p>
-                        <a class="book-link" href="https://thevelvetcell.com/shop/tolyatti" target="_blank" rel="noopener noreferrer">PUBLISHER'S WEBSITE ↗</a>
-                        <p class="book-credit">Image: The Velvet Cell / publisher's preview</p>
+                        <p class="book-description" data-ru="Фотографическое и научное исследование городской жизни и общественных пространств Тольятти, советского промышленного города, построенного по единому плану.">A photographic and scholarly study of the social life and shared spaces of Tolyatti, a Soviet planned industrial city.</p>
+                        <a class="book-link" href="https://thevelvetcell.com/shop/tolyatti" target="_blank" rel="noopener noreferrer" data-ru="САЙТ ИЗДАТЕЛЬСТВА ↗">PUBLISHER'S WEBSITE ↗</a>
+                        <p class="book-credit" data-ru="Изображение: The Velvet Cell / материалы издательства">Image: The Velvet Cell / publisher's preview</p>
                     </div>
                 </article>
                 <article class="book-card">
-                    <a class="book-image work-image" href="https://tatlin.ru/shop/tolyatti_rozhdenie_novogo_goroda" target="_blank" rel="noopener noreferrer" aria-label="Tolyatti: The Birth of a New City (Russian edition), publisher's page">
-                        <img src="images/tatlin.webp" alt="Cover of Тольятти. Рождение нового города" loading="lazy" decoding="async">
-                        <span class="image-fallback">TOLYATTI / TATLIN</span>
+                    <a class="book-image work-image" href="https://tatlin.ru/shop/tolyatti_rozhdenie_novogo_goroda" target="_blank" rel="noopener noreferrer" aria-label="Tolyatti: The Birth of a New City (Russian edition), publisher's page" data-ru-aria-label="Книга «Тольятти. Рождение нового города» на сайте издательства">
+                        <img src="images/tatlin.webp" alt="Cover of Тольятти. Рождение нового города" data-ru-alt="Обложка книги «Тольятти. Рождение нового города»" loading="lazy" decoding="async">
+                        <span class="image-fallback" data-ru="ТОЛЬЯТТИ / TATLIN">TOLYATTI / TATLIN</span>
                     </a>
                     <div class="book-copy">
-                        <p class="book-category">Architecture / Urban history</p>
+                        <p class="book-category" data-ru="Архитектура / История города">Architecture / Urban history</p>
                         <h3 lang="ru">Тольятти. Рождение нового города</h3>
-                        <p class="book-authors">Fabien Bellat</p>
+                        <p class="book-authors" data-ru="Фабьен Белла">Fabien Bellat</p>
                         <p class="book-meta">TATLIN / 2014 / ISBN 978-5-000750-29-2</p>
-                        <p class="book-description">An architectural history of Tolyatti, from old Stavropol-on-the-Volga to the Soviet planned city, illustrated with archival photographs and drawings. In Russian.</p>
-                        <a class="book-link" href="https://tatlin.ru/shop/tolyatti_rozhdenie_novogo_goroda" target="_blank" rel="noopener noreferrer">PUBLISHER'S WEBSITE ↗</a>
-                        <p class="book-credit">Book cover: TATLIN</p>
+                        <p class="book-description" data-ru="История архитектуры Тольятти от старого Ставрополя-на-Волге до советского Автограда. С архивными фотографиями и чертежами.">An architectural history of Tolyatti, from old Stavropol-on-the-Volga to the Soviet planned city, illustrated with archival photographs and drawings. In Russian.</p>
+                        <a class="book-link" href="https://tatlin.ru/shop/tolyatti_rozhdenie_novogo_goroda" target="_blank" rel="noopener noreferrer" data-ru="САЙТ ИЗДАТЕЛЬСТВА ↗">PUBLISHER'S WEBSITE ↗</a>
+                        <p class="book-credit" data-ru="Обложка: TATLIN">Book cover: TATLIN</p>
                     </div>
                 </article>
             </section>
@@ -122,17 +127,23 @@
 
             <footer id="meta">
                 <div class="footer-note">
-                    AN INDEPENDENT RESEARCH AND DESIGN PROJECT<br/>
-                    BY ANASTASIA HARTWIG / EST. 2026
+                    <span data-ru="НЕЗАВИСИМЫЙ ИССЛЕДОВАТЕЛЬСКИЙ И ДИЗАЙНЕРСКИЙ ПРОЕКТ">AN INDEPENDENT RESEARCH AND DESIGN PROJECT</span><br/>
+                    <span data-ru="АНАСТАСИЯ ХАРТВИГ / С 2026">BY ANASTASIA HARTWIG / EST. 2026</span>
                 </div>
                 <div class="footer-note footer-note-right">
-                    TOLYATTI ATLAS / V.0.2.2<br/>
-                    <a href="https://github.com/nastiab1/tolyatti-atlas">PROJECT REPOSITORY ↗</a>
+                    <span data-ru="АТЛАС ТОЛЬЯТТИ / V.0.2.2">TOLYATTI ATLAS / V.0.2.2</span><br/>
+                    <a href="https://github.com/nastiab1/tolyatti-atlas" data-ru="РЕПОЗИТОРИЙ ПРОЕКТА ↗">PROJECT REPOSITORY ↗</a>
                 </div>
             </footer>
         </main>
-        <dialog class="image-preview" id="postcard-lightbox" aria-label="Postcard preview">
-            <button type="button" class="preview-close" aria-label="Close preview" autofocus>×</button>
+        <button type="button" class="landing-square landing-to-top" aria-label="Back to top" title="Back to top"
+                data-ru-aria-label="Наверх" data-ru-title="Наверх" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <path d="M12 19V5m-6 6 6-6 6 6"/>
+            </svg>
+        </button>
+        <dialog class="image-preview" id="postcard-lightbox" aria-label="Postcard preview" data-ru-aria-label="Просмотр открытки">
+            <button type="button" class="preview-close" aria-label="Close preview" data-ru-aria-label="Закрыть просмотр" autofocus>×</button>
             <img class="preview-image" alt="">
         </dialog>
     </body>
