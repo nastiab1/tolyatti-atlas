@@ -1073,6 +1073,1824 @@
           53.464665
         ]
       }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-148",
+      "properties": {
+        "name_ru": "148 квартал",
+        "name_en": "Block 148",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.398071,
+          53.53742
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-149",
+      "properties": {
+        "name_ru": "149 квартал",
+        "name_en": "Block 149",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.402845,
+          53.537949
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-151",
+      "properties": {
+        "name_ru": "151 квартал",
+        "name_en": "Block 151",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.407767,
+          53.538503
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-152",
+      "properties": {
+        "name_ru": "152 квартал",
+        "name_en": "Block 152",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.411342,
+          53.538913
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-153",
+      "properties": {
+        "name_ru": "153 квартал",
+        "name_en": "Block 153",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.414177,
+          53.539248
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-154",
+      "properties": {
+        "name_ru": "154 квартал",
+        "name_en": "Block 154",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.417842,
+          53.539646
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-143-146",
+      "properties": {
+        "name_ru": "143-146 квартал",
+        "name_en": "Block 143-146",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.391072,
+          53.534532
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-138",
+      "properties": {
+        "name_ru": "138 квартал",
+        "name_en": "Block 138",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.408273,
+          53.536198
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-137",
+      "properties": {
+        "name_ru": "137 квартал",
+        "name_en": "Block 137",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.411932,
+          53.536626
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-136",
+      "properties": {
+        "name_ru": "136 квартал",
+        "name_en": "Block 136",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.415367,
+          53.537016
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-135",
+      "properties": {
+        "name_ru": "135 квартал",
+        "name_en": "Block 135",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.41881,
+          53.537389
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-134",
+      "properties": {
+        "name_ru": "134 квартал",
+        "name_en": "Block 134",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.421842,
+          53.537733
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-133",
+      "properties": {
+        "name_ru": "133 квартал",
+        "name_en": "Block 133",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.424501,
+          53.538043
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-144",
+      "properties": {
+        "name_ru": "144 квартал",
+        "name_en": "Block 144",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.392398,
+          53.532023
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-123",
+      "properties": {
+        "name_ru": "123 квартал",
+        "name_en": "Block 123",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.397783,
+          53.532884
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-124",
+      "properties": {
+        "name_ru": "124 квартал",
+        "name_en": "Block 124",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.400363,
+          53.53315
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-125",
+      "properties": {
+        "name_ru": "125 квартал",
+        "name_en": "Block 125",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.402923,
+          53.533439
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-126",
+      "properties": {
+        "name_ru": "126 квартал",
+        "name_en": "Block 126",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.406202,
+          53.533804
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-127",
+      "properties": {
+        "name_ru": "127 квартал",
+        "name_en": "Block 127",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.408928,
+          53.534127
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-128",
+      "properties": {
+        "name_ru": "128 квартал",
+        "name_en": "Block 128",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.412835,
+          53.534573
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-129",
+      "properties": {
+        "name_ru": "129 квартал",
+        "name_en": "Block 129",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.416132,
+          53.534948
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-130",
+      "properties": {
+        "name_ru": "130 квартал",
+        "name_en": "Block 130",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.419617,
+          53.535343
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-131",
+      "properties": {
+        "name_ru": "131 квартал",
+        "name_en": "Block 131",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.422893,
+          53.535714
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-132",
+      "properties": {
+        "name_ru": "132 квартал",
+        "name_en": "Block 132",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.426511,
+          53.536122
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-122",
+      "properties": {
+        "name_ru": "122 квартал",
+        "name_en": "Block 122",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.397984,
+          53.530294
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-121",
+      "properties": {
+        "name_ru": "121 квартал",
+        "name_en": "Block 121",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.401053,
+          53.530642
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-120",
+      "properties": {
+        "name_ru": "120 квартал",
+        "name_en": "Block 120",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.403788,
+          53.530976
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-119",
+      "properties": {
+        "name_ru": "119 квартал",
+        "name_en": "Block 119",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.407044,
+          53.531349
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-118",
+      "properties": {
+        "name_ru": "118 квартал",
+        "name_en": "Block 118",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.409739,
+          53.531631
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-117",
+      "properties": {
+        "name_ru": "117 квартал",
+        "name_en": "Block 117",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.413477,
+          53.532084
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-116",
+      "properties": {
+        "name_ru": "116 квартал",
+        "name_en": "Block 116",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.416668,
+          53.532446
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-115",
+      "properties": {
+        "name_ru": "115 квартал",
+        "name_en": "Block 115",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.420273,
+          53.532829
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-114",
+      "properties": {
+        "name_ru": "114 квартал",
+        "name_en": "Block 114",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.424139,
+          53.533271
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-113",
+      "properties": {
+        "name_ru": "113 квартал",
+        "name_en": "Block 113",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.427168,
+          53.533638
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-100",
+      "properties": {
+        "name_ru": "100 квартал",
+        "name_en": "Block 100",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.398556,
+          53.526978
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-102А",
+      "properties": {
+        "name_ru": "102А квартал",
+        "name_en": "Block 102A",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.404012,
+          53.529025
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-101",
+      "properties": {
+        "name_ru": "101 квартал",
+        "name_en": "Block 101",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.403632,
+          53.526893
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-102",
+      "properties": {
+        "name_ru": "102 квартал",
+        "name_en": "Block 102",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.408342,
+          53.5281
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-103",
+      "properties": {
+        "name_ru": "103 квартал",
+        "name_en": "Block 103",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.410892,
+          53.528996
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-104",
+      "properties": {
+        "name_ru": "104 квартал",
+        "name_en": "Block 104",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.415179,
+          53.529391
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-110А",
+      "properties": {
+        "name_ru": "110А квартал",
+        "name_en": "Block 110A",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.428184,
+          53.530988
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-24",
+      "properties": {
+        "name_ru": "24 квартал",
+        "name_en": "Block 24",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.433537,
+          53.531259
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-106",
+      "properties": {
+        "name_ru": "106 квартал",
+        "name_en": "Block 106",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.420541,
+          53.528263
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-110",
+      "properties": {
+        "name_ru": "110 квартал",
+        "name_en": "Block 110",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.426749,
+          53.529552
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-109",
+      "properties": {
+        "name_ru": "109 квартал",
+        "name_en": "Block 109",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.428982,
+          53.528673
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-23",
+      "properties": {
+        "name_ru": "23 квартал",
+        "name_en": "Block 23",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.432487,
+          53.528097
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-23А",
+      "properties": {
+        "name_ru": "23А квартал",
+        "name_en": "Block 23A",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.435598,
+          53.527452
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-84Б",
+      "properties": {
+        "name_ru": "84Б квартал",
+        "name_en": "Block 84B",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.406287,
+          53.525648
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-81А",
+      "properties": {
+        "name_ru": "81А квартал",
+        "name_en": "Block 81A",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.409016,
+          53.526558
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-83А",
+      "properties": {
+        "name_ru": "83А квартал",
+        "name_en": "Block 83A",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.411551,
+          53.526428
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-4А",
+      "properties": {
+        "name_ru": "4А квартал",
+        "name_en": "Block 4A",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.419835,
+          53.525838
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-107",
+      "properties": {
+        "name_ru": "107 квартал",
+        "name_en": "Block 107",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.425471,
+          53.527189
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-108",
+      "properties": {
+        "name_ru": "108 квартал",
+        "name_en": "Block 108",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.428035,
+          53.526777
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-22",
+      "properties": {
+        "name_ru": "22 квартал",
+        "name_en": "Block 22",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.431135,
+          53.525914
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-22А",
+      "properties": {
+        "name_ru": "22А квартал",
+        "name_en": "Block 22A",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.434313,
+          53.525045
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-85А",
+      "properties": {
+        "name_ru": "85А квартал",
+        "name_en": "Block 85A",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.397428,
+          53.520892
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-83",
+      "properties": {
+        "name_ru": "83 квартал",
+        "name_en": "Block 83",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.410368,
+          53.523031
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-5А",
+      "properties": {
+        "name_ru": "5А квартал",
+        "name_en": "Block 5A",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.416802,
+          53.523536
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-1А",
+      "properties": {
+        "name_ru": "1А квартал",
+        "name_en": "Block 1A",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.424545,
+          53.525169
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-1Б",
+      "properties": {
+        "name_ru": "1Б квартал",
+        "name_en": "Block 1B",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.426872,
+          53.524467
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-1",
+      "properties": {
+        "name_ru": "1 квартал",
+        "name_en": "Block 1",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.423843,
+          53.522732
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-17",
+      "properties": {
+        "name_ru": "17 квартал",
+        "name_en": "Block 17",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.426007,
+          53.522231
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-21",
+      "properties": {
+        "name_ru": "21 квартал",
+        "name_en": "Block 21",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.429683,
+          53.522976
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-85",
+      "properties": {
+        "name_ru": "85 квартал",
+        "name_en": "Block 85",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.400555,
+          53.518611
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-51",
+      "properties": {
+        "name_ru": "51 квартал",
+        "name_en": "Block 51",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.396786,
+          53.516435
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-11",
+      "properties": {
+        "name_ru": "11 квартал",
+        "name_en": "Block 11",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.407598,
+          53.517518
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-10",
+      "properties": {
+        "name_ru": "10 квартал",
+        "name_en": "Block 10",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.409052,
+          53.518727
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-8А",
+      "properties": {
+        "name_ru": "8А квартал",
+        "name_en": "Block 8A",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.411396,
+          53.518946
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-6",
+      "properties": {
+        "name_ru": "6 квартал",
+        "name_en": "Block 6",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.412565,
+          53.52035
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-7",
+      "properties": {
+        "name_ru": "7 квартал",
+        "name_en": "Block 7",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.416627,
+          53.520702
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-52",
+      "properties": {
+        "name_ru": "52 квартал",
+        "name_en": "Block 52",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.39796,
+          53.513284
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-50",
+      "properties": {
+        "name_ru": "50 квартал",
+        "name_en": "Block 50",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.40069,
+          53.514743
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-12",
+      "properties": {
+        "name_ru": "12 квартал",
+        "name_en": "Block 12",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.409961,
+          53.51552
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-13",
+      "properties": {
+        "name_ru": "13 квартал",
+        "name_en": "Block 13",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.413306,
+          53.516901
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-14",
+      "properties": {
+        "name_ru": "14 квартал",
+        "name_en": "Block 14",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.418644,
+          53.516978
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-87",
+      "properties": {
+        "name_ru": "87 квартал",
+        "name_en": "Block 87",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.396424,
+          53.511704
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-53",
+      "properties": {
+        "name_ru": "53 квартал",
+        "name_en": "Block 53",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.401281,
+          53.511388
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-49",
+      "properties": {
+        "name_ru": "49 квартал",
+        "name_en": "Block 49",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.403466,
+          53.512581
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-27",
+      "properties": {
+        "name_ru": "27 квартал",
+        "name_en": "Block 27",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.435492,
+          53.511726
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-27А",
+      "properties": {
+        "name_ru": "27А квартал",
+        "name_en": "Block 27A",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.444936,
+          53.511689
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-92",
+      "properties": {
+        "name_ru": "92 квартал",
+        "name_en": "Block 92",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.392209,
+          53.506772
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-87А",
+      "properties": {
+        "name_ru": "87А квартал",
+        "name_en": "Block 87A",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.394214,
+          53.50874
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-86",
+      "properties": {
+        "name_ru": "86 квартал",
+        "name_en": "Block 86",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.398342,
+          53.509796
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-91",
+      "properties": {
+        "name_ru": "91 квартал",
+        "name_en": "Block 91",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.391806,
+          53.504976
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-90",
+      "properties": {
+        "name_ru": "90 квартал",
+        "name_en": "Block 90",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.396663,
+          53.504842
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-93",
+      "properties": {
+        "name_ru": "93 квартал",
+        "name_en": "Block 93",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.392241,
+          53.503464
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-94",
+      "properties": {
+        "name_ru": "94 квартал",
+        "name_en": "Block 94",
+        "kind": "block",
+        "source": "Igor Borisov Central District quarter scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.395435,
+          53.503112
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-35",
+      "properties": {
+        "name_ru": "35 квартал",
+        "name_en": "Block 35",
+        "kind": "block",
+        "source": "Igor Borisov’s Central District block scheme; OSM street anchors; municipal address records",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.419136,
+          53.509938
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-47",
+      "properties": {
+        "name_ru": "47 квартал",
+        "name_en": "Block 47",
+        "kind": "block",
+        "source": "Igor Borisov’s Central District block scheme; OSM street anchors; municipal address records",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.409602,
+          53.508387
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-61",
+      "properties": {
+        "name_ru": "61 квартал",
+        "name_en": "Block 61",
+        "kind": "block",
+        "source": "Igor Borisov’s Central District block scheme; OSM street anchors; municipal address records",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.40986,
+          53.506339
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-78",
+      "properties": {
+        "name_ru": "78 квартал",
+        "name_en": "Block 78",
+        "kind": "block",
+        "source": "Igor Borisov’s Central District block scheme; OSM street anchors; municipal address records",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.41112,
+          53.502466
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-89-55",
+      "properties": {
+        "name_ru": "89-55 квартал",
+        "name_en": "Block 89-55",
+        "kind": "block",
+        "source": "Igor Borisov’s Central District block scheme; OSM street anchors; municipal address records",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.403556,
+          53.505631
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-95",
+      "properties": {
+        "name_ru": "95 квартал",
+        "name_en": "Block 95",
+        "kind": "block",
+        "source": "Igor Borisov’s Central District block scheme; OSM street anchors; municipal address records",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.398865,
+          53.501323
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-96",
+      "properties": {
+        "name_ru": "96 квартал",
+        "name_en": "Block 96",
+        "kind": "block",
+        "source": "Igor Borisov’s Central District block scheme; OSM street anchors; municipal address records",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.404567,
+          53.501721
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-44",
+      "properties": {
+        "name_ru": "44 квартал",
+        "name_en": "Block 44",
+        "kind": "block",
+        "source": "Igor Borisov’s Central District block scheme; OSM street anchors; Dompassport address directory",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.40399,
+          53.516032
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-45",
+      "properties": {
+        "name_ru": "45 квартал",
+        "name_en": "Block 45",
+        "kind": "block",
+        "source": "Igor Borisov’s Central District block scheme; OSM street anchors",
+        "source_url": "http://map.avtograd.ru/2/kvartals.htm"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.406618,
+          53.514088
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-158",
+      "properties": {
+        "name_ru": "158 квартал",
+        "name_en": "Block 158",
+        "kind": "block",
+        "source": "Municipal land register, entry 145 at Tolstogo 24; OSM/NextGIS building anchor",
+        "source_url": "https://tgl.ru/opendata/obj/?obj=58"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.402324,
+          53.539728
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-central-159",
+      "properties": {
+        "name_ru": "159 квартал",
+        "name_en": "Block 159",
+        "kind": "block",
+        "source": "Municipal land register, entry 925 near Tolstogo 12; OSM/NextGIS building anchor",
+        "source_url": "https://tgl.ru/opendata/obj/?obj=58"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.397225,
+          53.538979
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-komsomol-1",
+      "properties": {
+        "name_ru": "1 квартал",
+        "name_en": "Block 1",
+        "kind": "block",
+        "source": "Municipal non-stationary retail scheme: south of former Mayak cinema, Kommunisticheskaya 83; contextual OSM location",
+        "source_url": "https://tgl.ru/documentation/obj?obj=37084"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.47755,
+          53.47372
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-komsomol-2-nikonova",
+      "properties": {
+        "name_ru": "2 квартал",
+        "name_en": "Block 2",
+        "kind": "block",
+        "source": "Municipal land register, entry 1219, Nikonova 18; OSM/NextGIS building anchor",
+        "source_url": "https://tgl.ru/opendata/obj/?obj=58"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.536499,
+          53.463897
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "block-komsomol-4",
+      "properties": {
+        "name_ru": "4 квартал",
+        "name_en": "Block 4",
+        "kind": "block",
+        "source": "Municipal land register, entry 1312, Lizy Chaykinoy 64; OSM/NextGIS building anchor",
+        "source_url": "https://tgl.ru/opendata/obj/?obj=58"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.482288,
+          53.479034
+        ]
+      }
     }
   ]
 }

@@ -20,6 +20,8 @@ Combining geographic data, historical research and visual design, the atlas expl
 
 Explore Tolyatti in 2D and simplified 3D, open building profiles, and use the construction timeline to see when surviving buildings appeared. The atlas and its landing page are available in English and Russian. The landing page features the project's postcards and art book, alongside a bibliography. The timeline uses a modern basemap, not a reconstruction of past street layouts. Building dates and architectural details are still being checked.
 
+Zoom in to see block numbers in the Avtozavodsky District, across much of the Central District and at selected locations in the Komsomolsky District. Coverage is not exhaustive.
+
 ## Roadmap
 
 - Document building types and periods of construction.
@@ -52,6 +54,8 @@ Geographic data have been converted to GeoJSON and enriched with selected housin
 Historical relocation source: [Tolyatti City Administration — Starikov family house](https://docs.tgl.ru/news/item/21083-70-let-nazad-stavropol-tolyatti-obrel-novuyu-zhizn-na-novom-meste/) and [Nasledie museum](https://musnasl.ru/museum.php?open_page=1334). Relocation on 1 May 1953 is recorded separately from the unknown original construction year.
 
 Label anchors are editorial positions, not administrative centroids. District and block labels use OSM/NextGIS geometry plus selected public location references (listed in [labels.geojson](data/labels.geojson)).
+
+The Central District block numbers were checked against [Igor Borisov’s quarter-number map](http://map.avtograd.ru/2/kvartals.htm) and selected municipal records. The Central and Komsomolsky additions also use the [municipal land register](https://tgl.ru/opendata/obj/?obj=58) and the [municipal retail-site scheme](https://tgl.ru/documentation/obj?obj=37084) for address and location references. The points were placed against the OpenStreetMap street grid; the source map image is not reproduced. These are bilingual labels, not quarter boundaries. Conflicting or unlocated numbers are omitted.
 
 City water names are shown from zoom 13. [Water label anchors](data/water-labels.geojson) are inside existing OpenStreetMap water polygons; the outlines are unchanged. The names Gryaznoye and Novoye were matched using coordinates reproduced from the State Water Register and cross-checked against the [municipal lake list](https://www.tgl.ru/structure/department/regionalnyy-gosudarstvennyy-ekologicheskiy-nadzor/19038/). Skrytoye, Dachnoye, Lesnoye and Gorodskoye were checked against mapped locations and geotagged photographs documented in the label file. The two latter names identify separate lakes. English labels use transliterated names.
 
