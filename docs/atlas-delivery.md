@@ -9,7 +9,7 @@ python scripts/build-atlas-tiles.py --version v2
 python scripts/build-atlas-overview.py
 ```
 
-The first command requires an `ogr2ogr` build with its PMTiles writer enabled. After generating a new version, update the two versioned archive names in `atlas-style.json`. If changing the overview filename, update its URL in `js/atlas-web-v1.js` as well. Keep the original editable layers and the profile directory.
+The first command requires an `ogr2ogr` build with its PMTiles writer enabled. After generating a new version, update the two versioned archive names in `atlas-style.json`. If changing the overview filename, update its URL in `js/atlas-web-v1.js` as well. Keep the original editable layers and the profile directory. Use only original or appropriately licensed profile photographs, and record the author, source and licence in the relevant HTML profile.
 
 For editorial English labels, update `data/atlas-en-names.json`, then build only the roads archive with `python scripts/build-atlas-tiles.py --layers roads --version v3` (or the next version) and update that URL in `atlas-style.json`. Run the overview build as well so building cards receive the same names. The Russian source GeoJSONs, road geometry and building archive are unchanged.
 
