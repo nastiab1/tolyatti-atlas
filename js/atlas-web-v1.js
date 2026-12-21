@@ -263,11 +263,10 @@ function historyCombinedFilter(original, filter) {
 }
 const VOLGA_LAYER = 'volga-history-sdf';
 const volgaGrid = {"width":2688,"height":1461,"coords":[[48.717,53.655],[49.861,53.655],[49.861,53.285],[48.717,53.285]]};
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-let mapsReady = false, mapAssetsPending;
+let mapsReady = false, mapAssetsPending, mapAssetsFailed = false;
 let activePixels, maskFields, municipal, lastCoast = 12, volgaVisible = false;
 let volgaWaterLabelFilter = null, timelineNow = 1949, motionRAF = null, motion = null;
-let lastBuildingState = null, lastPaintAt=-Infinity;
+let lastBuildingState = null, scrubRAF = null;
 const clampN = (x,lo,hi) => Math.min(hi,Math.max(lo,x));
 function gunzip(bytes) {
   return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
@@ -325,7 +324,8 @@ function installVolga() {
   const fs=`#version 300 es
     precision highp float;
     in vec2 uv;
-    uniform sampler2D u_fields;
+    uniform sampler2D u_from;
+    uniform sampler2D u_to;
     uniform sampler2D u_city;
     uniform float u_phase;
     out vec4 color;
@@ -334,8 +334,7 @@ function installVolga() {
       return smoothstep(-narrow,narrow,distanceValue);
     }
     void main(){
-      vec4 v=texture(u_fields,uv);
-      vec2 value=mix(v.rg,v.ba,u_phase);
+      vec2 value=mix(texture(u_from,uv).rg,texture(u_to,uv).rg,u_phase);
       float land=cover(value.x-124.5/255.0);
       float water=cover(value.y-128.0/255.0);
       float inland=step(0.5,texture(u_city,uv).r);
@@ -370,52 +369,60 @@ function installVolga() {
       gl.bindVertexArray(null);
       this.uMatrix=gl.getUniformLocation(this.program,'u_matrix');
       this.uPhase=gl.getUniformLocation(this.program,'u_phase');
-      this.uFields=gl.getUniformLocation(this.program,'u_fields');
+      this.uFrom=gl.getUniformLocation(this.program,'u_from');
+      this.uTo=gl.getUniformLocation(this.program,'u_to');
       this.uCity=gl.getUniformLocation(this.program,'u_city');
-      this.fields=gl.createTexture();this.city=gl.createTexture();
-      this.index=-1;
+      this.fields=Array.from({length:2},()=>({texture:gl.createTexture(),index:-1}));
+      this.city=gl.createTexture();this.cityReady=false;
     },
     render(gl,input){
       if(coastMode!=='transition'||!mapsReady)return;
       const {width,height}=volgaGrid, k=Math.floor(lastCoast);
       gl.useProgram(this.program);
-      gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,this.city);
+      gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,this.city);
       const configure=(filter)=>{
         gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
         gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
         gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,filter);
         gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,filter);
       };
-      if(this.index<0){
+      if(!this.cityReady){
         gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
         const area=new Uint8Array(width*height);
         for(let i=0;i<activePixels.length;i++)area[activePixels[i]]=municipal[i]?255:0;
         configure(gl.NEAREST);
         gl.texImage2D(gl.TEXTURE_2D,0,gl.R8,width,height,0,gl.RED,gl.UNSIGNED_BYTE,area);
+        this.cityReady=true;
       }
-      gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,this.fields);
-      if(k!==this.index){
-        const pixels=new Uint8Array(width*height*4),n=activePixels.length;
-        const a=k*2*n,b=Math.min(12,k+1)*2*n;
+      // Adjacent steps share one frame; retain it instead of repacking the entire pair.
+      const next=Math.min(12,k+1);
+      const from=this.fields.find(slot=>slot.index===k)??this.fields.find(slot=>slot.index!==next);
+      const to=this.fields.find(slot=>slot.index===next)??this.fields.find(slot=>slot!==from);
+      for(const [unit,slot,index] of [[0,from,k],[1,to,next]]){
+        gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,slot.texture);
+        if(slot.index===index)continue;
+        const pixels=this.fieldPixels??=new Uint8Array(width*height*2);
+        const n=activePixels.length, offset=index*2*n;
+        // Pixels outside the active set are initialized to zero and never overwritten.
         for(let i=0;i<n;i++){
-          const j=activePixels[i]*4;
-          pixels[j]=maskFields[a+i];pixels[j+1]=maskFields[a+n+i];
-          pixels[j+2]=maskFields[b+i];pixels[j+3]=maskFields[b+n+i];
+          const j=activePixels[i]*2;
+          pixels[j]=maskFields[offset+i];pixels[j+1]=maskFields[offset+n+i];
         }
         gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
-        if(this.index<0){
+        if(slot.index<0){
           configure(gl.LINEAR);
-          gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,width,height,0,gl.RGBA,gl.UNSIGNED_BYTE,pixels);
-        } else gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,width,height,gl.RGBA,gl.UNSIGNED_BYTE,pixels);
-        this.index=k;
+          gl.texImage2D(gl.TEXTURE_2D,0,gl.RG8,width,height,0,gl.RG,gl.UNSIGNED_BYTE,pixels);
+        } else gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,width,height,gl.RG,gl.UNSIGNED_BYTE,pixels);
+        slot.index=index;
       }
-      gl.uniform1i(this.uFields,0);gl.uniform1i(this.uCity,1);
+      gl.uniform1i(this.uFrom,0);gl.uniform1i(this.uTo,1);gl.uniform1i(this.uCity,2);
       gl.uniform1f(this.uPhase,lastCoast-k);
       gl.uniformMatrix4fv(this.uMatrix,false,input.defaultProjectionData.mainMatrix);
       gl.bindVertexArray(this.vao);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.bindVertexArray(null);
     },
     onRemove(_map,gl){
-      gl.deleteTexture(this.fields);gl.deleteTexture(this.city);
+      for(const slot of this.fields)gl.deleteTexture(slot.texture);
+      gl.deleteTexture(this.city);
       gl.deleteVertexArray(this.vao);gl.deleteBuffer(this.vbo);gl.deleteProgram(this.program);
     }
   },'roads-minor-casing');
@@ -442,6 +449,26 @@ function volgaFailure(error) {
 function floodProgress(time){
   return clampN(12*(time-FLOOD_START)/(FLOOD_END-FLOOD_START),0,12);
 }
+function prepareFlood() {
+  if(mapsReady||mapAssetsPending||mapAssetsFailed)return;
+  mapAssetsPending=loadVolgaBlocks().then(([i,f,c])=>{
+    const gaps=new Uint16Array(i);
+    activePixels=new Uint32Array(gaps.length);
+    for(let j=0,pixel=0;j<gaps.length;j++)activePixels[j]=pixel+=gaps[j];
+    maskFields=new Uint8Array(f);municipal=new Uint8Array(c);
+    const n=activePixels.length, stride=2*n;
+    if(maskFields.length!==n*26||municipal.length!==n)throw new Error('Unexpected shoreline data size');
+    for(let j=stride;j<maskFields.length;j++)maskFields[j]+=maskFields[j-stride];
+    for(let off=0;off<maskFields.length;off+=n)for(let j=off+1;j<off+n;j++)maskFields[j]+=maskFields[j-1];
+    if(!gpuReady)installVolga();
+    mapsReady=true;refreshVolga();
+  }).catch(error=>{
+    mapAssetsFailed=true;
+    console.warn('Volga history:',error);
+    const p=floodProgress(timelineNow);
+    if(historyActive&&p>0&&p<12)$('timeline-volga-error').hidden=false;
+  }).finally(()=>{mapAssetsPending=null;});
+}
 function refreshVolga(time=timelineNow) {
   if(!ready||!map)return;
   const p=historyActive?floodProgress(time):12;
@@ -456,18 +483,8 @@ function refreshVolga(time=timelineNow) {
     return;
   }
   if(!mapsReady){
-    if(!mapAssetsPending)mapAssetsPending=loadVolgaBlocks().then(([i,f,c])=>{
-      const gaps=new Uint16Array(i);
-      activePixels=new Uint32Array(gaps.length);
-      for(let j=0,pixel=0;j<gaps.length;j++)activePixels[j]=pixel+=gaps[j];
-      maskFields=new Uint8Array(f);municipal=new Uint8Array(c);
-      const n=activePixels.length, stride=2*n;
-      if(maskFields.length!==n*26||municipal.length!==n)throw new Error('Unexpected shoreline data size');
-      for(let j=stride;j<maskFields.length;j++)maskFields[j]+=maskFields[j-stride];
-      for(let off=0;off<maskFields.length;off+=n)for(let j=off+1;j<off+n;j++)maskFields[j]+=maskFields[j-1];
-      if(!gpuReady)installVolga();
-      mapsReady=true;refreshVolga();
-    }).catch(volgaFailure).finally(()=>{mapAssetsPending=null;});
+    prepareFlood();
+    if(mapAssetsFailed)$('timeline-volga-error').hidden=false;
     return;
   }
   lastCoast=p;
@@ -507,31 +524,35 @@ function clockTick(stamp){
   if(!historyActive||!motion){motionRAF=null;return;}
   const a=motion;
   a.start??=stamp;
+  if(a.lastStamp!=null&&a.waiting)a.start+=stamp-a.lastStamp;
+  a.lastStamp=stamp;
   const f=clampN((stamp-a.start)/a.ms,0,1);
-  const progress=a.play?f:f*f*(3-2*f);
-  if(f<1&&stamp-lastPaintAt<30){motionRAF=requestAnimationFrame(clockTick);return;}
-  const t=a.from+(a.to-a.from)*progress;
-  lastPaintAt=stamp;
-  // Both layers take the very same time: the buildings use whole years, the river sub-years.
-  if(a.play)$('timeline-range').value=String(t);
-  applyHistoryYear(t);
+  const t=a.from+(a.to-a.from)*f;
+  if(t>FLOOD_START&&timelineNow<FLOOD_END&&!mapsReady&&!mapAssetsFailed){
+    // A cold connection must not spend the flooding animation while the data are still loading.
+    prepareFlood();a.waiting=true;
+    motionRAF=requestAnimationFrame(clockTick);return;
+  }
+  a.waiting=false;
+  if(f<1&&stamp-(a.lastPaintAt??-Infinity)<30){motionRAF=requestAnimationFrame(clockTick);return;}
+  a.lastPaintAt=stamp;
+  const range=$('timeline-range');
+  range.value=String(t);
+  applyHistoryYear(Number(range.value));
   if(f<1)motionRAF=requestAnimationFrame(clockTick);
-  else {motionRAF=null;motion=null;if(a.play){historyTimer=null;updatePlaybackLabel();}}
+  else {motionRAF=null;motion=null;historyTimer=null;updatePlaybackLabel();}
 }
-function animateYear(to,play=false){
-  const from=timelineNow;
-  cancelMotion();
-  if(Math.abs(from-to)<.003){applyHistoryYear(to);return;}
-  if(reducedMotion.matches&&!play){applyHistoryYear(to);return;}
-  const crossesFlood=Math.min(from,to)<FLOOD_END&&Math.max(from,to)>FLOOD_START;
-  if(!play&&!crossesFlood){applyHistoryYear(to);return;}
-  motion={from,to,play,ms:play?Math.max(1,(to-from)*550):Math.min(650,Math.max(230,225+Math.abs(from-to)*75))};
-  motionRAF=requestAnimationFrame(clockTick);
+function cancelScrub(){
+  if(scrubRAF!==null)cancelAnimationFrame(scrubRAF);
+  scrubRAF=null;
 }
-function scheduleHistoryYear(direct=false){
-  const to=Number($('timeline-range').value);
-  if(direct){cancelMotion();applyHistoryYear(to);}
-  else animateYear(to);
+function scheduleHistoryYear(){
+  if(historyTimer!==null)stopHistoryPlayback();
+  // Never run an easing animation behind the thumb. Keep only the latest input per frame.
+  if(scrubRAF===null)scrubRAF=requestAnimationFrame(()=>{
+    scrubRAF=null;
+    applyHistoryYear();
+  });
 }
 function toggleHistory() {
   if(!ready)return;
@@ -539,23 +560,33 @@ function toggleHistory() {
   $('timeline-toggle').setAttribute('aria-expanded',String(historyActive));
   $('timeline-content').hidden=!historyActive;
   stopHistoryPlayback();
+  cancelScrub();
   closeSelection();clearHover();
   lastBuildingState=null;
   for(const [id,original] of historyOriginal){
     if(original.paint)map.setPaintProperty(id,original.paint,historyActive?HISTORY_COLOR:original.color);
     if(!historyActive)map.setFilter(id,original.filter);
   }
-  if(historyActive)applyHistoryYear();
-  else {$('timeline-mode-label').textContent=tr('Present-day map');refreshVolga();}
+  if(historyActive){
+    mapAssetsFailed=false;
+    applyHistoryYear();
+    // Load only after the timeline is opened; give the first paint and old geometry priority.
+    if(!navigator.connection?.saveData)requestAnimationFrame(()=>{
+      if(historyActive)prepareFlood();
+    });
+  } else {$('timeline-mode-label').textContent=tr('Present-day map');refreshVolga();}
   requestAnimationFrame(()=>map.resize());
 }
 function playHistory() {
   if(!historyActive)return;
   if(historyTimer!==null){stopHistoryPlayback();return;}
   const range=$('timeline-range');
+  if(scrubRAF!==null){cancelScrub();applyHistoryYear();}
   if(timelineNow>=TIMELINE_MAX-.005){range.value=String(TIMELINE_MIN);applyHistoryYear(TIMELINE_MIN);}
+  const from=timelineNow;
   historyTimer=true;
-  animateYear(TIMELINE_MAX,true);
+  motion={from,to:TIMELINE_MAX,ms:Math.max(1,(TIMELINE_MAX-from)*550)};
+  motionRAF=requestAnimationFrame(clockTick);
   updatePlaybackLabel();
 }
 function installTimeline() {
@@ -569,13 +600,8 @@ function installTimeline() {
   }
   $('timeline-toggle').addEventListener('click',toggleHistory);
   $('timeline-play').addEventListener('click',playHistory);
-  let pointerHeld=false;
-  range.addEventListener('pointerdown',()=>{pointerHeld=true;});
-  for(const e of ['pointerup','pointercancel','lostpointercapture'])range.addEventListener(e,()=>{pointerHeld=false;});
-  range.addEventListener('input',()=>{
-    if(historyTimer!==null){historyTimer=null;updatePlaybackLabel();}
-    scheduleHistoryYear(pointerHeld&&Math.abs(Number(range.value)-timelineNow)<.65);
-  });
+  range.addEventListener('pointerdown',()=>{if(historyTimer!==null)stopHistoryPlayback();});
+  range.addEventListener('input',scheduleHistoryYear);
   range.addEventListener('keydown',e=>{
     const jump={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1,PageDown:-10,PageUp:10};
     if(!(e.key in jump)&&e.key!=='Home'&&e.key!=='End')return;
