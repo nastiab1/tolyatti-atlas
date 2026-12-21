@@ -2,46 +2,27 @@
 
 [English](README.md) | [Русский](README.ru.md)
 
-**Architecture / History / Urban Development**
-
-An independent digital atlas exploring the architectural heritage, urban development and spatial identity of Tolyatti, Russia.
+An independent atlas of Tolyatti’s architecture, history and urban development. It uses maps, archival research and visual design to explore a city shaped by industry, Soviet modernism and the Volga.
 
 [Explore the atlas ↗](https://nastiab1.github.io/tolyatti-atlas/atlas.html)
 
-## About the project
-
-Tolyatti is a city of striking contrasts, shaped by industrialisation, Soviet modernism, large-scale urban planning and a distinctive natural landscape.
-
-This project aims to document and visualise the city's multilayered architectural and historical identity through interactive cartography.
-
-Combining geographic data, historical research and visual design, the atlas explores the city as a complex and evolving urban environment.
-
 ## What you can explore today
 
-Explore Tolyatti in 2D and simplified 3D, open building profiles, and use the construction timeline to see when surviving buildings appeared. The atlas and its landing page are available in English and Russian. The landing page features the project's postcards and art book, alongside a bibliography. The same timeline reveals the older Volga channel and islands; the filling from November 1955 to spring 1957 is shown schematically. The final outline represents today’s shore, not a 1957 survey. Lost buildings and the old street layout are not reconstructed. Building dates and architectural details are still being checked.
-
-Zoom in to see block numbers in the Avtozavodsky District, across much of the Central District and at selected locations in the Komsomolsky District. Coverage is not exhaustive.
+- **City map:** 2D and simplified 3D views, building cards and block numbers in Avtozavodsky, much of Central and parts of Komsomolsky. Block coverage is incomplete.
+- **Timeline:** surviving buildings by year, the reconstructed Volga channel and islands, and a schematic view of the reservoir filling from November 1955 to spring 1957. The final frame shows today’s shoreline, not a 1957 survey. The atlas does not reconstruct lost buildings or the former street plan.
+- **Landing page:** postcards, an art book and a reading list. The site and atlas are available in English and Russian.
 
 ## Roadmap
 
-- Document building types and periods of construction.
-- Expand the coverage of architectural landmarks and their building profiles.
-- Add thematic layers and filters for exploring the city.
+- Document building types and periods, expand the landmark profiles and create 3D models of selected buildings.
+- Add thematic layers and filters, including mosaics and murals.
 - Add key timeline events and reconstruct old Stavropol’s layout and boundaries from verified sources.
-- Map monumental art, including mosaics and murals.
-- Create individual 3D models of selected buildings.
 
-For smaller changes and fixes, see the [commit history](https://github.com/nastiab1/tolyatti-atlas/commits/main/).
+[Commit history and fixes](https://github.com/nastiab1/tolyatti-atlas/commits/main/)
 
 ## Technologies
 
-- HTML / CSS / JavaScript
-- [MapLibre GL JS](https://maplibre.org/maplibre-gl-js/docs/)
-- [QGIS](https://qgis.org/)
-- GeoPackage / GeoJSON for source data, PMTiles vector tiles for building and road display
-- GitHub Pages
-
-The atlas opens with overview layers and requests only the relevant portions of each tile archive. Historical geometry loads separately the first time the timeline enters the old-river or reservoir-filling period. See the [build and delivery notes](docs/atlas-delivery.md).
+HTML, CSS and JavaScript with [MapLibre GL JS](https://maplibre.org/maplibre-gl-js/docs/), hosted on GitHub Pages. Source data are prepared in [QGIS](https://qgis.org/) as GeoPackage and GeoJSON; roads and buildings use PMTiles. Overview layers load first; the atlas requests tiles and historical geometry as needed. [Build and delivery notes](docs/atlas-delivery.md).
 
 ## Data & Sources
 
@@ -51,17 +32,15 @@ The atlas opens with overview layers and requests only the relevant portions of 
 | © [NextGIS](https://data.nextgis.com/) | Processed OSM data | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) |
 | [Ministry of Construction / GIS Housing and Utilities (ГИС ЖКХ); processed by «Если быть точным»](https://tochno.st/datasets/gisgkh) | Housing registry, construction years and building characteristics; dataset updated 17 September 2026 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
-Geographic data have been converted to GeoJSON and enriched with selected housing registry attributes through address and spatial matching. The city-core layers are based on the earlier NextGIS extract; the modern major water outside the city uses a wider BBBike OpenStreetMap GeoPackage extract. Other surrounding details are not displayed. The resulting adapted geographic database is available under ODbL 1.0; the original housing dataset retains its CC BY 4.0 licence. Registry values are not necessarily independently verified historical facts.
+Housing records were matched to OpenStreetMap features by address and location. The adapted geographic database is available under ODbL 1.0; the original housing dataset retains CC BY 4.0. Registry values are not always independently verified.
+
+**Labels and cards.** The [English display glossary](data/atlas-en-names.json) uses confirmed English forms where available, or editorial romanisation with translated road types. References: the municipal [street inventory](https://tgl.ru/structure/department/perechni-i-spravochniki/), [road list](https://tgl.ru/files/documentation/2573_file_1626858705.pdf) and OSM. Addresses, names and descriptive card text are localised; registered series codes are unchanged.
+
+**Block numbers.** Sources: [Igor Borisov’s quarter-number map](http://map.avtograd.ru/2/kvartals.htm), the [municipal land register](https://tgl.ru/opendata/obj/?obj=58) and the [retail-site scheme](https://tgl.ru/documentation/obj?obj=37084). Anchors follow the OpenStreetMap street grid; they do not represent block boundaries. The source image is not reproduced and conflicting numbers are omitted. See the [label file](data/labels.geojson) for individual references.
+
+**Modern water.** Names appear from zoom 13; the [water label anchors](data/water-labels.geojson) do not change OSM geometry. Names were checked against State Water Register coordinates, the [municipal lake list](https://www.tgl.ru/structure/department/regionalnyy-gosudarstvennyy-ekologicheskiy-nadzor/19038/) and geotagged photos. Lesnoye and Gorodskoye are separate lakes. Beyond the city, the [BBBike](https://extract.bbbike.org/) extract of 11 December 2026 is supplemented by reservoir reaches ([2809071](https://www.openstreetmap.org/relation/2809071), [2101875](https://www.openstreetmap.org/relation/2101875); Nominatim API) and the navigation channel by Kopylovo ([OSM way 14574203](https://www.openstreetmap.org/way/14574203)). Data: [water.geojson](data/context/water.geojson), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
 
 Historical relocation source: [Tolyatti City Administration — Starikov family house](https://docs.tgl.ru/news/item/21083-70-let-nazad-stavropol-tolyatti-obrel-novuyu-zhizn-na-novom-meste/) and [Nasledie museum](https://musnasl.ru/museum.php?open_page=1334). Relocation on 1 May 1953 is recorded separately from the unknown original construction year.
-
-Label anchors are editorial positions, not administrative centroids. District and block labels use OSM/NextGIS geometry plus selected public location references (listed in [labels.geojson](data/labels.geojson)).
-
-The Central District block numbers were checked against [Igor Borisov’s quarter-number map](http://map.avtograd.ru/2/kvartals.htm) and selected municipal records. The Central and Komsomolsky additions also use the [municipal land register](https://tgl.ru/opendata/obj/?obj=58) and the [municipal retail-site scheme](https://tgl.ru/documentation/obj?obj=37084) for address and location references. The points were placed against the OpenStreetMap street grid; the source map image is not reproduced. These are bilingual labels, not quarter boundaries. Conflicting or unlocated numbers are omitted.
-
-City water names are shown from zoom 13. [Water label anchors](data/water-labels.geojson) are inside existing OpenStreetMap water polygons; the outlines are unchanged. The names Gryaznoye and Novoye were matched using coordinates reproduced from the State Water Register and cross-checked against the [municipal lake list](https://www.tgl.ru/structure/department/regionalnyy-gosudarstvennyy-ekologicheskiy-nadzor/19038/). Skrytoye, Dachnoye, Lesnoye and Gorodskoye were checked against mapped locations and geotagged photographs documented in the label file. The two latter names identify separate lakes. English labels use transliterated names.
-
-Regional water is served from local [GeoJSON](data/context/water.geojson) under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The Volga reaches come from the BBBike OpenStreetMap extract. The missing Kuybyshev Reservoir reaches (OpenStreetMap relations [2809071](https://www.openstreetmap.org/relation/2809071), [2101875](https://www.openstreetmap.org/relation/2101875)) were obtained via the OpenStreetMap Nominatim API and clipped to the map coverage. They show the modern, not a historical, shoreline. Outside the city, blue is reserved for the Volga, the reservoir and the navigation channel by Kopylovo, whose water geometry is based on [OpenStreetMap way 14574203](https://www.openstreetmap.org/way/14574203).
 
 **Historical channel.** Anastasia Hartwig reconstructed the shore, islands and channels from [Syzran’ (NN 39-7)](https://maps.lib.utexas.edu/maps/ams/eastern_europe/txu-oclc-6519747-nn39-7.jpg), Army Map Service, U.S. Army, series N501, edition 3, 1:250,000, October 1957. Scan: Perry–Castañeda Library Map Collection, University of Texas Libraries. The sheet cites earlier Soviet sources; the scan is not distributed with the atlas. The transition to the modern shore is schematic, not a set of measured water levels. [Reservoir filling chronology, Balzannikov, p. 66](https://journals.eco-vector.com/2542-0151/article/download/54270/37612#page=5).
 
@@ -81,3 +60,5 @@ The original NextGIS QGIS project and styles are licensed under [CC BY 4.0](http
 Third-party licences apply to their respective components only, not automatically to the atlas's original code, design or editorial content.
 
 Landing page book image: [Tolyatti: Exploring Post-Soviet Spaces](https://thevelvetcell.com/shop/tolyatti), Michele Cera and Guido Sechi, The Velvet Cell, 2020. Publisher-hosted preview image; no open licence has been confirmed.
+
+Cover of [Tolyatti: The Birth of a New City](https://tatlin.ru/shop/tolyatti_rozhdenie_novogo_goroda): Fabien Bellat, TATLIN, 2014. No open licence has been confirmed for the image.

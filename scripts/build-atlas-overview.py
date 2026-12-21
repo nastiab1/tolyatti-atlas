@@ -25,6 +25,9 @@ for filename in ("atlas-style.json","atlas-labels-style.json"):
             if not data["features"]:
                 raise ValueError("No major regional water polygons; cannot build the Volga overview")
         bundle[name]=data
+editorial="data/atlas-en-names.json"
+if (root/editorial).is_file():
+    bundle[editorial]=read(editorial)
 output=root/"data/atlas-web/overview-v1.json.gz"
 output.parent.mkdir(parents=True,exist_ok=True)
 output.write_bytes(gzip.compress(json.dumps(bundle,separators=(",",":"),ensure_ascii=False).encode(),compresslevel=9,mtime=0))

@@ -1,26 +1,403 @@
 {
   "type": "FeatureCollection",
   "features": [
-    {"type":"Feature","properties":{"name_ru":"Восьмёрка","name_en":"Vosmyorka","osm_type":"relation","osm_id":1807028,"name_source":"OpenStreetMap"},"geometry":{"type":"Point","coordinates":[49.4985976,53.4979736]}},
-    {"type":"Feature","properties":{"name_ru":"Большое Васильевское озеро","name_en":"Lake Bolshoye Vasilyevskoye","osm_type":"way","osm_id":27936289,"name_source":"OpenStreetMap"},"geometry":{"type":"Point","coordinates":[49.5401979,53.546013]}},
-    {"type":"Feature","properties":{"name_ru":"Грязное","name_en":"Gryaznoye","osm_type":"way","osm_id":27936290,"name_source":"State Water Register (via Verum)","gvr_id":"11010000511199000000130","reference_url":"https://verum.icu/wiki/Грязное_(значения)","reference_coordinates":[49.5174722,53.5284833]},"geometry":{"type":"Point","coordinates":[49.5155947,53.5291061]}},
-    {"type":"Feature","properties":{"name_ru":"Овраг","name_en":"Ovrag","osm_type":"way","osm_id":32809773,"name_source":"OpenStreetMap"},"geometry":{"type":"Point","coordinates":[49.1938037,53.5119972]}},
-    {"type":"Feature","properties":{"name_ru":"Чистое","name_en":"Chistoye","osm_type":"way","osm_id":47747770,"name_source":"OpenStreetMap"},"geometry":{"type":"Point","coordinates":[49.4923847,53.4976906]}},
-    {"type":"Feature","properties":{"name_ru":"Карасёвое","name_en":"Karasyovoye","osm_type":"way","osm_id":53533053,"name_source":"OpenStreetMap"},"geometry":{"type":"Point","coordinates":[49.5483452,53.4523381]}},
-    {"type":"Feature","properties":{"name_ru":"Щучье","name_en":"Shchuchye","osm_type":"way","osm_id":53533055,"name_source":"OpenStreetMap"},"geometry":{"type":"Point","coordinates":[49.5629966,53.4549753]}},
-    {"type":"Feature","properties":{"name_ru":"Городское","name_en":"Gorodskoye","osm_type":"way","osm_id":132729092,"name_source":"Geotagged photograph by ShinePhantom; distinct lake in Zinchenko et al. (2014)","reference_url":"https://commons.wikimedia.org/wiki/File:Gorodskoe_lake_(Tolyatti)_20210322.jpg","reference_coordinates":[49.394249,53.528054],"osm_name":"озеро Лесное"},"geometry":{"type":"Point","coordinates":[49.3948216,53.5285005]}},
-    {"type":"Feature","properties":{"name_ru":"Пляжное","name_en":"Plyazhnoye","osm_type":"way","osm_id":137066867,"name_source":"OpenStreetMap"},"geometry":{"type":"Point","coordinates":[49.5070403,53.4918242]}},
-    {"type":"Feature","properties":{"name_ru":"Пятачек","name_en":"Pyatachek","osm_type":"way","osm_id":138599548,"name_source":"OpenStreetMap"},"geometry":{"type":"Point","coordinates":[49.6580726,53.4668971]}},
-    {"type":"Feature","properties":{"name_ru":"Светляшка","name_en":"Svetlyashka","osm_type":"way","osm_id":138599553,"name_source":"OpenStreetMap"},"geometry":{"type":"Point","coordinates":[49.6621349,53.467025]}},
-    {"type":"Feature","properties":{"name_ru":"Машкино","name_en":"Mashkino","osm_type":"way","osm_id":148225455,"name_source":"OpenStreetMap"},"geometry":{"type":"Point","coordinates":[49.6550885,53.4687825]}},
-    {"type":"Feature","properties":{"name_ru":"Трёшка","name_en":"Tryoshka","osm_type":"way","osm_id":151081714,"name_source":"OpenStreetMap"},"geometry":{"type":"Point","coordinates":[49.5003651,53.4917037]}},
-    {"type":"Feature","properties":{"name_ru":"Рыбное","name_en":"Rybnoye","osm_type":"way","osm_id":151081715,"name_source":"OpenStreetMap"},"geometry":{"type":"Point","coordinates":[49.4994442,53.504126]}},
-    {"type":"Feature","properties":{"name_ru":"Казинское","name_en":"Kazinskoye","osm_type":"way","osm_id":153190371,"name_source":"OpenStreetMap"},"geometry":{"type":"Point","coordinates":[49.504746,53.5055714]}},
-    {"type":"Feature","properties":{"name_ru":"Копейка","name_en":"Kopeyka","osm_type":"way","osm_id":153190442,"name_source":"OpenStreetMap"},"geometry":{"type":"Point","coordinates":[49.5064738,53.4950583]}},
-    {"type":"Feature","properties":{"name_ru":"Новое","name_en":"Novoye","osm_type":"way","osm_id":153190446,"name_source":"State Water Register (via Verum)","gvr_id":"11010000511199000000160","reference_url":"https://verum.icu/wiki/Новое_(значения)","reference_coordinates":[49.4983778,53.5057806]},"geometry":{"type":"Point","coordinates":[49.4983559,53.5057491]}},
-    {"type":"Feature","properties":{"name_ru":"Малое Васильевское озеро","name_en":"Lake Maloye Vasilyevskoye","osm_type":"way","osm_id":582461485,"name_source":"OpenStreetMap"},"geometry":{"type":"Point","coordinates":[49.5206689,53.53076]}},
-    {"type":"Feature","properties":{"name_ru":"Скрытое","name_en":"Skrytoye","osm_type":"way","osm_id":27936435,"name_source":"Geotagged south-bank photograph by ShinePhantom; Wikidata Q55178988; municipal lake list","reference_url":"https://commons.wikimedia.org/wiki/File:Skrytoe_lake_20220820_03.jpg","reference_coordinates":[49.5048289,53.5109031],"gvr_id":"11010000511199000000140"},"geometry":{"type":"Point","coordinates":[49.5048289,53.5109031]}},
-    {"type":"Feature","properties":{"name_ru":"Дачное","name_en":"Dachnoye","osm_type":"way","osm_id":153190452,"name_source":"Wikimedia Commons / Wikidata Q55179050; named in municipal environmental assessment","reference_url":"https://commons.wikimedia.org/wiki/Category:Dachnoe_lake","reference_coordinates":[49.5026806,53.5018667]},"geometry":{"type":"Point","coordinates":[49.5026806,53.5018667]}},
-    {"type":"Feature","properties":{"name_ru":"Лесное","name_en":"Lesnoye","osm_type":"way","osm_id":48726769,"name_source":"Wikimedia Commons / Wikidata Q55218567; distinct lake in Zinchenko et al. (2014)","reference_url":"https://commons.wikimedia.org/wiki/Category:Lesnoe_lake_(Tolyatti)","reference_coordinates":[49.4432667,53.4995417]},"geometry":{"type":"Point","coordinates":[49.4432667,53.4995417]}}
+    {
+      "type": "Feature",
+      "properties": {
+        "name_ru": "Восьмёрка",
+        "name_en": "Vosmyorka",
+        "osm_type": "relation",
+        "osm_id": 1807028,
+        "name_source": "OpenStreetMap"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.4985976,
+          53.4979736
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name_ru": "Большое Васильевское озеро",
+        "name_en": "Lake Bolshoye Vasilyevskoye",
+        "osm_type": "way",
+        "osm_id": 27936289,
+        "name_source": "OpenStreetMap"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.5401979,
+          53.546013
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name_ru": "Грязное",
+        "name_en": "Gryaznoye",
+        "osm_type": "way",
+        "osm_id": 27936290,
+        "name_source": "State Water Register (via Verum)",
+        "gvr_id": "11010000511199000000130",
+        "reference_url": "https://verum.icu/wiki/Грязное_(значения)",
+        "reference_coordinates": [
+          49.5174722,
+          53.5284833
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.5155947,
+          53.5291061
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name_ru": "Овраг",
+        "name_en": "Ovrag",
+        "osm_type": "way",
+        "osm_id": 32809773,
+        "name_source": "OpenStreetMap"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.1938037,
+          53.5119972
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name_ru": "Чистое",
+        "name_en": "Chistoye",
+        "osm_type": "way",
+        "osm_id": 47747770,
+        "name_source": "OpenStreetMap"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.4923847,
+          53.4976906
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name_ru": "Карасёвое",
+        "name_en": "Karasyovoye",
+        "osm_type": "way",
+        "osm_id": 53533053,
+        "name_source": "OpenStreetMap"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.5483452,
+          53.4523381
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name_ru": "Щучье",
+        "name_en": "Shchuchye",
+        "osm_type": "way",
+        "osm_id": 53533055,
+        "name_source": "OpenStreetMap"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.5629966,
+          53.4549753
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name_ru": "Городское",
+        "name_en": "Gorodskoye",
+        "osm_type": "way",
+        "osm_id": 132729092,
+        "name_source": "Romashkova (2015), Fig. 1, distinct from Lesnoye",
+        "reference_url": "https://commons.wikimedia.org/wiki/File:Gorodskoe_lake_(Tolyatti)_20210322.jpg",
+        "reference_coordinates": [
+          49.394249,
+          53.528054
+        ],
+        "osm_name": "озеро Лесное",
+        "name_source_url": "https://sciup.org/malye-ozjora-urbanizirovannyh-territorij-g-toljattitaksonomicheskij-sostav-148313467"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.3948216,
+          53.5285005
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name_ru": "Пляжное",
+        "name_en": "Plyazhnoye",
+        "osm_type": "way",
+        "osm_id": 137066867,
+        "name_source": "OpenStreetMap"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.5070403,
+          53.4918242
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name_ru": "Пятачек",
+        "name_en": "Pyatachek",
+        "osm_type": "way",
+        "osm_id": 138599548,
+        "name_source": "OpenStreetMap"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.6580726,
+          53.4668971
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name_ru": "Светляшка",
+        "name_en": "Svetlyashka",
+        "osm_type": "way",
+        "osm_id": 138599553,
+        "name_source": "OpenStreetMap"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.6621349,
+          53.467025
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name_ru": "Машкино",
+        "name_en": "Mashkino",
+        "osm_type": "way",
+        "osm_id": 148225455,
+        "name_source": "Volga Hydrometeorological Service (2025), p. 41",
+        "name_source_url": "https://pogoda-sv.ru/media/uploads/2025/09/24/sam_aug_2025.pdf#page=41"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.6550885,
+          53.4687825
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name_ru": "Трёшка",
+        "name_en": "Tryoshka",
+        "osm_type": "way",
+        "osm_id": 151081714,
+        "name_source": "Field study on the Vasilyevskiye Lakes, Fig. 1 (printed as Трешка)",
+        "name_source_url": "https://sciup.org/troficheskij-status-vasilevskih-ozer-v-okrestnostjah-g-toljatti-148197661"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.5003651,
+          53.4917037
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name_ru": "Рыбное",
+        "name_en": "Rybnoye",
+        "osm_type": "way",
+        "osm_id": 151081715,
+        "name_source": "OpenStreetMap"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.4994442,
+          53.504126
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name_ru": "Казинское",
+        "name_en": "Kazinskoye",
+        "osm_type": "way",
+        "osm_id": 153190371,
+        "name_source": "OpenStreetMap"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.504746,
+          53.5055714
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name_ru": "Копейка",
+        "name_en": "Kopeyka",
+        "osm_type": "way",
+        "osm_id": 153190442,
+        "name_source": "OpenStreetMap"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.5064738,
+          53.4950583
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name_ru": "Новое",
+        "name_en": "Novoye",
+        "osm_type": "way",
+        "osm_id": 153190446,
+        "name_source": "State Water Register (via Verum)",
+        "gvr_id": "11010000511199000000160",
+        "reference_url": "https://verum.icu/wiki/Новое_(значения)",
+        "reference_coordinates": [
+          49.4983778,
+          53.5057806
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.4983559,
+          53.5057491
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name_ru": "Малое Васильевское озеро",
+        "name_en": "Lake Maloye Vasilyevskoye",
+        "osm_type": "way",
+        "osm_id": 582461485,
+        "name_source": "OpenStreetMap"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.5206689,
+          53.53076
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name_ru": "Скрытое",
+        "name_en": "Skrytoye",
+        "osm_type": "way",
+        "osm_id": 27936435,
+        "name_source": "Geotagged south-bank photograph by ShinePhantom; Wikidata Q55178988; municipal lake list",
+        "reference_url": "https://commons.wikimedia.org/wiki/File:Skrytoe_lake_20220820_03.jpg",
+        "reference_coordinates": [
+          49.5048289,
+          53.5109031
+        ],
+        "gvr_id": "11010000511199000000140"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.5048289,
+          53.5109031
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name_ru": "Дачное",
+        "name_en": "Dachnoye",
+        "osm_type": "way",
+        "osm_id": 153190452,
+        "name_source": "Municipal environmental assessment, p. 45; Vasilyevskiye Lakes field study",
+        "reference_url": "https://commons.wikimedia.org/wiki/Category:Dachnoe_lake",
+        "reference_coordinates": [
+          49.5026806,
+          53.5018667
+        ],
+        "name_source_url": "https://tgl.ru/files/tinymce/oos1.-tch_ver01_file_1640858108.pdf#page=45",
+        "name_source_secondary_url": "https://sciup.org/troficheskij-status-vasilevskih-ozer-v-okrestnostjah-g-toljatti-148197661"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.5026806,
+          53.5018667
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name_ru": "Лесное",
+        "name_en": "Lesnoye",
+        "osm_type": "way",
+        "osm_id": 48726769,
+        "name_source": "Romashkova (2015), Fig. 1; Tolyatti city safety notice names Lesnoye by Banykina Street",
+        "reference_url": "https://commons.wikimedia.org/wiki/Category:Lesnoe_lake_(Tolyatti)",
+        "reference_coordinates": [
+          49.4432667,
+          53.4995417
+        ],
+        "name_source_url": "https://sciup.org/malye-ozjora-urbanizirovannyh-territorij-g-toljattitaksonomicheskij-sostav-148313467",
+        "name_source_secondary_url": "https://tgl.ru/news/item/17535-detyam-i-vzroslym-o-bezopasnosti-na-vode-v-letniy-period/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.4432667,
+          53.4995417
+        ]
+      }
+    }
   ]
 }

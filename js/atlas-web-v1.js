@@ -192,6 +192,7 @@ Object.assign(TRANSLATIONS,{
   "Shoreline.": "Береговая линия.",
   "The old Volga channel is an approximate reconstruction. The reservoir filled from November 1955 to spring 1957. The animation shows this process schematically and ends at the present-day shoreline.": "Старое русло Волги восстановлено приблизительно. Водохранилище заполнялось с ноября 1955 года до весны 1957 года. Анимация показывает этот процесс схематично и заканчивается современной береговой линией.",
   "Buildings.": "Застройка.",
+  "Some atlas data are still being verified.": "Часть данных атласа ещё уточняется.",
   "The timeline shows only surviving buildings included in the atlas. Some dates are unknown or approximate. Buildings that no longer exist are not shown.": "На таймлайне показаны только сохранившиеся здания, нанесённые на карту. Часть дат неизвестна или приблизительна. Утраченные здания не показаны.",
   "Present-day basemap.": "Современная подложка.",
   "The road network, green areas and administrative boundaries use present-day data for all years.": "Дорожная сеть, зелёные зоны и административные границы показаны по современным данным для всех лет.",
@@ -202,6 +203,13 @@ try { if (localStorage.getItem('atlas-language') === 'ru') language = 'ru'; } ca
 const tr = text => language === 'ru' ? (TRANSLATIONS[text] || text) : text;
 const missing = value => !clean(value) || /^(unknown|not recorded|неизвестно|нет данных)$/i.test(clean(value));
 const cardValue = (...values) => values.find(v => !missing(v)) ?? '';
+let englishNames = {};
+const editorialKey = value => String(value ?? '').trim().replace(/\s+/gu, ' ');
+function editorialEnglish(group, value) {
+  const entries = englishNames[group];
+  const key = editorialKey(value);
+  return entries && Object.hasOwn(entries, key) ? entries[key] : value;
+}
 let selectedProps = null;
 function updatePlaybackLabel() {
   const playing = historyTimer !== null;
@@ -213,7 +221,7 @@ function setLanguage(next) {
   try { localStorage.setItem('atlas-language', next); } catch {}
   document.documentElement.lang = next;
   document.title = next === 'ru' ? 'Интерактивная карта — Тольятти / Атлас' : 'Interactive map — Tolyatti Atlas';
-  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = el.dataset.i18n === 'Housing registry attribution' && next === 'en' ? 'Ministry of Construction / GIS ЖКХ; processed by «Если быть точным»' : el.dataset.i18n === 'Reset view' && next === 'en' ? '↺  Reset view' : el.dataset.i18n === 'Adapted by Tolyatti Atlas' && next === 'en' ? 'adapted by Tolyatti Atlas' : el.dataset.i18n === 'Museum heritage source' && next === 'en' ? 'Relocation history: Tolyatti City Administration' : tr(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = el.dataset.i18n === 'Housing registry attribution' && next === 'en' ? 'Ministry of Construction / Housing and Utilities Information System; processed by Tochno' : el.dataset.i18n === 'Reset view' && next === 'en' ? '↺  Reset view' : el.dataset.i18n === 'Adapted by Tolyatti Atlas' && next === 'en' ? 'adapted by Tolyatti Atlas' : el.dataset.i18n === 'Museum heritage source' && next === 'en' ? 'Relocation history: Tolyatti City Administration' : tr(el.dataset.i18n); });
   document.querySelectorAll('[aria-label]').forEach(el => {
     if (!el.dataset.originalAria) el.dataset.originalAria = el.getAttribute('aria-label');
     el.setAttribute('aria-label', tr(el.dataset.originalAria));
@@ -288,7 +296,7 @@ async function loadVolgaBlocks() {
   }));
 }
 async function loadOverview() {
-  const response=await fetch(new URL('data/atlas-web/overview-v1.json.gz',document.baseURI));
+  const response=await fetch(new URL('data/atlas-web/overview-v1.json.gz?v=en-names-2',document.baseURI));
   if(!response.ok)throw new Error('Atlas overview: HTTP '+response.status);
   return JSON.parse(new TextDecoder().decode(await gunzip(await response.arrayBuffer())));
 }
@@ -705,8 +713,14 @@ function safeImageURL(value) {
 }
 function buildingContent(properties, extended = false, external = false) {
   const p = properties || {};
-  const title = cardValue(language === 'ru' ? p.NAME_RU : p.NAME_EN, p.NAME, p.NAME_RU, p.NAME_EN, typeLabel(p.BUILDING));
-  const address = [p.A_STRT, p.A_HSNMBR].filter(v => !missing(v)).map(clean).join(', ');
+  const rawTitle = cardValue(p.NAME_RU, p.NAME, p.NAME_EN);
+  const title = language === 'ru'
+    ? cardValue(rawTitle, typeLabel(p.BUILDING))
+    : cardValue(p.NAME_EN && !/\p{Script=Cyrillic}/u.test(p.NAME_EN) ? p.NAME_EN : '', editorialEnglish('buildingNames', rawTitle), typeLabel(p.BUILDING));
+  const address = (language === 'ru'
+    ? [p.A_STRT, p.A_HSNMBR]
+    : [editorialEnglish('streets', p.A_STRT), editorialEnglish('houseNumbers', p.A_HSNMBR)])
+    .filter(v => !missing(v)).map(clean).join(', ');
   const manual = positive(p.levels_manual);
   const levels = manual ?? positive(p.B_LEVELS);
   const rawLevels = clean(p.B_LEVELS);
@@ -731,7 +745,8 @@ function buildingContent(properties, extended = false, external = false) {
   if (!missing(p.BUILDING)) row('Type', typeLabel(p.BUILDING));
   row('Floors', levels ?? (!missing(rawLevels) && rawLevels !== '0' ? `${rawLevels} (${tr('unverified')})` : 'Unknown'));
   if (year) row('Built', year);
-  if (clean(p.series)) row('Series', p.series);
+  const series = language === 'ru' ? p.series : editorialEnglish('series', p.series);
+  if (clean(series)) row('Series', series);
   if (exactHeight) row('Height', `${exactHeight} ${tr('m')}`);
   if (positive(p.year_relocated)) {
     const date = clean(p.date_relocated);
@@ -883,13 +898,14 @@ function installUI() {
 async function init() {
   try {
     if (!window.maplibregl) throw new Error('MapLibre could not load. Check your internet connection and CDN access.');
-    const styleURL = new URL('atlas-style.json', document.baseURI);
+    const styleURL = new URL('atlas-style.json?v=en-names-2', document.baseURI);
     if(!window.pmtiles)throw new Error('The atlas tile reader could not load.');
     const protocol=new pmtiles.Protocol();
     maplibregl.addProtocol('pmtiles',protocol.tile);
     const [response,overview] = await Promise.all([fetch(styleURL),loadOverview(),loadProfileIndex()]);
     if (!response.ok) throw new Error(`atlas-style.json: HTTP ${response.status}`);
     const style = await response.json();
+    englishNames = overview['data/atlas-en-names.json'] || {};
     // Keep the existing atlas-style.json intact: label rules are maintained separately.
     try {
       const labelURL = new URL('atlas-labels-style.json', document.baseURI);
