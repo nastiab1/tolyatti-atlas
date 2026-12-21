@@ -42,12 +42,19 @@ if (preview && previewImage) {
             const image = trigger.querySelector('img');
             if (!image || !image.naturalWidth || preview.open) return;
             previewTrigger = trigger;
-            previewImage.src = image.currentSrc || image.src;
+            previewImage.src = trigger.dataset.fullSrc || image.currentSrc || image.src;
             previewImage.alt = image.alt;
             preview.showModal();
             document.body.classList.add('preview-open');
         });
     }
+    // If a full-size request fails, retain the available thumbnail.
+    previewImage.addEventListener('error', () => {
+        if (!preview.open) return;
+        const thumbnail = previewTrigger?.querySelector('img');
+        const src = thumbnail?.currentSrc || thumbnail?.src;
+        if (src && previewImage.src !== src) previewImage.src = src;
+    });
     // Clicking the image, background or close button dismisses the preview.
     preview.addEventListener('click', () => preview.close());
     preview.addEventListener('close', () => {
