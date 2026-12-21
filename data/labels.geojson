@@ -600,7 +600,7 @@
       "type": "Feature",
       "id": "block-129653314",
       "properties": {
-        "name_ru": "19 А квартал",
+        "name_ru": "19А квартал",
         "name_en": "Block 19A",
         "kind": "block",
         "source": "OSM / NextGIS landuse way/129653314"
@@ -770,7 +770,7 @@
       "type": "Feature",
       "id": "block-130050012",
       "properties": {
-        "name_ru": "75 Квартал",
+        "name_ru": "75 квартал",
         "name_en": "Block 75",
         "kind": "block",
         "source": "OSM / NextGIS landuse way/130050012"

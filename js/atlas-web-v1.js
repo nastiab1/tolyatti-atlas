@@ -27,7 +27,8 @@ const DISTRICTS = {
 };
 const BUILDING_LAYERS = ['buildings-2d', 'buildings-outline', 'buildings-3d'];
 const TOGGLE_LAYERS = {
-  boundaries: ['city-outline', 'district-outline']
+  boundaries: ['city-outline', 'district-outline'],
+  blocks: ['labels-block']
 };
 const BUILDING_TYPES = {
   yes: 'Building', apartments: 'Apartment building', house: 'House', detached: 'Detached house',
@@ -46,7 +47,7 @@ let profiles = Object.create(null);
 let profileRender = 0;
 const STREET_LABELS = ['street-labels-major', 'street-labels-local', 'street-labels-minor'];
 const PLACE_LABELS = ['labels-district', 'labels-neighbourhood', 'labels-landscape', 'labels-block', 'context-labels-water', 'labels-city-water'];
-const enabled = {boundaries:true};
+const enabled = {boundaries:true, blocks:true};
 const clean = value => value == null ? '' : String(value).trim();
 const first = (...values) => values.map(clean).find(Boolean) || '';
 const isTrue = value => value === true || value === 1 || /^(true|yes|1)$/i.test(clean(value));
@@ -54,6 +55,7 @@ const positive = value => clean(value) !== '' && Number.isFinite(Number(value)) 
 
 const TRANSLATIONS = {
   "Interactive map": "Интерактивная карта",
+  "Quarter numbers": "Номера кварталов",
   "Tolyatti Atlas home": "Тольятти / Атлас — главная",
   "Language": "Язык",
   "Map view": "Вид карты",
@@ -600,6 +602,14 @@ function updateLabelLanguage() {
   for (const id of STREET_LABELS) if (map.getLayer(id)) map.setLayoutProperty(id, 'text-field', roadText);
   for (const id of PLACE_LABELS) if (map.getLayer(id)) map.setLayoutProperty(id, 'text-field', ['get', language === 'ru' ? 'name_ru' : 'name_en']);
 }
+function updateMobileLabelLayout() {
+  const compact = map.getContainer().clientWidth < 600;
+  for (const [id, narrow, wide] of [['labels-district', 10, 18], ['context-labels-water', 10, 20], ['labels-city-water', 11, 16], ['labels-landscape', 12, 20], ['labels-neighbourhood', 12, 16]]) {
+    if (!map.getLayer(id)) continue;
+    const maxWidth = compact ? narrow : wide;
+    if (map.getLayoutProperty(id, 'text-max-width') !== maxWidth) map.setLayoutProperty(id, 'text-max-width', maxWidth);
+  }
+}
 function updateLayers() {
   for (const [group, ids] of Object.entries(TOGGLE_LAYERS)) {
     for (const id of ids) setVisibility(id, enabled[group]);
@@ -863,6 +873,8 @@ function installUI() {
   });
   map.on('move', updateStatus);
   map.on('resize', updateStatus);
+  map.on('resize', updateMobileLabelLayout);
+  updateMobileLabelLayout();
   document.addEventListener('keydown', event => { if (event.key === 'Escape') closeSelection(); });
   document.querySelectorAll('button:disabled, select:disabled, [data-group]:disabled').forEach(el => { el.disabled = false; });
   if (window.matchMedia('(max-width: 700px)').matches) document.querySelector('.layers').open = false;
