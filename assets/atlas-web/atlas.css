@@ -222,3 +222,15 @@ a { color: inherit; }
 @media(max-width:600px){.timeline-ticks span:nth-child(2){display:none}}
 .timeline-mode-label{white-space:normal;line-height:1.25}
 @media(max-width:600px){.timeline-mode-label{font-size:9px}.timeline-volga-note{font-size:9px}.atlas .map-tools{top:12px}}
+
+/* Phone header: the wordmark and switches share a 40px outer height. */
+@media (max-width: 700px), (orientation: landscape) and (max-width: 1000px) and (max-height: 480px) {
+  .topbar { --switch-height: 38px; min-height: 0; flex: none; padding: 5px 10px 6px; gap: 8px; }
+  .topbar .edition { display: none; }
+  .topbar .top-actions { margin-inline-start: auto; gap: 7px; }
+  .topbar .mode button { inline-size: clamp(32px, 9.5vw, 41px); font-size: 13px; }
+  .topbar .brand { display: inline-flex; align-items: center; flex: none; block-size: calc(var(--switch-height) + 2px); font-size: calc((var(--switch-height) + 2px) / .7); }
+  .topbar .brand-letter { line-height: .7; transform: translateY(-.01em); }
+  .topbar .brand-word, .topbar .brand-suffix { display: none; }
+  .topbar .brand-heart { height: 75%; margin-inline-start: .075em; }
+}
