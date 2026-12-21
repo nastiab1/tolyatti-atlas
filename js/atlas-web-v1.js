@@ -877,7 +877,7 @@ function installUI() {
   updateMobileLabelLayout();
   document.addEventListener('keydown', event => { if (event.key === 'Escape') closeSelection(); });
   document.querySelectorAll('button:disabled, select:disabled, [data-group]:disabled').forEach(el => { el.disabled = false; });
-  if (window.matchMedia('(max-width: 700px)').matches) document.querySelector('.layers').open = false;
+  if (window.matchMedia('(max-width: 700px), (orientation: landscape) and (max-width: 1000px) and (max-height: 480px)').matches) document.querySelector('.layers').open = false;
 }
 
 async function init() {
