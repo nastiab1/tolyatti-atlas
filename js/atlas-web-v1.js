@@ -187,6 +187,12 @@ Object.assign(TRANSLATIONS,{"Basemap details outside the city": "Детали п
 Object.assign(TRANSLATIONS,{
   'Schematic flooding':'Схема затопления',
   'Reservoir filling chronology':'Хронология заполнения водохранилища',
+  "Shoreline.": "Береговая линия.",
+  "The old Volga channel is an approximate reconstruction. The reservoir filled from November 1955 to spring 1957. The animation shows this process schematically and ends at the present-day shoreline.": "Старое русло Волги восстановлено приблизительно. Водохранилище заполнялось с ноября 1955 года до весны 1957 года. Анимация показывает этот процесс схематично и заканчивается современной береговой линией.",
+  "Buildings.": "Застройка.",
+  "The timeline shows only surviving buildings included in the atlas. Some dates are unknown or approximate. Buildings that no longer exist are not shown.": "На таймлайне показаны только сохранившиеся здания, нанесённые на карту. Часть дат неизвестна или приблизительна. Утраченные здания не показаны.",
+  "Present-day basemap.": "Современная подложка.",
+  "The road network, green areas and administrative boundaries use present-day data for all years.": "Дорожная сеть, зелёные зоны и административные границы показаны по современным данным для всех лет.",
   'The old Volga shoreline is approximate. Filling lasted from November 1955 to spring 1957. The animation is schematic, not an annual shoreline survey; the final outline is today’s shore.':'Старое русло восстановлено приблизительно. Водохранилище заполнялось с ноября 1955-го до весны 1957-го. Анимация схематична, а последний контур показывает современный берег.'
 });
 let language = 'en';
