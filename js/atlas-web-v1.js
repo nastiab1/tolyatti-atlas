@@ -298,7 +298,7 @@ async function loadVolgaBlocks() {
   }));
 }
 async function loadOverview() {
-  const response=await fetch(new URL('data/atlas-web/overview-v1.json.gz?v=osm-2026-12-26',document.baseURI));
+  const response=await fetch(new URL('data/atlas-web/overview-v1.json.gz?v=osm-2026-12-26-contours',document.baseURI));
   if(!response.ok)throw new Error('Atlas overview: HTTP '+response.status);
   return JSON.parse(new TextDecoder().decode(await gunzip(await response.arrayBuffer())));
 }
@@ -900,7 +900,7 @@ function installUI() {
 async function init() {
   try {
     if (!window.maplibregl) throw new Error('MapLibre could not load. Check your internet connection and CDN access.');
-    const styleURL = new URL('atlas-style.json?v=osm-2026-12-26', document.baseURI);
+    const styleURL = new URL('atlas-style.json?v=osm-2026-12-26-contours', document.baseURI);
     if(!window.pmtiles)throw new Error('The atlas tile reader could not load.');
     const protocol=new pmtiles.Protocol();
     maplibregl.addProtocol('pmtiles',protocol.tile);
