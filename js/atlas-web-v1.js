@@ -298,7 +298,7 @@ async function loadVolgaBlocks() {
   }));
 }
 async function loadOverview() {
-  const response=await fetch(new URL('data/atlas-web/overview-v1.json.gz?v=en-names-2',document.baseURI));
+  const response=await fetch(new URL('data/atlas-web/overview-v1.json.gz?v=osm-2026-12-26',document.baseURI));
   if(!response.ok)throw new Error('Atlas overview: HTTP '+response.status);
   return JSON.parse(new TextDecoder().decode(await gunzip(await response.arrayBuffer())));
 }
@@ -720,8 +720,8 @@ function buildingContent(properties, extended = false, external = false) {
     ? cardValue(rawTitle, typeLabel(p.BUILDING))
     : cardValue(p.NAME_EN && !/\p{Script=Cyrillic}/u.test(p.NAME_EN) ? p.NAME_EN : '', editorialEnglish('buildingNames', rawTitle), typeLabel(p.BUILDING));
   const address = (language === 'ru'
-    ? [p.A_STRT, p.A_HSNMBR]
-    : [editorialEnglish('streets', p.A_STRT), editorialEnglish('houseNumbers', p.A_HSNMBR)])
+    ? [cardValue(p.A_STRT, p.A_PLACE), p.A_HSNMBR]
+    : [!missing(p.A_STRT) ? editorialEnglish('streets', p.A_STRT) : editorialEnglish('places', p.A_PLACE), editorialEnglish('houseNumbers', p.A_HSNMBR)])
     .filter(v => !missing(v)).map(clean).join(', ');
   const manual = positive(p.levels_manual);
   const levels = manual ?? positive(p.B_LEVELS);
@@ -900,7 +900,7 @@ function installUI() {
 async function init() {
   try {
     if (!window.maplibregl) throw new Error('MapLibre could not load. Check your internet connection and CDN access.');
-    const styleURL = new URL('atlas-style.json?v=en-names-2', document.baseURI);
+    const styleURL = new URL('atlas-style.json?v=osm-2026-12-26', document.baseURI);
     if(!window.pmtiles)throw new Error('The atlas tile reader could not load.');
     const protocol=new pmtiles.Protocol();
     maplibregl.addProtocol('pmtiles',protocol.tile);
@@ -990,7 +990,7 @@ $('report-error').addEventListener('click', event => {
     context.push(`${language === 'ru' ? 'Хронология' : 'Timeline'}: ${historyActive ? Math.floor(timelineNow) : (language === 'ru' ? 'современная карта' : 'present day')}`);
   }
   if (selectedProps) {
-    const address = [selectedProps.A_STRT, selectedProps.A_HSNMBR].filter(v => !missing(v)).map(clean).join(', ');
+    const address = [cardValue(selectedProps.A_STRT, selectedProps.A_PLACE), selectedProps.A_HSNMBR].filter(v => !missing(v)).map(clean).join(', ');
     if (address) context.push(`${language === 'ru' ? 'Выбранное здание' : 'Selected building'}: ${address}`);
   }
   if (context.length) url.searchParams.set('entry.1424671209', context.join(' / '));

@@ -10,7 +10,7 @@ import tempfile
 import re
 
 BUILDING_FIELDS = frozenset("""
-    NAME NAME_EN NAME_RU A_STRT A_HSNMBR BUILDING B_LEVELS levels_manual height_m
+    NAME NAME_EN NAME_RU A_STRT A_HSNMBR A_PLACE BUILDING B_LEVELS levels_manual height_m
     year_built year_relocated year_source year_verified date_relocated relocated_from
     relocation_source series photo featured description description_en source OSM_TYPE OSM_ID
 """.split())
