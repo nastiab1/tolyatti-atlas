@@ -55,6 +55,7 @@ const positive = value => clean(value) !== '' && Number.isFinite(Number(value)) 
 
 const TRANSLATIONS = {
   "Interactive map": "Интерактивная карта",
+  "Report an error": "Сообщить об ошибке",
   "Quarter numbers": "Номера кварталов",
   "Tolyatti Atlas home": "Тольятти / Атлас — главная",
   "Language": "Язык",
@@ -226,6 +227,7 @@ function setLanguage(next) {
     if (!el.dataset.originalAria) el.dataset.originalAria = el.getAttribute('aria-label');
     el.setAttribute('aria-label', tr(el.dataset.originalAria));
   });
+  $('report-error').title = tr('Report an error');
   $('data-credits-link').href = next === 'ru' ? 'https://github.com/nastiab1/tolyatti-atlas/blob/main/README.ru.md#данные-и-источники' : 'https://github.com/nastiab1/tolyatti-atlas#data--sources';
   $('credits-more').href = $('data-credits-link').href;
   $('lang-en').setAttribute('aria-pressed', String(next === 'en'));
@@ -975,6 +977,25 @@ async function init() {
     showError(error.message);
   }
 }
+// Add only the visible map context; no device location or personal information.
+$('report-error').addEventListener('click', event => {
+  const link = event.currentTarget;
+  const url = new URL(link.href);
+  url.searchParams.delete('entry.1424671209');
+  url.searchParams.set('usp', 'pp_url');
+  const context = [];
+  if (ready && map) {
+    const center = map.getCenter();
+    context.push(`${language === 'ru' ? 'Центр карты' : 'Map centre'}: ${center.lat.toFixed(5)}, ${center.lng.toFixed(5)}; ${language === 'ru' ? 'масштаб' : 'zoom'}: ${map.getZoom().toFixed(2)}; ${mode.toUpperCase()}`);
+    context.push(`${language === 'ru' ? 'Хронология' : 'Timeline'}: ${historyActive ? Math.floor(timelineNow) : (language === 'ru' ? 'современная карта' : 'present day')}`);
+  }
+  if (selectedProps) {
+    const address = [selectedProps.A_STRT, selectedProps.A_HSNMBR].filter(v => !missing(v)).map(clean).join(', ');
+    if (address) context.push(`${language === 'ru' ? 'Выбранное здание' : 'Selected building'}: ${address}`);
+  }
+  if (context.length) url.searchParams.set('entry.1424671209', context.join(' / '));
+  link.href = url.href;
+});
 $('lang-en').addEventListener('click', () => setLanguage('en'));
 $('lang-ru').addEventListener('click', () => setLanguage('ru'));
 setLanguage(language);

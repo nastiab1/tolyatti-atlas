@@ -277,3 +277,12 @@ a { color: inherit; }
   .timeline .timeline-caption { order: 4; }
   .timeline .timeline-volga-note { order: 5; }
 }
+
+/* Error report: align with the existing header switches, icon-only on compact screens. */
+.report-error { display: inline-flex; align-items: center; justify-content: center; gap: 7px; flex: none; block-size: calc(var(--switch-height) + 2px); padding: 0 12px; border: 1px solid var(--ink); color: var(--ink); background: transparent; text-decoration: none; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.report-error svg { flex: none; }
+.report-error:hover { background: var(--ink); color: var(--bg); }
+@media (max-width: 1000px) {
+  .report-error { padding: 0; inline-size: calc(var(--switch-height) + 2px); }
+  .report-error span { display: none; }
+}
