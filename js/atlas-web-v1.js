@@ -211,6 +211,31 @@ function editorialEnglish(group, value) {
   const key = editorialKey(value);
   return entries && Object.hasOwn(entries, key) ? entries[key] : value;
 }
+// Local address corrections use stable OSM identities. The original source tags remain intact.
+let addressOverrides = {};
+function addressOverride(p) {
+  const key = `${clean(p.OSM_TYPE)}_${clean(p.OSM_ID)}`;
+  return Object.hasOwn(addressOverrides, key) ? addressOverrides[key] : null;
+}
+async function loadAddressOverrides() {
+  try {
+    const response = await fetch(new URL('data/building-address-overrides.json?v=2026-12-28', document.baseURI));
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const data = await response.json();
+    if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('Invalid address overrides');
+    addressOverrides = data;
+  } catch (error) { console.warn('Atlas address overrides unavailable; using source addresses.', error); }
+}
+function buildingAddress(p, lang = language) {
+  const override = addressOverride(p);
+  const number = lang === 'ru'
+    ? cardValue(override?.display_house_number_ru, p.A_HSNMBR)
+    : cardValue(override?.display_house_number_en, editorialEnglish('houseNumbers', p.A_HSNMBR));
+  const street = lang === 'ru'
+    ? cardValue(p.A_STRT, p.A_PLACE)
+    : (!missing(p.A_STRT) ? editorialEnglish('streets', p.A_STRT) : editorialEnglish('places', p.A_PLACE));
+  return [street, number].filter(v => !missing(v)).map(clean).join(', ');
+}
 let selectedProps = null;
 function updatePlaybackLabel() {
   const playing = historyTimer !== null;
@@ -719,10 +744,8 @@ function buildingContent(properties, extended = false, external = false) {
   const title = language === 'ru'
     ? cardValue(rawTitle, typeLabel(p.BUILDING))
     : cardValue(p.NAME_EN && !/\p{Script=Cyrillic}/u.test(p.NAME_EN) ? p.NAME_EN : '', editorialEnglish('buildingNames', rawTitle), typeLabel(p.BUILDING));
-  const address = (language === 'ru'
-    ? [cardValue(p.A_STRT, p.A_PLACE), p.A_HSNMBR]
-    : [!missing(p.A_STRT) ? editorialEnglish('streets', p.A_STRT) : editorialEnglish('places', p.A_PLACE), editorialEnglish('houseNumbers', p.A_HSNMBR)])
-    .filter(v => !missing(v)).map(clean).join(', ');
+  const address = buildingAddress(p);
+  const override = addressOverride(p);
   const manual = positive(p.levels_manual);
   const levels = manual ?? positive(p.B_LEVELS);
   const rawLevels = clean(p.B_LEVELS);
@@ -757,6 +780,12 @@ function buildingContent(properties, extended = false, external = false) {
     row('Relocated from', ['Старый Ставрополь', 'Ставрополь-на-Волге'].includes(p.relocated_from) ? tr('Stavropol-on-the-Volga') : p.relocated_from);
   }
   container.append(dl);
+  if (override) {
+    const note = language === 'ru'
+      ? `Официальный адрес: ${override.official_house_number_ru}. Номер корпуса уточнён жителем.`
+      : `Official address: ${override.official_house_number_en}. Building section number supplied by a resident.`;
+    container.append(makeNode('p', note, 'building-note'));
+  }
   if (!missing(p.relocation_source)) {
     const url = safeImageURL(p.relocation_source);
     if (url) { const note = makeNode('p', '', 'building-note'); const link = makeNode('a', tr('Relocation source')); link.href = url; link.target = '_blank'; link.rel = 'noopener noreferrer'; note.append(link); container.append(note); }
@@ -904,7 +933,7 @@ async function init() {
     if(!window.pmtiles)throw new Error('The atlas tile reader could not load.');
     const protocol=new pmtiles.Protocol();
     maplibregl.addProtocol('pmtiles',protocol.tile);
-    const [response,overview] = await Promise.all([fetch(styleURL),loadOverview(),loadProfileIndex()]);
+    const [response,overview] = await Promise.all([fetch(styleURL),loadOverview(),loadProfileIndex(),loadAddressOverrides()]);
     if (!response.ok) throw new Error(`atlas-style.json: HTTP ${response.status}`);
     const style = await response.json();
     englishNames = overview['data/atlas-en-names.json'] || {};
@@ -990,7 +1019,7 @@ $('report-error').addEventListener('click', event => {
     context.push(`${language === 'ru' ? 'Хронология' : 'Timeline'}: ${historyActive ? Math.floor(timelineNow) : (language === 'ru' ? 'современная карта' : 'present day')}`);
   }
   if (selectedProps) {
-    const address = [cardValue(selectedProps.A_STRT, selectedProps.A_PLACE), selectedProps.A_HSNMBR].filter(v => !missing(v)).map(clean).join(', ');
+    const address = buildingAddress(selectedProps);
     if (address) context.push(`${language === 'ru' ? 'Выбранное здание' : 'Selected building'}: ${address}`);
   }
   if (context.length) url.searchParams.set('entry.1424671209', context.join(' / '));

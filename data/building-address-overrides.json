@@ -1,0 +1,22 @@
+{
+  "way_1037179547": {
+    "display_house_number_ru": "45А к1",
+    "display_house_number_en": "45A K1",
+    "official_house_number_ru": "45А",
+    "official_house_number_en": "45A",
+    "source": "Resident feedback, 2026-12-28",
+    "section": 1,
+    "section_reference": "https://tgl.ru/files/tinymce/eskiz-488_19-l5.1-ep_file_1606211567.pdf#page=6",
+    "official_address_reference": "https://ukvs.com.ru/gis/houses/details/171692"
+  },
+  "way_1037179546": {
+    "display_house_number_ru": "45А к2",
+    "display_house_number_en": "45A K2",
+    "official_house_number_ru": "45А",
+    "official_house_number_en": "45A",
+    "source": "Resident feedback, 2026-12-28",
+    "section": 2,
+    "section_reference": "https://tgl.ru/files/tinymce/eskiz-488_19-l5.1-ep_file_1606211567.pdf#page=6",
+    "official_address_reference": "https://ukvs.com.ru/gis/houses/details/171692"
+  }
+}
