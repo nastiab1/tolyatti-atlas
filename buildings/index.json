@@ -1,3 +1,93 @@
 {
-  "way_397785691": "nasledie"
+  "way_397785691": "nasledie",
+  "way_126177615": {
+    "slug": "volgar",
+    "title": {
+      "ru": "Дворец спорта «Волгарь»",
+      "en": "Volgar Sports Palace"
+    },
+    "address": {
+      "ru": "Автозаводский район, 445057, Приморский бульвар, 37",
+      "en": "Avtozavodsky District, 445057, 37 Primorsky Boulevard"
+    },
+    "year": 1975
+  },
+  "way_93603044": {
+    "slug": "saturn",
+    "title": {
+      "ru": "Кинотеатр «Сатурн»",
+      "en": "Saturn Cinema"
+    },
+    "address": {
+      "ru": "Автозаводский район, 445024, улица Революционная, 9",
+      "en": "Avtozavodsky District, 445024, 9 Revolyutsionnaya Street"
+    },
+    "year": 1972
+  },
+  "way_109298361": {
+    "slug": "dkit",
+    "title": {
+      "ru": "Дворец культуры, искусства и творчества (ДКиТ)",
+      "en": "Palace of Culture, Arts and Creativity (DKiT)"
+    },
+    "address": {
+      "ru": "Автозаводский район, 445028, Юбилейная улица, 8",
+      "en": "Avtozavodsky District, 445028, 8 Yubileynaya Street"
+    },
+    "year": 1988
+  },
+  "relation_1764950": {
+    "slug": "medgorodok",
+    "title": {
+      "ru": "Больница № 5 (Медгородок)",
+      "en": "City Hospital No. 5 (Medgorodok)"
+    },
+    "address": {
+      "ru": "Автозаводский район, 445039, бульвар Здоровья, 25",
+      "en": "Avtozavodsky District, 445039, 25 Zdorovya Boulevard"
+    },
+    "year": 1973,
+    "complex": true,
+    "selectedTitle": {
+      "ru": "Административный корпус ЦМС",
+      "en": "TsMS Administrative Building"
+    }
+  },
+  "way_129239788": {
+    "slug": "medgorodok",
+    "title": {
+      "ru": "Больница № 5 (Медгородок)",
+      "en": "City Hospital No. 5 (Medgorodok)"
+    },
+    "address": {
+      "ru": "Автозаводский район, 445039, бульвар Здоровья, 25",
+      "en": "Avtozavodsky District, 445039, 25 Zdorovya Boulevard"
+    },
+    "year": 1973,
+    "complex": true
+  },
+  "way_31054652": {
+    "slug": "olimp",
+    "title": {
+      "ru": "Бассейн «Олимп»",
+      "en": "Olimp Swimming Pool"
+    },
+    "address": {
+      "ru": "Автозаводский район, 445028, Приморский бульвар, 49",
+      "en": "Avtozavodsky District, 445028, 49 Primorsky Boulevard"
+    },
+    "year": 1985
+  },
+  "way_126331992": {
+    "slug": "piramida",
+    "title": {
+      "ru": "Рынок «Пирамида»",
+      "en": "Piramida Market"
+    },
+    "address": {
+      "ru": "Автозаводский район, 445024, Революционная улица, 1",
+      "en": "Avtozavodsky District, 445024, 1 Revolyutsionnaya Street"
+    },
+    "year": 1978
+  }
 }

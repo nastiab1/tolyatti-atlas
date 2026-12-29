@@ -136,6 +136,8 @@ const TRANSLATIONS = {
   "Type": "Тип",
   "Floors": "Этажей",
   "Built": "Построено",
+  "Complex built": "Год постройки комплекса",
+  "Selected building": "Выбранный корпус",
   "Series": "Серия",
   "Height": "Высота",
   "Relocated": "Перенесено",
@@ -741,16 +743,19 @@ function safeImageURL(value) {
 function buildingContent(properties, extended = false, external = false) {
   const p = properties || {};
   const rawTitle = cardValue(p.NAME_RU, p.NAME, p.NAME_EN);
-  const title = language === 'ru'
+  const mappedTitle = language === 'ru'
     ? cardValue(rawTitle, typeLabel(p.BUILDING))
     : cardValue(p.NAME_EN && !/\p{Script=Cyrillic}/u.test(p.NAME_EN) ? p.NAME_EN : '', editorialEnglish('buildingNames', rawTitle), typeLabel(p.BUILDING));
-  const address = buildingAddress(p);
+  const profile = extended ? profileEntry(p) : null;
+  const title = cardValue(profile?.title?.[language], mappedTitle);
+  const address = cardValue(profile?.address?.[language], buildingAddress(p));
   const override = addressOverride(p);
   const manual = positive(p.levels_manual);
   const levels = manual ?? positive(p.B_LEVELS);
   const rawLevels = clean(p.B_LEVELS);
   const exactHeight = positive(p.height_m);
-  const year = positive(p.year_built);
+  const profileYear = positive(profile?.year);
+  const year = profileYear ?? positive(p.year_built);
   const container = makeNode('div');
   container.append(makeNode('h2', title, 'building-title'));
   if (extended) {
@@ -767,9 +772,13 @@ function buildingContent(properties, extended = false, external = false) {
   const dl = makeNode('dl', '', 'building-data');
   function row(label, value) { if (!missing(value)) dl.append(makeNode('dt', tr(label)), makeNode('dd', String(value))); }
   row('Address', address || 'Not recorded');
+  if (profile?.complex) {
+    const mappedAddress = buildingAddress(p);
+    row('Selected building', [cardValue(profile?.selectedTitle?.[language], mappedTitle), mappedAddress].filter(Boolean).join(' · '));
+  }
   if (!missing(p.BUILDING)) row('Type', typeLabel(p.BUILDING));
   row('Floors', levels ?? (!missing(rawLevels) && rawLevels !== '0' ? `${rawLevels} (${tr('unverified')})` : 'Unknown'));
-  if (year) row('Built', year);
+  if (year) row(profile?.complex && profileYear ? 'Complex built' : 'Built', year);
   const series = language === 'ru' ? p.series : editorialEnglish('series', p.series);
   if (clean(series)) row('Series', series);
   if (exactHeight) row('Height', `${exactHeight} ${tr('m')}`);
@@ -790,7 +799,7 @@ function buildingContent(properties, extended = false, external = false) {
     const url = safeImageURL(p.relocation_source);
     if (url) { const note = makeNode('p', '', 'building-note'); const link = makeNode('a', tr('Relocation source')); link.href = url; link.target = '_blank'; link.rel = 'noopener noreferrer'; note.append(link); container.append(note); }
   }
-  if (year && !missing(p.year_source) && !isTrue(p.year_verified)) container.append(makeNode('p', tr('Construction year from housing registry; not independently verified.'), 'building-note'));
+  if (year && !profileYear && !missing(p.year_source) && !isTrue(p.year_verified)) container.append(makeNode('p', tr('Construction year from housing registry; not independently verified.'), 'building-note'));
   const description = cardValue(language === 'en' ? p.description_en : p.description, p.description, p.description_en);
   if (extended && !external && !missing(description)) container.append(makeNode('p', description, 'building-description'));
   if (extended && !external && !missing(p.source)) container.append(makeNode('p', `${tr('Source:')} ${p.source}`, 'building-note'));
@@ -798,11 +807,13 @@ function buildingContent(properties, extended = false, external = false) {
   return container;
 }
 // Editorial profiles are indexed by stable OSM type + ID, not transient MapLibre feature IDs.
-function profileSlug(p) {
+function profileEntry(p) {
   const key = `${clean(p.OSM_TYPE)}_${clean(p.OSM_ID)}`;
-  const slug = Object.hasOwn(profiles, key) ? profiles[key] : '';
-  return typeof slug === 'string' && /^[a-z0-9][a-z0-9-]*$/.test(slug) ? slug : '';
+  const entry = Object.hasOwn(profiles, key) ? profiles[key] : null;
+  const record = typeof entry === 'string' ? {slug: entry} : entry;
+  return record && typeof record.slug === 'string' && /^[a-z0-9][a-z0-9-]*$/.test(record.slug) ? record : null;
 }
+function profileSlug(p) { return profileEntry(p)?.slug || ''; }
 function hasProfile(p) { return !!profileSlug(p); }
 async function loadProfileIndex() {
   try {
