@@ -830,7 +830,7 @@ function parseProfile(html, baseURL) {
   for (const el of [...parsed.body.querySelectorAll('*')]) {
     if (!allowed.has(el.tagName)) { el.remove(); continue; }
     for (const attr of [...el.attributes]) {
-      if (!['class','data-profile-cover','src','href','alt','title','width','height','colspan','rowspan','lang'].includes(attr.name)) el.removeAttribute(attr.name);
+      if (!['class','data-profile-cover','data-profile-gallery','src','href','alt','title','width','height','colspan','rowspan','lang'].includes(attr.name)) el.removeAttribute(attr.name);
     }
     for (const attr of ['src','href']) {
       if (!el.hasAttribute(attr)) continue;
@@ -844,10 +844,37 @@ function parseProfile(html, baseURL) {
     if (el.tagName === 'IMG') { el.loading = 'lazy'; el.addEventListener('error', () => el.remove()); }
   }
   const cover = parsed.body.querySelector('[data-profile-cover]');
-  if (cover) { cover.remove(); cover.classList.add('profile-cover'); }
+  if (cover) { cover.remove(); cover.classList.add('profile-cover'); if (cover.hasAttribute('data-profile-gallery')) installProfileGallery(cover); }
   const body = makeNode('div', '', 'profile-content');
   body.append(...parsed.body.childNodes);
   return {cover, body};
+}
+function installProfileGallery(cover) {
+  const slides = [...cover.querySelectorAll('.profile-slide')].map(figure => ({
+    image: figure.querySelector('img'), caption: figure.querySelector('figcaption')
+  })).filter(slide => slide.image && slide.caption);
+  if (slides.length < 2) return;
+  const stage = makeNode('div', '', 'profile-gallery-stage');
+  const dots = makeNode('div', '', 'profile-gallery-dots');
+  dots.setAttribute('role', 'group');
+  dots.setAttribute('aria-label', language === 'ru' ? 'Фотографии' : 'Photos');
+  const caption = makeNode('div', '', 'profile-gallery-caption');
+  caption.setAttribute('aria-live', 'polite');
+  const buttons = slides.map((slide, i) => {
+    const button = makeNode('button', '', 'profile-gallery-dot');
+    button.type = 'button';
+    button.setAttribute('aria-label', language === 'ru' ? `Фото ${i + 1} из ${slides.length}` : `Photo ${i + 1} of ${slides.length}`);
+    button.addEventListener('click', () => showSlide(i));
+    dots.append(button);
+    return button;
+  });
+  function showSlide(i) {
+    stage.replaceChildren(slides[i].image);
+    caption.replaceChildren(...slides[i].caption.cloneNode(true).childNodes);
+    buttons.forEach((button, j) => button.setAttribute('aria-pressed', String(i === j)));
+  }
+  cover.replaceChildren(stage, dots, caption);
+  showSlide(0);
 }
 async function renderProfile(p) {
   const generation = ++profileRender;

@@ -63,6 +63,8 @@ The original NextGIS QGIS project and styles are licensed under [CC BY 4.0](http
 
 Third-party licences apply to their respective components only, not automatically to the atlas's original code, design or editorial content.
 
+Landmark photographs are credited individually in the bilingual profiles (Wikimedia Commons, CC BY-SA 3.0 or public domain). The images are resized and converted to WebP; their original licences remain separate from the atlas.
+
 Landing page book image: [Tolyatti: Exploring Post-Soviet Spaces](https://thevelvetcell.com/shop/tolyatti), Michele Cera and Guido Sechi, The Velvet Cell, 2020. Publisher-hosted preview image; no open licence has been confirmed.
 
 Cover of [Tolyatti: The Birth of a New City](https://tatlin.ru/shop/tolyatti_rozhdenie_novogo_goroda): Fabien Bellat, TATLIN, 2014. No open licence has been confirmed for the image.

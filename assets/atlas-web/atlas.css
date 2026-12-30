@@ -186,7 +186,18 @@ a { color: inherit; }
 /* Author-written HTML fragments in extended building cards. */
 .profile-cover { margin: 0 0 12px; }
 .profile-cover img { display: block; width: 100%; max-height: 260px; object-fit: cover; }
-.profile-cover figcaption, .profile-content figcaption { color: #716458; font-size: 10px; line-height: 1.45; margin-top: 5px; }
+.profile-cover figcaption, .profile-content figcaption, .profile-gallery-caption { color: #716458; font-size: 10px; line-height: 1.45; margin-top: 5px; overflow-wrap: anywhere; }
+.profile-cover img { height: auto; object-fit: contain; }
+.profile-cover a { text-decoration: underline; }
+.profile-gallery-stage { aspect-ratio: 4 / 3; background: var(--bg); }
+.profile-gallery-stage img { width: 100%; height: 100%; max-height: none; object-fit: contain; }
+.profile-gallery-dots { display: flex; justify-content: center; gap: 4px; }
+.profile-gallery-dot { display: grid; place-items: center; width: 34px; height: 30px; border: 0; background: transparent; padding: 0; }
+.profile-gallery-dot::before { content: ''; width: 9px; height: 9px; border: 1px solid var(--ink); border-radius: 50%; }
+.profile-gallery-dot[aria-pressed='true']::before { background: var(--ink); }
+.profile-gallery-dot:hover::before { border-color: var(--terracotta); }
+.profile-gallery-caption { margin-top: 0; }
+
 .profile-content { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13px; line-height: 1.6; overflow-wrap: anywhere; }
 .profile-content h3 { font-size: 14px; margin: 14px 0 6px; }
 .profile-content p { margin: 0 0 10px; }
