@@ -2,6 +2,7 @@
 """Build atlas display PMTiles from the untouched GeoJSON sources using GDAL."""
 import argparse
 import concurrent.futures
+import gzip
 import json
 import os
 from pathlib import Path
@@ -16,8 +17,20 @@ BUILDING_FIELDS = frozenset("""
 """.split())
 ROAD_FIELDS = frozenset("HIGHWAY NAME NAME_EN NAME_RU".split())
 
+def read_geojson_source(source: Path, name: str):
+    """Read an editable source, either compressed or unpacked, never ambiguously both."""
+    plain = source / f"{name}.geojson"
+    packed = source / f"{name}.geojson.gz"
+    if plain.exists() and packed.exists():
+        raise ValueError(f"Both {plain} and {packed} exist; choose one source before building")
+    if packed.is_file():
+        with gzip.open(packed, "rt", encoding="utf-8") as stream:
+            return json.load(stream)
+    return json.loads(plain.read_text(encoding="utf-8"))
+
+
 def build(name, fields, source, output, english_streets=None):
-    data = json.loads((source / f"{name}.geojson").read_text(encoding="utf-8"))
+    data = read_geojson_source(source, name)
     for i, feature in enumerate(data["features"], 1):
         p = {k:v for k,v in (feature.get("properties") or {}).items() if k in fields and v is not None}
         # MapLibre needs the same ID in every tile containing this footprint.

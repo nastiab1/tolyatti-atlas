@@ -6,9 +6,10 @@ import runpy
 from osgeo import ogr
 
 root = Path(__file__).resolve().parents[1]
-fields = runpy.run_path(str(root/'scripts/build-atlas-tiles.py'))['BUILDING_FIELDS']
+tile_tools = runpy.run_path(str(root/'scripts/build-atlas-tiles.py'))
+fields = tile_tools['BUILDING_FIELDS']
 index = json.loads((root/'buildings/index.json').read_text(encoding='utf-8'))
-source = json.loads((root/'data/buildings.geojson').read_text(encoding='utf-8'))
+source = tile_tools['read_geojson_source'](root/'data', 'buildings')
 features = []
 seen = set()
 for feature in source['features']:

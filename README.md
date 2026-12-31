@@ -25,6 +25,8 @@ An independent atlas of Tolyatti’s architecture, history and urban development
 
 HTML, CSS and JavaScript with [MapLibre GL JS](https://maplibre.org/maplibre-gl-js/docs/), hosted on GitHub Pages. Source data are prepared in [QGIS](https://qgis.org/) as GeoPackage and GeoJSON; roads and buildings use PMTiles. Overview layers load first; the atlas requests tiles and historical geometry as needed. [Build and delivery notes](docs/atlas-delivery.md).
 
+The original [building](data/buildings.geojson.gz) and [road](data/roads.geojson.gz) GeoJSON files are stored with lossless gzip compression. Unpack a copy to edit in QGIS, then recompress it; the tile and landmark build scripts accept either the compressed or unpacked source (not both at once). The public map still uses PMTiles.
+
 ## Data & Sources
 
 | Source | Content | Licence |
