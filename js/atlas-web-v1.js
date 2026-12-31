@@ -47,7 +47,7 @@ let profiles = Object.create(null);
 let profileRender = 0;
 const STREET_LABELS = ['street-labels-major', 'street-labels-local', 'street-labels-minor'];
 const PLACE_LABELS = ['labels-district', 'labels-neighbourhood', 'labels-landscape', 'labels-block', 'context-labels-water', 'labels-city-water'];
-const enabled = {boundaries:true, blocks:true, landmarks:false};
+const enabled = {boundaries:true, blocks:true, landmarks:true};
 // Discovery palette, taken from the landing-page swatches. Future art layers can
 // reuse the point-layer style below, with their own coordinates and content.
 const DISCOVERY_THEMES = {
@@ -59,6 +59,7 @@ const LANDMARK_MARKERS = 'landmark-discovery-points';
 const LANDMARK_DETAIL_ZOOM = 15;
 const LANDMARK_SOURCE = 'landmark-discovery';
 let landmarkPoints = {type:'FeatureCollection',features:[]};
+let hiddenLandmarkKey = null;
 const clean = value => value == null ? '' : String(value).trim();
 const first = (...values) => values.map(clean).find(Boolean) || '';
 const isTrue = value => value === true || value === 1 || /^(true|yes|1)$/i.test(clean(value));
@@ -594,7 +595,7 @@ function toggleHistory() {
     if(original.paint)map.setPaintProperty(id,original.paint,historyActive?HISTORY_COLOR:original.color);
     if(!historyActive)map.setFilter(id,original.filter);
   }
-  updateDiscoveryColors();
+  updateLayers();
   if(historyActive)applyHistoryYear();
   else {$('timeline-mode-label').textContent=tr('Present-day map');refreshVolga();}
   requestAnimationFrame(()=>map.resize());
@@ -612,7 +613,7 @@ function installTimeline() {
   const range=$('timeline-range');
   range.min=String(TIMELINE_MIN);range.max=String(TIMELINE_MAX);
   document.querySelector('.timeline-ticks span:last-child').textContent=String(TIMELINE_MAX);
-  for(const id of [...BUILDING_LAYERS,LANDMARK_MARKERS]){
+  for(const id of BUILDING_LAYERS){
     if(!map.getLayer(id)) continue;
     const paint=id==='buildings-2d'?'fill-color':id==='buildings-3d'?'fill-extrusion-color':null;
     historyOriginal.set(id,{filter:map.getFilter(id)??null,paint,color:paint?map.getPaintProperty(id,paint):null});
@@ -701,7 +702,25 @@ function installDiscovery() {
   map.addSource(LANDMARK_SOURCE,{type:'geojson',data:landmarkPoints});
   map.addLayer(discoveryPointLayer(LANDMARK_MARKERS,LANDMARK_SOURCE,theme));
 }
+// Hidden while the detail card is open. Stable OSM identity works across tile boundaries.
+function updateSelectedLandmarkPin() {
+  if(!map?.getLayer(LANDMARK_MARKERS))return;
+  const key=selectedProps&&hasProfile(selectedProps)?`${clean(selectedProps.OSM_TYPE)}_${clean(selectedProps.OSM_ID)}`:null;
+  if(key===hiddenLandmarkKey)return;
+  hiddenLandmarkKey=key;
+  map.setFilter(LANDMARK_MARKERS,key?['!=',['concat',['to-string',['get','OSM_TYPE']],'_',['to-string',['get','OSM_ID']]],key]:null);
+}
+// All thematic discovery layers are mutually exclusive with the historical view.
+// This also applies to the future mural and mosaic checkboxes when they are added.
+function syncDiscoveryFilters() {
+  for(const group of Object.keys(DISCOVERY_THEMES)){
+    const input=document.querySelector(`[data-group="${group}"]`);
+    if(historyActive){enabled[group]=false;if(input)input.checked=false;}
+    if(input)input.disabled=historyActive;
+  }
+}
 function updateDiscoveryColors() {
+  const active=enabled.landmarks&&!historyActive;
   for(const [id,original] of historyOriginal){
     if(!original.paint)continue;
     const normal=historyActive?HISTORY_COLOR:original.color;
@@ -713,11 +732,12 @@ function updateDiscoveryColors() {
     const discoveryColor=landmarkPoints.features.length
       ? ['step',['zoom'],normal,LANDMARK_DETAIL_ZOOM,accent]
       : accent; // If overview points fail to load, keep the footprints discoverable.
-    map.setPaintProperty(id,original.paint,enabled.landmarks?discoveryColor:normal);
+    map.setPaintProperty(id,original.paint,active?discoveryColor:normal);
   }
-  setVisibility(LANDMARK_MARKERS,enabled.landmarks);
+  setVisibility(LANDMARK_MARKERS,active);
 }
 function updateLayers() {
+  syncDiscoveryFilters();
   for (const [group, ids] of Object.entries(TOGGLE_LAYERS)) {
     for (const id of ids) setVisibility(id, enabled[group]);
   }
@@ -781,6 +801,7 @@ function clearSelectionState() {
   if (selectedId !== null) setState(selectedId, { selected: false });
   selectedId = null;
   selectedProps = null;
+  updateSelectedLandmarkPin();
   $('building-panel').hidden = true;
   $('building-detail').replaceChildren();
   if (ready) updateStatus();
@@ -792,7 +813,7 @@ function closeSelection() {
 function buildingAt(point, resolveMarker=false) {
   if (!ready) return null;
   const id = mode === '3d' ? 'buildings-3d' : 'buildings-2d';
-  if(enabled.landmarks && map.getLayer(LANDMARK_MARKERS)){
+  if(enabled.landmarks && !historyActive && map.getLayer(LANDMARK_MARKERS)){
     // Small overview symbols get a larger touch/click target; pick the nearest when they overlap.
     const area=resolveMarker?[[point.x-7,point.y-7],[point.x+7,point.y+7]]:point;
     const markers=map.queryRenderedFeatures(area,{layers:[LANDMARK_MARKERS]});
@@ -1003,6 +1024,7 @@ function selectBuilding(feature, lngLat) {
   setState(selectedId, { selected: true });
   const props = feature.properties;
   selectedProps = props;
+  updateSelectedLandmarkPin();
   if (hasProfile(props) || isTrue(props.featured)) {
     renderProfile(props);
     $('building-panel').hidden = false;

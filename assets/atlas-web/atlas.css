@@ -299,4 +299,7 @@ a { color: inherit; }
 }
 
 /* Discovery filters: map and legend use the same accessible accent. */
-.swatch.landmarks { background: #BC4B36; border: 0; }
+.swatch.landmarks { width: 12px; height: 16px; background: none; border: 0; color: #BC4B36; }
+
+/* Thematic filters are unavailable in the historical view. */
+.layer-list input[data-group]:disabled ~ span { opacity: .48; }
