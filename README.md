@@ -9,6 +9,7 @@ An independent atlas of Tolyatti’s architecture, history and urban development
 ## What you can explore today
 
 - **City map:** 2D and simplified 3D views, building cards and block numbers in Avtozavodsky, much of Central and parts of Komsomolsky. Block coverage is incomplete.
+- **Landmark discovery:** an optional filter shows red pins at overview scales and red building footprints when zoomed in; both open expanded profiles.
 - **Timeline:** surviving buildings by year, the reconstructed Volga channel and islands, and a schematic view of the reservoir filling from November 1955 to spring 1957. The final frame shows today’s shoreline, not a 1957 survey. The atlas does not reconstruct lost buildings or the former street plan.
 - **Landing page:** postcards, an art book and a reading list. The site and atlas are available in English and Russian.
 
@@ -38,7 +39,7 @@ Building data are incrementally updated from OpenStreetMap (26 December 2026). O
 
 **Labels and cards.** The [English display glossary](data/atlas-en-names.json) uses confirmed English forms where available, or editorial romanisation with translated road types. References: the municipal [street inventory](https://tgl.ru/structure/department/perechni-i-spravochniki/), [road list](https://tgl.ru/files/documentation/2573_file_1626858705.pdf) and OSM. Addresses, names and descriptive card text are localised; registered series codes are unchanged. [Local address corrections](data/building-address-overrides.json) preserve source addresses and distinguish resident-reported section numbers from documented official house numbers.
 
-Six [landmark profiles](buildings/) credit the Tolyatti Museum of Local History for their construction dates and architectural authorship. The hospital profile describes the medical campus, not the dates of individual buildings. These editorial dates do not yet change the map chronology.
+Six [landmark profiles](buildings/) credit the Tolyatti Museum of Local History for their construction dates and architectural authorship. The hospital profile describes the medical campus, not the dates of individual buildings. These editorial dates do not yet change the map chronology. Overview markers are generated from the indexed profiles and existing building footprints ([build script](scripts/build-landmark-points.py)).
 
 **Block numbers.** Sources: [Igor Borisov’s quarter-number map](http://map.avtograd.ru/2/kvartals.htm), the [municipal land register](https://tgl.ru/opendata/obj/?obj=58) and the [retail-site scheme](https://tgl.ru/documentation/obj?obj=37084). Anchors follow the OpenStreetMap street grid; they do not represent block boundaries. The source image is not reproduced and conflicting numbers are omitted. See the [label file](data/labels.geojson) for individual references.
 

@@ -47,7 +47,18 @@ let profiles = Object.create(null);
 let profileRender = 0;
 const STREET_LABELS = ['street-labels-major', 'street-labels-local', 'street-labels-minor'];
 const PLACE_LABELS = ['labels-district', 'labels-neighbourhood', 'labels-landscape', 'labels-block', 'context-labels-water', 'labels-city-water'];
-const enabled = {boundaries:true, blocks:true};
+const enabled = {boundaries:true, blocks:true, landmarks:false};
+// Discovery palette, taken from the landing-page swatches. Future art layers can
+// reuse the point-layer style below, with their own coordinates and content.
+const DISCOVERY_THEMES = {
+  landmarks: {color:'#BC4B36', icon:'discovery-pin-landmarks'},
+  murals: {color:'#7A8B73', icon:'discovery-pin-murals'},
+  mosaics: {color:'#5E89B1', icon:'discovery-pin-mosaics'}
+};
+const LANDMARK_MARKERS = 'landmark-discovery-points';
+const LANDMARK_DETAIL_ZOOM = 15;
+const LANDMARK_SOURCE = 'landmark-discovery';
+let landmarkPoints = {type:'FeatureCollection',features:[]};
 const clean = value => value == null ? '' : String(value).trim();
 const first = (...values) => values.map(clean).find(Boolean) || '';
 const isTrue = value => value === true || value === 1 || /^(true|yes|1)$/i.test(clean(value));
@@ -57,6 +68,7 @@ const TRANSLATIONS = {
   "Interactive map": "Интерактивная карта",
   "Report an error": "Сообщить об ошибке",
   "Quarter numbers": "Номера кварталов",
+  "Landmark buildings": "Знаковые здания",
   "Tolyatti Atlas home": "Тольятти / Атлас — главная",
   "Language": "Язык",
   "Map view": "Вид карты",
@@ -582,6 +594,7 @@ function toggleHistory() {
     if(original.paint)map.setPaintProperty(id,original.paint,historyActive?HISTORY_COLOR:original.color);
     if(!historyActive)map.setFilter(id,original.filter);
   }
+  updateDiscoveryColors();
   if(historyActive)applyHistoryYear();
   else {$('timeline-mode-label').textContent=tr('Present-day map');refreshVolga();}
   requestAnimationFrame(()=>map.resize());
@@ -599,7 +612,7 @@ function installTimeline() {
   const range=$('timeline-range');
   range.min=String(TIMELINE_MIN);range.max=String(TIMELINE_MAX);
   document.querySelector('.timeline-ticks span:last-child').textContent=String(TIMELINE_MAX);
-  for(const id of BUILDING_LAYERS){
+  for(const id of [...BUILDING_LAYERS,LANDMARK_MARKERS]){
     if(!map.getLayer(id)) continue;
     const paint=id==='buildings-2d'?'fill-color':id==='buildings-3d'?'fill-extrusion-color':null;
     historyOriginal.set(id,{filter:map.getFilter(id)??null,paint,color:paint?map.getPaintProperty(id,paint):null});
@@ -647,11 +660,69 @@ function updateMobileLabelLayout() {
     if (map.getLayoutProperty(id, 'text-max-width') !== maxWidth) map.setLayoutProperty(id, 'text-max-width', maxWidth);
   }
 }
+// The profile index is the authority for which building footprints are highlighted.
+function landmarkFilter() {
+  const keys=Object.keys(profiles).filter(key=>{
+    const [OSM_TYPE,OSM_ID]=key.split('_');return hasProfile({OSM_TYPE,OSM_ID});
+  });
+  return ['in',['concat',['to-string',['get','OSM_TYPE']],'_',['to-string',['get','OSM_ID']]],['literal',keys]];
+}
+// Solid, borderless map pin. The tip is anchored to the actual point.
+function registerDiscoveryPin(theme) {
+  if(map.hasImage(theme.icon))return;
+  const canvas=document.createElement('canvas');canvas.width=32;canvas.height=44;
+  const ctx=canvas.getContext('2d');
+  ctx.fillStyle=theme.color;
+  ctx.beginPath();ctx.moveTo(16,44);ctx.bezierCurveTo(12,36,1,25,1,15);
+  ctx.bezierCurveTo(1,-5,31,-5,31,15);ctx.bezierCurveTo(31,25,20,36,16,44);
+  ctx.closePath();ctx.fill();
+  map.addImage(theme.icon,ctx.getImageData(0,0,32,44),{pixelRatio:2});
+}
+function discoveryPointLayer(id, source, theme, maxzoom=LANDMARK_DETAIL_ZOOM) {
+  registerDiscoveryPin(theme);
+  return {id,source,type:'symbol',maxzoom,layout:{visibility:'none',
+    'icon-image':theme.icon,'icon-anchor':'bottom',
+    'icon-size':['interpolate',['linear'],['zoom'],10.8,.85,13,1,LANDMARK_DETAIL_ZOOM,.9],
+    'icon-allow-overlap':true,'icon-ignore-placement':true,
+    'icon-pitch-alignment':'viewport','icon-rotation-alignment':'viewport'
+  }};
+}
+async function loadLandmarkPoints() {
+  try {
+    const response=await fetch(new URL('data/landmark-points.geojson',document.baseURI));
+    if(!response.ok)throw new Error(`HTTP ${response.status}`);
+    const data=await response.json();
+    if(data?.type!=='FeatureCollection'||!Array.isArray(data.features))throw new Error('Invalid landmark points');
+    landmarkPoints={...data,features:data.features.filter(f=>hasProfile(f.properties||{}))};
+  } catch(error){console.warn('Landmark overview markers unavailable; footprint highlighting still works.',error);}
+}
+function installDiscovery() {
+  const theme=DISCOVERY_THEMES.landmarks;
+  map.addSource(LANDMARK_SOURCE,{type:'geojson',data:landmarkPoints});
+  map.addLayer(discoveryPointLayer(LANDMARK_MARKERS,LANDMARK_SOURCE,theme));
+}
+function updateDiscoveryColors() {
+  for(const [id,original] of historyOriginal){
+    if(!original.paint)continue;
+    const normal=historyActive?HISTORY_COLOR:original.color;
+    // Preserve selected and hover states, give landmark colour priority over base/history fill.
+    const accent=['case',landmarkFilter(),['case',['boolean',['feature-state','selected'],false],'#2C2621',
+      ['boolean',['feature-state','hover'],false],'#E27D40',DISCOVERY_THEMES.landmarks.color],normal];
+    // At overview scales only the pins call attention to landmarks; when the
+    // pins disappear, the very same zoom threshold activates the footprint colour.
+    const discoveryColor=landmarkPoints.features.length
+      ? ['step',['zoom'],normal,LANDMARK_DETAIL_ZOOM,accent]
+      : accent; // If overview points fail to load, keep the footprints discoverable.
+    map.setPaintProperty(id,original.paint,enabled.landmarks?discoveryColor:normal);
+  }
+  setVisibility(LANDMARK_MARKERS,enabled.landmarks);
+}
 function updateLayers() {
   for (const [group, ids] of Object.entries(TOGGLE_LAYERS)) {
     for (const id of ids) setVisibility(id, enabled[group]);
   }
   for (const id of BUILDING_LAYERS) setVisibility(id, (id === 'buildings-3d') === (mode === '3d'));
+  updateDiscoveryColors();
 }
 function updateStatus() {
   const center = map.getCenter();
@@ -718,9 +789,24 @@ function closeSelection() {
   if (popup) popup.remove();
   clearSelectionState();
 }
-function buildingAt(point) {
+function buildingAt(point, resolveMarker=false) {
   if (!ready) return null;
   const id = mode === '3d' ? 'buildings-3d' : 'buildings-2d';
+  if(enabled.landmarks && map.getLayer(LANDMARK_MARKERS)){
+    // Small overview symbols get a larger touch/click target; pick the nearest when they overlap.
+    const area=resolveMarker?[[point.x-7,point.y-7],[point.x+7,point.y+7]]:point;
+    const markers=map.queryRenderedFeatures(area,{layers:[LANDMARK_MARKERS]});
+    const distance=f=>{const p=map.project(f.geometry.coordinates);return Math.hypot(p.x-point.x,p.y-9-point.y);};
+    const marker=markers.sort((a,b)=>distance(a)-distance(b))[0];
+    if(marker){
+      // Match the footprint by its stable key instead of borrowing the marker's ID.
+      const p=marker.properties;
+      if(!resolveMarker)return {properties:p,id:null};
+      const footprint=map.querySourceFeatures('buildings',{sourceLayer:'buildings',filter:['all',
+        ['==',['to-string',['get','OSM_TYPE']],String(p.OSM_TYPE)],['==',['to-string',['get','OSM_ID']],String(p.OSM_ID)]]})[0];
+      return footprint||{properties:p,id:null};
+    }
+  }
   return map.queryRenderedFeatures(point, { layers: [id] })[0] || null;
 }
 function makeNode(tag, text, className) {
@@ -951,7 +1037,7 @@ function installUI() {
   });
   map.getCanvas().addEventListener('mouseleave', clearHover);
   map.on('click', event => {
-    const feature = buildingAt(event.point);
+    const feature = buildingAt(event.point,true);
     if (feature) selectBuilding(feature, event.lngLat);
     else closeSelection();
   });
@@ -971,7 +1057,7 @@ async function init() {
     if(!window.pmtiles)throw new Error('The atlas tile reader could not load.');
     const protocol=new pmtiles.Protocol();
     maplibregl.addProtocol('pmtiles',protocol.tile);
-    const [response,overview] = await Promise.all([fetch(styleURL),loadOverview(),loadProfileIndex(),loadAddressOverrides()]);
+    const [response,overview] = await Promise.all([fetch(styleURL),loadOverview(),loadProfileIndex().then(loadLandmarkPoints),loadAddressOverrides()]);
     if (!response.ok) throw new Error(`atlas-style.json: HTTP ${response.status}`);
     const style = await response.json();
     englishNames = overview['data/atlas-en-names.json'] || {};
@@ -1033,6 +1119,7 @@ async function init() {
       ready = true;
       installUI();
       if(map.getLayer('context-labels-water'))volgaWaterLabelFilter=map.getFilter('context-labels-water')??null;
+      installDiscovery();
       installTimeline();
       rotationAllowed(false);
       updateLayers();
