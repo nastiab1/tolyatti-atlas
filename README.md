@@ -60,7 +60,7 @@ Historical relocation source: [Tolyatti City Administration — Starikov family 
 | [PMTiles](https://docs.protomaps.com/pmtiles/) | Protomaps | [BSD-3-Clause](assets/atlas-web/PMTiles-LICENSE.txt) |
 | [MapLibre GL JS](https://maplibre.org/maplibre-gl-js/docs/) | © MapLibre contributors | [BSD-3-Clause and bundled notices](https://github.com/maplibre/maplibre-gl-js/blob/v5.6.0/LICENSE.txt) |
 
-Label refinements: water label anchors stay within their corresponding mapped water polygons; from zoom 15, street names repeat less frequently, and road text is aligned to the viewport in pitch to remain readable in 3D. No feature geometry or name has been changed.
+Label refinements: water label anchors stay within their corresponding mapped water polygons; at zooms 13–14, main street labels are slightly larger than block labels; from zoom 15, street names repeat less frequently, and road text is aligned to the viewport in pitch to remain readable in 3D. No feature geometry or name has been changed.
 
 Map labels use [Noto Sans](https://fonts.google.com/noto/specimen/Noto+Sans) ([SIL OFL 1.1](https://github.com/protomaps/basemaps-assets/blob/main/fonts/OFL.txt); © 2022 The Noto Project Authors), with bundled glyphs originally precompiled by [Protomaps](https://docs.protomaps.com/basemaps/maplibre). The landing page uses the external [Paper Fibers texture](https://www.toptal.com/designers/subtlepatterns/paper-fibers/) by Heliodor jalba, served via [Transparent Textures](https://www.transparenttextures.com/) (licence to be verified).
 

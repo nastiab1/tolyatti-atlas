@@ -1085,7 +1085,7 @@ async function init() {
     englishNames = overview['data/atlas-en-names.json'] || {};
     // Keep the existing atlas-style.json intact: label rules are maintained separately.
     try {
-      const labelURL = new URL('atlas-labels-style.json?v=label-refinements-2027-01-01', document.baseURI);
+      const labelURL = new URL('atlas-labels-style.json?v=hierarchy-preview-2027-01-01', document.baseURI);
       const labelResponse = await fetch(labelURL, {cache:'no-cache'});
       if (!labelResponse.ok) throw new Error(`HTTP ${labelResponse.status}`);
       const labels = await labelResponse.json();
