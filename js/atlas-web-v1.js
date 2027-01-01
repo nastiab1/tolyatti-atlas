@@ -338,7 +338,7 @@ async function loadVolgaBlocks() {
   }));
 }
 async function loadOverview() {
-  const response=await fetch(new URL('data/atlas-web/overview-v1.json.gz?v=osm-2026-12-26-contours',document.baseURI));
+  const response=await fetch(new URL('data/atlas-web/overview-v1.json.gz?v=label-anchors-2027-01-01',document.baseURI));
   if(!response.ok)throw new Error('Atlas overview: HTTP '+response.status);
   return JSON.parse(new TextDecoder().decode(await gunzip(await response.arrayBuffer())));
 }
@@ -1085,7 +1085,7 @@ async function init() {
     englishNames = overview['data/atlas-en-names.json'] || {};
     // Keep the existing atlas-style.json intact: label rules are maintained separately.
     try {
-      const labelURL = new URL('atlas-labels-style.json', document.baseURI);
+      const labelURL = new URL('atlas-labels-style.json?v=label-refinements-2027-01-01', document.baseURI);
       const labelResponse = await fetch(labelURL, {cache:'no-cache'});
       if (!labelResponse.ok) throw new Error(`HTTP ${labelResponse.status}`);
       const labels = await labelResponse.json();

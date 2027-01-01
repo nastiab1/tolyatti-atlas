@@ -66,6 +66,8 @@ HTML, CSS и JavaScript с [MapLibre GL JS](https://maplibre.org/maplibre-gl-js/
 
 Фотографии достопримечательностей имеют индивидуальные подписи в двуязычных карточках (Wikimedia Commons, CC BY-SA 3.0 или общественное достояние). Изображения уменьшены и преобразованы в WebP; их лицензии не распространяются на атлас целиком.
 
+Уточнение подписей: точки названий водоёмов остаются внутри соответствующих водных контуров; с масштаба 15 названия улиц повторяются реже, а в 3D наклон текста компенсируется для читаемости. Геометрия объектов и названия сохранены.
+
 Подписи карты: [Noto Sans](https://fonts.google.com/noto/specimen/Noto+Sans), [SIL OFL 1.1](https://github.com/protomaps/basemaps-assets/blob/main/fonts/OFL.txt), © 2022 The Noto Project Authors; готовые глифы — [Protomaps](https://docs.protomaps.com/basemaps/maplibre). Текстура лендинга: [Paper Fibers](https://www.toptal.com/designers/subtlepatterns/paper-fibers/) — Heliodor jalba, через [Transparent Textures](https://www.transparenttextures.com/) (лицензию предстоит уточнить).
 
 Изображение книги на лендинге: [Tolyatti: Exploring Post-Soviet Spaces](https://thevelvetcell.com/shop/tolyatti), Michele Cera и Guido Sechi, The Velvet Cell, 2020. Обложка издательства; открытая лицензия не подтверждена.
