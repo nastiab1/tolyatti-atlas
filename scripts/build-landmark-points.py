@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build small overview markers for all indexed landmark profiles (requires GDAL Python bindings)."""
+"""Build small overview markers for indexed landmark profiles (requires GDAL Python bindings)."""
 import json
 from pathlib import Path
 import runpy
@@ -17,12 +17,16 @@ for feature in source['features']:
     key = f"{props.get('OSM_TYPE')}_{props.get('OSM_ID')}"
     if key not in index:
         continue
+    seen.add(key)
+    # A multi-building complex can share one overview pin without losing any profile footprint.
+    entry = index[key]
+    if isinstance(entry, dict) and entry.get('overviewPin') is False:
+        continue
     geometry = ogr.CreateGeometryFromJson(json.dumps(feature['geometry']))
     point = json.loads(geometry.PointOnSurface().ExportToJson())
     features.append({'type':'Feature','geometry':point,'properties':{k:v for k,v in props.items() if k in fields and v is not None}})
-    seen.add(key)
 if seen != set(index):
     raise SystemExit(f"Missing profile footprints: {sorted(set(index)-seen)}")
 output = root/'data/landmark-points.geojson'
 output.write_text(json.dumps({'type':'FeatureCollection','features':features},ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8')
-print(f"{len(features)} landmarks, {output.stat().st_size} bytes")
+print(f"{len(features)} overview markers for {len(seen)} indexed footprints, {output.stat().st_size} bytes")

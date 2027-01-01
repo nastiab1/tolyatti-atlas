@@ -64,7 +64,8 @@
       "en": "Avtozavodsky District, 445039, 25 Zdorovya Boulevard"
     },
     "year": 1973,
-    "complex": true
+    "complex": true,
+    "overviewPin": false
   },
   "way_31054652": {
     "slug": "olimp",

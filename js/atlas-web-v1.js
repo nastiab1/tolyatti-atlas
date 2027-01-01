@@ -692,11 +692,14 @@ function discoveryPointLayer(id, source, theme, maxzoom=LANDMARK_DETAIL_ZOOM) {
 }
 async function loadLandmarkPoints() {
   try {
-    const response=await fetch(new URL('data/landmark-points.geojson',document.baseURI));
+    const response=await fetch(new URL('data/landmark-points.geojson?v=shared-complex-pin-2027-01-01',document.baseURI));
     if(!response.ok)throw new Error(`HTTP ${response.status}`);
     const data=await response.json();
     if(data?.type!=='FeatureCollection'||!Array.isArray(data.features))throw new Error('Invalid landmark points');
-    landmarkPoints={...data,features:data.features.filter(f=>hasProfile(f.properties||{}))};
+    landmarkPoints={...data,features:data.features.filter(f=>{
+      const entry=profileEntry(f.properties||{});
+      return entry&&entry.overviewPin!==false;
+    })};
   } catch(error){console.warn('Landmark overview markers unavailable; footprint highlighting still works.',error);}
 }
 function installDiscovery() {
@@ -704,10 +707,20 @@ function installDiscovery() {
   map.addSource(LANDMARK_SOURCE,{type:'geojson',data:landmarkPoints});
   map.addLayer(discoveryPointLayer(LANDMARK_MARKERS,LANDMARK_SOURCE,theme));
 }
+// A building can share its complex's representative pin while retaining its own footprint.
+function overviewPinKey(p) {
+  const entry=profileEntry(p);
+  if(!entry)return null;
+  if(entry.overviewPin!==false)return `${clean(p.OSM_TYPE)}_${clean(p.OSM_ID)}`;
+  if(!entry.complex)return null;
+  const representative=landmarkPoints.features.find(f=>profileEntry(f.properties||{})?.slug===entry.slug);
+  const props=representative?.properties;
+  return props?`${clean(props.OSM_TYPE)}_${clean(props.OSM_ID)}`:null;
+}
 // Hidden while the detail card is open. Stable OSM identity works across tile boundaries.
 function updateSelectedLandmarkPin() {
   if(!map?.getLayer(LANDMARK_MARKERS))return;
-  const key=selectedProps&&hasProfile(selectedProps)?`${clean(selectedProps.OSM_TYPE)}_${clean(selectedProps.OSM_ID)}`:null;
+  const key=selectedProps?overviewPinKey(selectedProps):null;
   if(key===hiddenLandmarkKey)return;
   hiddenLandmarkKey=key;
   map.setFilter(LANDMARK_MARKERS,key?['!=',['concat',['to-string',['get','OSM_TYPE']],'_',['to-string',['get','OSM_ID']]],key]:null);
@@ -934,7 +947,7 @@ function profileSlug(p) { return profileEntry(p)?.slug || ''; }
 function hasProfile(p) { return !!profileSlug(p); }
 async function loadProfileIndex() {
   try {
-    const response = await fetch(new URL('buildings/index.json', document.baseURI), {cache:'no-cache'});
+    const response = await fetch(new URL('buildings/index.json?v=shared-complex-pin-2027-01-01', document.baseURI), {cache:'no-cache'});
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
     if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('Invalid profile index');
