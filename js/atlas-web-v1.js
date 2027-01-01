@@ -297,6 +297,12 @@ const TIMELINE_MAX = Math.max(2026, new Date().getFullYear());
 const RELOCATED_YEAR = ['to-number', ['coalesce', ['get', 'year_relocated'], 0], 0];
 const HISTORY_YEAR = ['case', ['>', RELOCATED_YEAR, 0], RELOCATED_YEAR, ['to-number', ['coalesce', ['get', 'year_built'], 0], 0]];
 const HISTORY_KNOWN = ['>', HISTORY_YEAR, 0];
+// All line paint expressions keep the same evaluation class in both modes.
+const outlinePaint = historical => ({
+  'line-color':['case',HISTORY_KNOWN,'#827566',historical?'#786B5E':'#827566'],
+  'line-opacity':['case',HISTORY_KNOWN,historical ? .45:.65,historical ? .88:.65],
+  'line-width':['interpolate',['linear'],['zoom'],14,historical ? .65:.35,17,historical?1:.7,20,historical?1.25:1.1]
+});
 const HISTORY_COLOR = ['case',
   ['boolean', ['feature-state', 'selected'], false], '#2C2621',
   ['boolean', ['feature-state', 'hover'], false], '#E27D40',
@@ -670,16 +676,18 @@ function landmarkFilter() {
   });
   return ['in',['concat',['to-string',['get','OSM_TYPE']],'_',['to-string',['get','OSM_ID']]],['literal',keys]];
 }
-// Solid, borderless map pin. The tip is anchored to the actual point.
+// Outlined map pin. The tip is anchored to the actual point.
 function registerDiscoveryPin(theme) {
   if(map.hasImage(theme.icon))return;
-  const canvas=document.createElement('canvas');canvas.width=32;canvas.height=44;
+  const canvas=document.createElement('canvas');canvas.width=36;canvas.height=48;
   const ctx=canvas.getContext('2d');
+  ctx.translate(2,2);
   ctx.fillStyle=theme.color;
+  ctx.strokeStyle='#2C2621';ctx.lineWidth=2.6;ctx.lineJoin='round';
   ctx.beginPath();ctx.moveTo(16,44);ctx.bezierCurveTo(12,36,1,25,1,15);
   ctx.bezierCurveTo(1,-5,31,-5,31,15);ctx.bezierCurveTo(31,25,20,36,16,44);
-  ctx.closePath();ctx.fill();
-  map.addImage(theme.icon,ctx.getImageData(0,0,32,44),{pixelRatio:2});
+  ctx.closePath();ctx.fill();ctx.stroke();
+  map.addImage(theme.icon,ctx.getImageData(0,0,36,48),{pixelRatio:2});
 }
 function discoveryPointLayer(id, source, theme, maxzoom=LANDMARK_DETAIL_ZOOM) {
   registerDiscoveryPin(theme);
@@ -759,6 +767,11 @@ function updateDiscoveryColors() {
   }
   setVisibility(LANDMARK_MARKERS,active);
 }
+function syncDiscoveryLegend() {
+  const close=map.getZoom()>=LANDMARK_DETAIL_ZOOM;
+  $('landmark-legend-pin').toggleAttribute('hidden',close);
+  $('landmark-legend-footprint').toggleAttribute('hidden',!close);
+}
 function updateLayers() {
   syncFilterControls();
   for (const [group, ids] of Object.entries(TOGGLE_LAYERS)) {
@@ -766,6 +779,13 @@ function updateLayers() {
   }
   for (const id of BUILDING_LAYERS) setVisibility(id, (id === 'buildings-3d') === (mode === '3d'));
   updateDiscoveryColors();
+  syncDiscoveryLegend();
+  if(map.getLayer('buildings-outline')) {
+    for(const [prop,value] of Object.entries(outlinePaint(historyActive))) {
+      if(JSON.stringify(map.getPaintProperty('buildings-outline',prop))!==JSON.stringify(value))
+        map.setPaintProperty('buildings-outline',prop,value);
+    }
+  }
 }
 function updateStatus() {
   const center = map.getCenter();
@@ -1090,6 +1110,7 @@ function installUI() {
   });
   window.addEventListener('pageshow',()=>{if(ready)requestAnimationFrame(syncFilterControls);});
   map.on('move', updateStatus);
+  map.on('zoom',syncDiscoveryLegend);
   map.on('resize', updateStatus);
   map.on('resize', updateMobileLabelLayout);
   updateMobileLabelLayout();
@@ -1152,6 +1173,8 @@ async function init() {
         source.url='pmtiles://'+new URL(source.url,styleURL).href;
       }
     }
+    const outline=style.layers.find(layer=>layer.id==='buildings-outline');
+    if(outline)Object.assign(outline.paint,outlinePaint(false));
     // Start with the same paint expression class we use for later filter/timeline changes.
     for(const layer of style.layers){
       const prop=layer.id==='buildings-2d'?'fill-color':layer.id==='buildings-3d'?'fill-extrusion-color':null;

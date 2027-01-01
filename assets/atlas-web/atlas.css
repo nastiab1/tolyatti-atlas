@@ -303,3 +303,7 @@ a { color: inherit; }
 
 /* Thematic filters are unavailable in the historical view. */
 .layer-list input[data-group]:disabled ~ span { opacity: .48; }
+
+/* Discovery symbol follows the existing zoom threshold. */
+.swatch.landmarks[hidden] { display: none; }
+.timeline-key.unknown { border-color: #786B5E; }
