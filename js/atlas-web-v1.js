@@ -304,6 +304,9 @@ const HISTORY_COLOR = ['case',
 ];
 let historyActive = false, historyTimer = null, historyFrame = null;
 const historyOriginal = new Map();
+// Keep tile paint binders zoom-composite in every display mode.
+const buildingBaseColors = new Map();
+const compositeColor = (low, high=low) => ['step',['zoom'],low,LANDMARK_DETAIL_ZOOM,high];
 function historyFilter(year, showUnknown) {
   const built = ['all', HISTORY_KNOWN, ['<=', HISTORY_YEAR, year]];
   return showUnknown ? ['any', built, ['!', HISTORY_KNOWN]] : built;
@@ -338,7 +341,7 @@ async function loadVolgaBlocks() {
   }));
 }
 async function loadOverview() {
-  const response=await fetch(new URL('data/atlas-web/overview-v1.json.gz?v=label-anchors-2027-01-01',document.baseURI));
+  const response=await fetch(new URL('data/atlas-web/overview-v1.json.gz?v=label-placement-2027-01-01',document.baseURI));
   if(!response.ok)throw new Error('Atlas overview: HTTP '+response.status);
   return JSON.parse(new TextDecoder().decode(await gunzip(await response.arrayBuffer())));
 }
@@ -592,7 +595,6 @@ function toggleHistory() {
   closeSelection();clearHover();
   lastBuildingState=null;
   for(const [id,original] of historyOriginal){
-    if(original.paint)map.setPaintProperty(id,original.paint,historyActive?HISTORY_COLOR:original.color);
     if(!historyActive)map.setFilter(id,original.filter);
   }
   updateLayers();
@@ -616,7 +618,7 @@ function installTimeline() {
   for(const id of BUILDING_LAYERS){
     if(!map.getLayer(id)) continue;
     const paint=id==='buildings-2d'?'fill-color':id==='buildings-3d'?'fill-extrusion-color':null;
-    historyOriginal.set(id,{filter:map.getFilter(id)??null,paint,color:paint?map.getPaintProperty(id,paint):null});
+    historyOriginal.set(id,{filter:map.getFilter(id)??null,paint,color:paint?buildingBaseColors.get(id):null});
   }
   $('timeline-toggle').addEventListener('click',toggleHistory);
   $('timeline-play').addEventListener('click',playHistory);
@@ -684,7 +686,7 @@ function discoveryPointLayer(id, source, theme, maxzoom=LANDMARK_DETAIL_ZOOM) {
   return {id,source,type:'symbol',maxzoom,layout:{visibility:'none',
     'icon-image':theme.icon,'icon-anchor':'bottom',
     'icon-size':['interpolate',['linear'],['zoom'],10.8,.85,13,1,LANDMARK_DETAIL_ZOOM,.9],
-    'icon-allow-overlap':true,'icon-ignore-placement':true,
+    'icon-allow-overlap':true,'icon-ignore-placement':false,'icon-padding':1,
     'icon-pitch-alignment':'viewport','icon-rotation-alignment':'viewport'
   }};
 }
@@ -712,11 +714,15 @@ function updateSelectedLandmarkPin() {
 }
 // All thematic discovery layers are mutually exclusive with the historical view.
 // This also applies to the future mural and mosaic checkboxes when they are added.
-function syncDiscoveryFilters() {
+function syncFilterControls() {
   for(const group of Object.keys(DISCOVERY_THEMES)){
     const input=document.querySelector(`[data-group="${group}"]`);
-    if(historyActive){enabled[group]=false;if(input)input.checked=false;}
+    if(historyActive)enabled[group]=false;
     if(input)input.disabled=historyActive;
+  }
+  // The model, not the browser's restored checkbox state, is authoritative.
+  for(const input of document.querySelectorAll('[data-group]')){
+    if(Object.hasOwn(enabled,input.dataset.group))input.checked=enabled[input.dataset.group];
   }
 }
 function updateDiscoveryColors() {
@@ -729,15 +735,19 @@ function updateDiscoveryColors() {
       ['boolean',['feature-state','hover'],false],'#E27D40',DISCOVERY_THEMES.landmarks.color],normal];
     // At overview scales only the pins call attention to landmarks; when the
     // pins disappear, the very same zoom threshold activates the footprint colour.
-    const discoveryColor=landmarkPoints.features.length
-      ? ['step',['zoom'],normal,LANDMARK_DETAIL_ZOOM,accent]
-      : accent; // If overview points fail to load, keep the footprints discoverable.
-    map.setPaintProperty(id,original.paint,active?discoveryColor:normal);
+    const low=active&&!landmarkPoints.features.length?accent:normal;
+    const high=active?accent:normal;
+    // Keep the expression zoom-composite even when landmarks are disabled or history is active.
+    // Switching between source-only and zoom-composite expressions while a tile is being drawn
+    // can leave MapLibre's existing paint binder with an incompatible expression type.
+    const color=compositeColor(low,high);
+    if(JSON.stringify(map.getPaintProperty(id,original.paint))!==JSON.stringify(color))
+      map.setPaintProperty(id,original.paint,color);
   }
   setVisibility(LANDMARK_MARKERS,active);
 }
 function updateLayers() {
-  syncDiscoveryFilters();
+  syncFilterControls();
   for (const [group, ids] of Object.entries(TOGGLE_LAYERS)) {
     for (const id of ids) setVisibility(id, enabled[group]);
   }
@@ -1042,6 +1052,8 @@ function installUI() {
   $('mode-3d').addEventListener('click', () => setMode('3d'));
   $('close-detail').addEventListener('click', closeSelection);
   document.querySelectorAll('[data-group]').forEach(input => {
+    input.checked=enabled[input.dataset.group];
+
     input.addEventListener('change', () => {
       enabled[input.dataset.group] = input.checked;
       updateLayers();
@@ -1063,6 +1075,7 @@ function installUI() {
     if (feature) selectBuilding(feature, event.lngLat);
     else closeSelection();
   });
+  window.addEventListener('pageshow',()=>{if(ready)requestAnimationFrame(syncFilterControls);});
   map.on('move', updateStatus);
   map.on('resize', updateStatus);
   map.on('resize', updateMobileLabelLayout);
@@ -1085,7 +1098,7 @@ async function init() {
     englishNames = overview['data/atlas-en-names.json'] || {};
     // Keep the existing atlas-style.json intact: label rules are maintained separately.
     try {
-      const labelURL = new URL('atlas-labels-style.json?v=hierarchy-preview-2027-01-01', document.baseURI);
+      const labelURL = new URL('atlas-labels-style.json?v=discovery-and-labels-2027-01-01', document.baseURI);
       const labelResponse = await fetch(labelURL, {cache:'no-cache'});
       if (!labelResponse.ok) throw new Error(`HTTP ${labelResponse.status}`);
       const labels = await labelResponse.json();
@@ -1125,6 +1138,14 @@ async function init() {
       } else if(source.type==='vector') {
         source.url='pmtiles://'+new URL(source.url,styleURL).href;
       }
+    }
+    // Start with the same paint expression class we use for later filter/timeline changes.
+    for(const layer of style.layers){
+      const prop=layer.id==='buildings-2d'?'fill-color':layer.id==='buildings-3d'?'fill-extrusion-color':null;
+      if(!prop)continue;
+      const base=layer.paint[prop];
+      buildingBaseColors.set(layer.id,base);
+      layer.paint[prop]=compositeColor(base);
     }
     overviewBounds2D=overviewFrame($('map'));
     map = new maplibregl.Map({

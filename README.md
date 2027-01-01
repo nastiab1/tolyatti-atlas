@@ -9,7 +9,7 @@ An independent atlas of Tolyatti’s architecture, history and urban development
 ## What you can explore today
 
 - **City map:** 2D and simplified 3D views, building cards and block numbers in Avtozavodsky, much of Central and parts of Komsomolsky. Block coverage is incomplete.
-- **Landmark discovery:** a filter enabled by default shows red pins at overview scales and red building footprints when zoomed in; both open expanded profiles. Thematic filters are inactive in the historical view.
+- **Landmark discovery:** a filter enabled by default shows red pins at overview scales and red building footprints when zoomed in; both open expanded profiles. Thematic filters are inactive in the historical view. Reloading the atlas restores all filter defaults.
 - **Timeline:** surviving buildings by year, the reconstructed Volga channel and islands, and a schematic view of the reservoir filling from November 1955 to spring 1957. The final frame shows today’s shoreline, not a 1957 survey. The atlas does not reconstruct lost buildings or the former street plan.
 - **Landing page:** postcards, an art book and a reading list. The site and atlas are available in English and Russian.
 
@@ -60,7 +60,7 @@ Historical relocation source: [Tolyatti City Administration — Starikov family 
 | [PMTiles](https://docs.protomaps.com/pmtiles/) | Protomaps | [BSD-3-Clause](assets/atlas-web/PMTiles-LICENSE.txt) |
 | [MapLibre GL JS](https://maplibre.org/maplibre-gl-js/docs/) | © MapLibre contributors | [BSD-3-Clause and bundled notices](https://github.com/maplibre/maplibre-gl-js/blob/v5.6.0/LICENSE.txt) |
 
-Label refinements: water label anchors stay within their corresponding mapped water polygons; at zooms 13–14, main street labels are slightly larger than block labels; from zoom 15, street names repeat less frequently, and road text is aligned to the viewport in pitch to remain readable in 3D. No feature geometry or name has been changed.
+Label refinements: water label anchors stay within their corresponding mapped water polygons; at zooms 13–14, main street labels are slightly larger than block labels; from zoom 15, street names repeat less frequently, and road text is aligned to the viewport in pitch to remain readable in 3D. Landmark pins reserve space in label placement; district labels can shift locally to avoid them. No feature geometry or name has been changed.
 
 Map labels use [Noto Sans](https://fonts.google.com/noto/specimen/Noto+Sans) ([SIL OFL 1.1](https://github.com/protomaps/basemaps-assets/blob/main/fonts/OFL.txt); © 2022 The Noto Project Authors), with bundled glyphs originally precompiled by [Protomaps](https://docs.protomaps.com/basemaps/maplibre). The landing page uses the external [Paper Fibers texture](https://www.toptal.com/designers/subtlepatterns/paper-fibers/) by Heliodor jalba, served via [Transparent Textures](https://www.transparenttextures.com/) (licence to be verified).
 
