@@ -1,5 +1,5 @@
 {
-  "description": "Floor count additions from the 2026-12-31 audit; existing B_LEVELS were preserved, levels_manual records carry separate source provenance. Values are source-reported rather than independent surveys.",
+  "description": "Floor count additions from the 2026-12-31 audit and 2027-01-02 AvtoVAZ headquarters update; existing B_LEVELS were preserved, levels_manual records carry separate source provenance. Values are source-reported rather than independent surveys.",
   "entries": {
     "relation_8204244": {
       "levels": 3,
@@ -7129,6 +7129,18 @@
       "match": "commissioned-object table; one matching Atlas and current OSM address; source building type consistent or unspecified",
       "confidence": "official address-level value; not independently surveyed or matched to cadastral geometry",
       "notes": "магазин реконструкция"
+    },
+    "way_126189606": {
+      "levels": 25,
+      "field": "levels_manual",
+      "height_m": 96,
+      "height_field": "height_m",
+      "source": "Tolyatti Local History Museum (Artefact / Culture.ru)",
+      "url": "https://ar.culture.ru/ru/subject/zdanie-geniralnoy-direkcii-avtovaza",
+      "checked_date": "2027-01-02",
+      "match": "identified headquarters tower, stable OSM way ID and Southern Highway 36, building 170/1",
+      "confidence": "museum-reported floors and architectural height; not independently surveyed",
+      "notes": "24 occupied office floors and one technical floor; 96 m excludes the rooftop LADA emblem and its supporting structure added in 2001."
     }
   }
 }
