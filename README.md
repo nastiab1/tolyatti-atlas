@@ -73,3 +73,5 @@ Landmark photographs are credited individually in the bilingual profiles (Wikime
 Landing page book image: [Tolyatti: Exploring Post-Soviet Spaces](https://thevelvetcell.com/shop/tolyatti), Michele Cera and Guido Sechi, The Velvet Cell, 2020. Publisher-hosted preview image; no open licence has been confirmed.
 
 Cover of [Tolyatti: The Birth of a New City](https://tatlin.ru/shop/tolyatti_rozhdenie_novogo_goroda): Fabien Bellat, TATLIN, 2014. No open licence has been confirmed for the image.
+
+Historical island names are based on two historical sketches supplied by the atlas author: S. Dolgov, *Stavropol-on-the-Volga*, and *Surroundings of Stavropol* (author unidentified). Only Kalmytsky and Nikolyevsky islands are labelled. Label positions are approximate, matched to the reconstructed geometry rather than independently surveyed. The labels fade with the schematic filling animation; exact dates of disappearance are not established.

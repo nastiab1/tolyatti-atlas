@@ -1,0 +1,43 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "kalmytsky",
+        "name_ru": "о. Калмыцкий",
+        "name_en": "Kalmytsky Island",
+        "kind": "island",
+        "source": "С. Долгов, «Ставрополь-на-Волге»; схема «Окрестности Ставрополя» (предоставлены автором атласа)",
+        "match": "island directly south of the old town, bounded by the Kunya branch",
+        "position_accuracy": "approximate historical schematic"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.288,
+          53.4485
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "nikolyevsky",
+        "name_ru": "о. Никольевский",
+        "name_en": "Nikolyevsky Island",
+        "kind": "island",
+        "source": "С. Долгов, «Ставрополь-на-Волге» (предоставлена автором атласа)",
+        "match": "island immediately west of Kalmytsky Island, separated by the passage",
+        "position_accuracy": "approximate historical schematic"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49.239061,
+          53.441218
+        ]
+      }
+    }
+  ]
+}

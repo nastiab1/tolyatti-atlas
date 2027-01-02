@@ -46,7 +46,7 @@ let map, popup, hoverId = null, selectedId = null, mode = '2d', ready = false;
 let profiles = Object.create(null);
 let profileRender = 0;
 const STREET_LABELS = ['street-labels-major', 'street-labels-local', 'street-labels-minor'];
-const PLACE_LABELS = ['labels-district', 'labels-neighbourhood', 'labels-landscape', 'labels-block', 'context-labels-water', 'labels-city-water'];
+const PLACE_LABELS = ['labels-district', 'labels-neighbourhood', 'labels-landscape', 'labels-block', 'context-labels-water', 'labels-city-water', 'historical-island-labels'];
 const enabled = {boundaries:true, blocks:true, landmarks:true};
 // Discovery palette, taken from the landing-page swatches. Future art layers can
 // reuse the point-layer style below, with their own coordinates and content.
@@ -206,7 +206,7 @@ Object.assign(TRANSLATIONS,{
   'Schematic flooding':'Схема затопления',
   'Reservoir filling chronology':'Хронология заполнения водохранилища',
   "Shoreline.": "Береговая линия.",
-  "The old Volga channel is an approximate reconstruction. The reservoir filled from November 1955 to spring 1957. The animation shows this process schematically and ends at the present-day shoreline.": "Старое русло Волги восстановлено приблизительно. Водохранилище заполнялось с ноября 1955 года до весны 1957 года. Анимация показывает этот процесс схематично и заканчивается современной береговой линией.",
+  "The old Volga channel is an approximate reconstruction. The reservoir filled from November 1955 to spring 1957. The animation shows this process schematically and ends at the present-day shoreline. Historical island names are matched approximately to the sketches by S. Dolgov and “Surroundings of Stavropol”.": "Старое русло Волги восстановлено приблизительно. Водохранилище заполнялось с ноября 1955 года до весны 1957 года. Анимация показывает этот процесс схематично и заканчивается современной береговой линией. Исторические названия островов приблизительно привязаны по схемам С. Долгова и «Окрестности Ставрополя».",
   "Buildings.": "Застройка.",
   "Some atlas data are still being verified.": "Часть данных атласа ещё уточняется.",
   "The timeline shows only surviving buildings included in the atlas. Some dates are unknown or approximate. Buildings that no longer exist are not shown.": "На таймлайне показаны только сохранившиеся здания, нанесённые на карту. Часть дат неизвестна или приблизительна. Утраченные здания не показаны.",
@@ -347,7 +347,7 @@ async function loadVolgaBlocks() {
   }));
 }
 async function loadOverview() {
-  const response=await fetch(new URL('data/atlas-web/overview-v1.json.gz?v=label-placement-2027-01-01',document.baseURI));
+  const response=await fetch(new URL('data/atlas-web/overview-v1.json.gz?v=historical-islands-2027-01-02',document.baseURI));
   if(!response.ok)throw new Error('Atlas overview: HTTP '+response.status);
   return JSON.parse(new TextDecoder().decode(await gunzip(await response.arrayBuffer())));
 }
@@ -485,7 +485,21 @@ function setWaterLabelMode(visible) {
   const filter = ['!=',['get','name_ru'],'Куйбышевское водохранилище'];
   map.setFilter('context-labels-water',visible?(volgaWaterLabelFilter?['all',volgaWaterLabelFilter,filter]:filter):volgaWaterLabelFilter);
 }
+// Historical names refer to the reconstructed old landscape. Fade them only with
+// the schematic filling; individual disappearance dates are not known.
+const HISTORICAL_NAME_LAYERS=['historical-island-labels'];
+let historicalNameOpacity=0;
+function updateHistoricalNames(coast) {
+  const opacity=coast==='modern'?0:coast==='old'?1:Math.round((1-lastCoast/12)*20)/20;
+  if(opacity===historicalNameOpacity)return;
+  const wasVisible=historicalNameOpacity>0;historicalNameOpacity=opacity;
+  for(const id of HISTORICAL_NAME_LAYERS)if(map.getLayer(id)) {
+    if(wasVisible!==(opacity>0))setVisibility(id,opacity>0);
+    map.setPaintProperty(id,'text-opacity',opacity);
+  }
+}
 function showCoast(mode) {
+  updateHistoricalNames(mode);
   if(mode===coastMode){if(mode==='transition')map.triggerRepaint();return;}
   coastMode=mode;
   for(const id of OLD_LAYERS)setVisibility(id,mode==='old');
@@ -597,6 +611,7 @@ function toggleHistory() {
   historyActive=!historyActive;
   $('timeline-toggle').setAttribute('aria-expanded',String(historyActive));
   $('timeline-content').hidden=!historyActive;
+  applyCameraLimits();
   stopHistoryPlayback();
   closeSelection();clearHover();
   lastBuildingState=null;
@@ -805,7 +820,12 @@ function rotationAllowed(allowed) {
   }
 }
 function applyCameraLimits() {
-  map.setMaxBounds(mode === '2d' ? overviewBounds2D : null);
+  // The old islands lie south of the present-day overview. Permit panning to
+  // them while the timeline is open, but retain the normal view's frame.
+  const bounds = historyActive
+    ? [[overviewBounds2D[0][0],Math.min(overviewBounds2D[0][1],53.40)],overviewBounds2D[1]]
+    : overviewBounds2D;
+  map.setMaxBounds(mode === '2d' ? bounds : null);
   map.setMinZoom(MIN_ZOOM);
 }
 function setMode(next, animate = true) {
@@ -1133,7 +1153,7 @@ async function init() {
     englishNames = overview['data/atlas-en-names.json'] || {};
     // Keep the existing atlas-style.json intact: label rules are maintained separately.
     try {
-      const labelURL = new URL('atlas-labels-style.json?v=discovery-and-labels-2027-01-01', document.baseURI);
+      const labelURL = new URL('atlas-labels-style.json?v=historical-islands-2027-01-02', document.baseURI);
       const labelResponse = await fetch(labelURL, {cache:'no-cache'});
       if (!labelResponse.ok) throw new Error(`HTTP ${labelResponse.status}`);
       const labels = await labelResponse.json();
