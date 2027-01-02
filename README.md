@@ -41,7 +41,7 @@ Building data are incrementally updated from OpenStreetMap (26 December 2026). O
 
 **Labels and cards.** The [English display glossary](data/atlas-en-names.json) uses confirmed English forms where available, or editorial romanisation with translated road types. References: the municipal [street inventory](https://tgl.ru/structure/department/perechni-i-spravochniki/), [road list](https://tgl.ru/files/documentation/2573_file_1626858705.pdf) and OSM. Addresses, names and descriptive card text are localised; registered series codes are unchanged. [Local address corrections](data/building-address-overrides.json) preserve source addresses and distinguish resident-reported section numbers from documented official house numbers.
 
-Six [landmark profiles](buildings/) credit the Tolyatti Museum of Local History for their construction dates and architectural authorship. The hospital profile describes the medical campus, not the dates of individual buildings. These editorial dates do not yet change the map chronology. Overview markers are generated from the indexed profiles and existing building footprints ([build script](scripts/build-landmark-points.py)).
+Six [landmark profiles](buildings/) credit the Tolyatti Museum of Local History for their construction dates and architectural authorship. The hospital profile describes the medical campus, not the dates of individual buildings. Six additional bilingual profiles describe the Zemstvo hospital, Burevestnik Cinema, Tolyatti Palace of Culture, Palace of Pioneers, AvtoVAZ Headquarters and railway station using museum, municipal and architectural sources with uncertainties noted. The Zemstvo hospital highlights two verified historic buildings with house churches, without claiming their exact correspondence to the registered A4/A5 identifiers. These editorial dates do not yet change the map chronology. Overview markers are generated from the indexed profiles and existing building footprints ([build script](scripts/build-landmark-points.py)).
 
 **Block numbers.** Sources: [Igor Borisov’s quarter-number map](http://map.avtograd.ru/2/kvartals.htm), the [municipal land register](https://tgl.ru/opendata/obj/?obj=58) and the [retail-site scheme](https://tgl.ru/documentation/obj?obj=37084). Anchors follow the OpenStreetMap street grid; they do not represent block boundaries. The source image is not reproduced and conflicting numbers are omitted. See the [label file](data/labels.geojson) for individual references.
 
@@ -68,7 +68,7 @@ The original NextGIS QGIS project and styles are licensed under [CC BY 4.0](http
 
 Third-party licences apply to their respective components only, not automatically to the atlas's original code, design or editorial content.
 
-Landmark photographs are credited individually in the bilingual profiles (Wikimedia Commons, CC BY-SA 3.0 or public domain). The images are resized and converted to WebP; their original licences remain separate from the atlas.
+Landmark photographs are credited individually in the bilingual profiles (Wikimedia Commons, CC BY-SA 3.0/4.0, CC0 or public domain; Tolyatti City Administration, CC BY 4.0). The images are resized and converted to WebP; their original licences remain separate from the atlas.
 
 Landing page book image: [Tolyatti: Exploring Post-Soviet Spaces](https://thevelvetcell.com/shop/tolyatti), Michele Cera and Guido Sechi, The Velvet Cell, 2020. Publisher-hosted preview image; no open licence has been confirmed.
 

@@ -700,7 +700,7 @@ function discoveryPointLayer(id, source, theme, maxzoom=LANDMARK_DETAIL_ZOOM) {
 }
 async function loadLandmarkPoints() {
   try {
-    const response=await fetch(new URL('data/landmark-points.geojson?v=shared-complex-pin-2027-01-01',document.baseURI));
+    const response=await fetch(new URL('data/landmark-points.geojson?v=six-more-landmarks-2027-01-02',document.baseURI));
     if(!response.ok)throw new Error(`HTTP ${response.status}`);
     const data=await response.json();
     if(data?.type!=='FeatureCollection'||!Array.isArray(data.features))throw new Error('Invalid landmark points');
@@ -967,7 +967,7 @@ function profileSlug(p) { return profileEntry(p)?.slug || ''; }
 function hasProfile(p) { return !!profileSlug(p); }
 async function loadProfileIndex() {
   try {
-    const response = await fetch(new URL('buildings/index.json?v=shared-complex-pin-2027-01-01', document.baseURI), {cache:'no-cache'});
+    const response = await fetch(new URL('buildings/index.json?v=six-more-landmarks-2027-01-02', document.baseURI), {cache:'no-cache'});
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
     if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('Invalid profile index');

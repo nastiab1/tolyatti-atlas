@@ -90,5 +90,100 @@
       "en": "Avtozavodsky District, 445024, 1 Revolyutsionnaya Street"
     },
     "year": 1978
+  },
+  "way_246619509": {
+    "slug": "zemskaya",
+    "title": {
+      "ru": "Комплекс земской больницы",
+      "en": "Stavropol Zemstvo Hospital Complex"
+    },
+    "address": {
+      "ru": "Центральный район, микрорайон Портовый, улица Нагорная, 1А",
+      "en": "Central District, Portovy neighbourhood, 1A Nagornaya Street"
+    },
+    "year": 1902,
+    "complex": true,
+    "selectedTitle": {
+      "ru": "Корпус с домовым храмом Силуана Афонского",
+      "en": "Building with the house church of St Silouan the Athonite"
+    }
+  },
+  "way_357530146": {
+    "slug": "zemskaya",
+    "title": {
+      "ru": "Комплекс земской больницы",
+      "en": "Stavropol Zemstvo Hospital Complex"
+    },
+    "address": {
+      "ru": "Центральный район, микрорайон Портовый, улица Нагорная, 1А",
+      "en": "Central District, Portovy neighbourhood, 1A Nagornaya Street"
+    },
+    "year": 1902,
+    "complex": true,
+    "selectedTitle": {
+      "ru": "Корпус с домовым храмом Воскресения словущего",
+      "en": "Building with the house church of the Resurrection"
+    },
+    "overviewPin": false
+  },
+  "way_134832699": {
+    "slug": "burevestnik",
+    "title": {
+      "ru": "Кинотеатр «Буревестник»",
+      "en": "Burevestnik Cinema"
+    },
+    "address": {
+      "ru": "Центральный район, улица Карла Маркса, 27",
+      "en": "Central District, 27 Karla Marksa Street"
+    },
+    "year": 1959
+  },
+  "way_134077797": {
+    "slug": "dk-tolyatti",
+    "title": {
+      "ru": "Дворец культуры «Тольятти» им. Н. В. Абрамова",
+      "en": "Tolyatti Palace of Culture (N. V. Abramov)"
+    },
+    "address": {
+      "ru": "Центральный район, бульвар Ленина, 1",
+      "en": "Central District, 1 Lenina Boulevard"
+    },
+    "year": 1976
+  },
+  "relation_4083204": {
+    "slug": "pioneers",
+    "title": {
+      "ru": "Дворец детского и юношеского творчества (Дворец пионеров)",
+      "en": "Palace of Children’s and Youth Creativity (Palace of Pioneers)"
+    },
+    "address": {
+      "ru": "Автозаводский район, проспект Степана Разина, 99",
+      "en": "Avtozavodsky District, 99 Stepana Razina Avenue"
+    },
+    "year": 1989
+  },
+  "way_126189606": {
+    "slug": "avtovaz-hq",
+    "title": {
+      "ru": "Здание генеральной дирекции АвтоВАЗа",
+      "en": "AvtoVAZ Headquarters"
+    },
+    "address": {
+      "ru": "Автозаводский район, Южное шоссе, 36, корпус 170/1",
+      "en": "Avtozavodsky District, 36 Yuzhnoye Highway, building 170/1"
+    },
+    "year": 1995
+  },
+  "way_29999996": {
+    "slug": "railway-station",
+    "title": {
+      "ru": "Железнодорожный вокзал Тольятти",
+      "en": "Tolyatti Railway Station"
+    },
+    "address": {
+      "ru": "Автозаводский район, Вокзальная улица, 38",
+      "en": "Avtozavodsky District, 38 Vokzalnaya Street"
+    },
+    "year": 1974
   }
 }
