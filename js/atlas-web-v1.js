@@ -812,7 +812,8 @@ function setMode(next, animate = true) {
   if (!ready) return;
   mode = next;
   refreshVolga();
-  closeSelection();
+  // Both render layers share the same building source and feature state.
+  // Leave the selected building and its open card intact when only the camera changes.
   clearHover();
   $('mode-2d').setAttribute('aria-pressed', String(mode === '2d'));
   $('mode-3d').setAttribute('aria-pressed', String(mode === '3d'));

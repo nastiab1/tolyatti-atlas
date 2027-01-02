@@ -8,7 +8,7 @@ An independent atlas of Tolyatti’s architecture, history and urban development
 
 ## What you can explore today
 
-- **City map:** 2D and simplified 3D views, building cards and block numbers in Avtozavodsky, much of Central and parts of Komsomolsky. Block coverage is incomplete.
+- **City map:** 2D and simplified 3D views, building cards and block numbers in Avtozavodsky, much of Central and parts of Komsomolsky. Block coverage is incomplete. The selected building and its open card remain in place when switching between 2D and 3D.
 - **Landmark discovery:** a filter enabled by default shows red pins at overview scales and red building footprints when zoomed in; both open expanded profiles. Thematic filters are inactive in the historical view. Reloading the atlas restores all filter defaults. Multi-building complexes may share one overview pin while each indexed building remains highlighted at detail scales. Dark outlines improve pin visibility; the filter symbol follows the current zoom. In 2D history mode, unknown-date buildings have a more defined outline at detail scales.
 - **Timeline:** surviving buildings by year, the reconstructed Volga channel and islands, and a schematic view of the reservoir filling from November 1955 to spring 1957. The final frame shows today’s shoreline, not a 1957 survey. The atlas does not reconstruct lost buildings or the former street plan.
 - **Landing page:** postcards, an art book and a reading list. The site and atlas are available in English and Russian.
